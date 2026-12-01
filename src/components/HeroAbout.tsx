@@ -25,26 +25,40 @@ export function HeroAbout({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* First Viewport: Dossier Left + Interactive Transit Map Right */}
         <div className="grid grid-cols-1 gap-8 py-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-12">
-          {/* Left Column: Identity & Human Dossier */}
+          {/* Left Column: Identity, Photo Slot & Value Proposition */}
           <div className="lg:col-span-5">
-            <h1
-              className="font-display text-4xl font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-[#181A1F] sm:text-5xl lg:text-[3.35rem]"
-              style={{ textWrap: 'balance' }}
-            >
-              Dheovan Winata Alvian
-            </h1>
+            <div className="flex items-start gap-4">
+              {/* Professional Photo Placeholder Slot */}
+              <div
+                role="img"
+                aria-label="Placeholder foto Dheovan Winata Alvian"
+                className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded border border-dashed border-[#181A1F]/40 bg-[#FAF8F3] p-1.5 text-center sm:h-24 sm:w-24"
+              >
+                <span className="font-mono text-[9px] font-bold leading-tight text-[#181A1F]">
+                  [FOTO: Dheovan Winata Alvian]
+                </span>
+              </div>
 
-            <p className="mt-4 font-mono text-sm font-semibold tracking-tight text-[#007A3D]">
-              Mahasiswa S1/S2 AI &amp; Software Engineering BINUS (Tahun ke-3/4)
-            </p>
+              <div>
+                <h1
+                  className="font-display text-3xl font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-[#181A1F] sm:text-4xl lg:text-[2.8rem]"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Dheovan Winata Alvian
+                </h1>
+                <p className="mt-2 font-mono text-xs font-semibold leading-snug text-[#007A3D] sm:text-sm">
+                  Program Fast-Track S1–S2 AI &amp; Software Engineering, BINUS University
+                  (2023–2027/2028)
+                </p>
+              </div>
+            </div>
 
-            <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-[#2D3138] sm:text-[1.0625rem]">
-              Fokus di bidang Artificial Intelligence dan pengembangan Full-Stack. Di sela
-              deadline kuliah dan proyek, saya biasa ngoding ditemani kopi dan{' '}
-              <span className="font-semibold text-[#181A1F]">Domino&apos;s Pizza</span> via{' '}
-              <span className="font-semibold text-[#007A3D]">GrabFood</span>, serta rutin
-              commuting menembus Jakarta menggunakan{' '}
-              <span className="font-semibold text-[#181A1F]">GoRide / GrabBike</span>.
+            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#2D3138] sm:text-[1.0625rem]">
+              Membangun aplikasi <span className="font-semibold text-[#181A1F]">AI terapan</span>{' '}
+              (fine-tuning LLM, pipeline ML) dan{' '}
+              <span className="font-semibold text-[#181A1F]">Full-Stack &amp; Mobile</span> untuk
+              tim produk dan kebutuhan nyata—dibuktikan lewat 5 proyek terpasang serta 3
+              sertifikasi cloud/AI (AWS, Alibaba Cloud, Azure).
             </p>
 
             {/* Primary & Secondary Actions */}
@@ -66,74 +80,18 @@ export function HeroAbout({
                 </svg>
               </a>
               <a
-                href="#experience"
+                href="#credentials"
                 className="inline-flex items-center gap-2 rounded border border-[#181A1F]/25 bg-[#ECE8DF] px-4 py-3 text-sm font-semibold text-[#181A1F] transition-colors hover:border-[#181A1F] hover:bg-[#E4DFD4]"
               >
-                <span>Credentials &amp; 2025</span>
+                <span>Education &amp; Credentials</span>
               </a>
             </div>
 
-            {/* Daily Commuter & Fuel Strip (Compact, Authored Icons) */}
-            <div className="mt-7 grid grid-cols-1 gap-2.5 border-t border-[#181A1F]/15 pt-5 sm:grid-cols-3">
-              <div className="flex items-start gap-2.5">
-                <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#007A3D]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Zm3-5v2m4-2v2m4-2v2" />
-                </svg>
-                <div>
-                  <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#181A1F]">
-                    Late-Night Fuel
-                  </div>
-                  <div className="text-xs text-[#4A4E57]">Kopi &amp; Domino&apos;s via GrabFood</div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D63329]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <circle cx="5.5" cy="17.5" r="2.5" />
-                  <circle cx="18.5" cy="17.5" r="2.5" />
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M8 17.5h6l2.5-6.5H12l-1.5 3M15 7h3l1.5 4" />
-                </svg>
-                <div>
-                  <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#181A1F]">
-                    Daily Transit
-                  </div>
-                  <div className="text-xs text-[#4A4E57]">GoRide &amp; GrabBike Jakarta</div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <svg
-                  className="mt-0.5 h-4 w-4 shrink-0 text-[#181A1F]"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3 2 8l10 5 10-5-10-5Zm-6 7.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" />
-                </svg>
-                <div>
-                  <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#181A1F]">
-                    BINUS Track
-                  </div>
-                  <div className="text-xs text-[#4A4E57]">S1/S2 AI &amp; SWE · Yr 3/4</div>
-                </div>
-              </div>
-            </div>
+            {/* Subtle Casual Routine Line at Bottom of Hero */}
+            <p className="mt-6 border-t border-[#181A1F]/15 pt-4 font-mono text-xs leading-relaxed text-[#4A4E57]">
+              Di balik layar: ngoding ditemani kopi &amp; Domino&apos;s Pizza via GrabFood, serta
+              rutin commuting Jakarta naik GoRide/GrabBike.
+            </p>
           </div>
 
           {/* Right Column: Interactive Jakarta AI & Software Route Map */}
@@ -162,9 +120,8 @@ export function HeroAbout({
                     viewBox="0 0 680 320"
                     className="h-full w-full"
                     role="img"
-                    aria-label="Interactive transit map connecting 5 software and AI projects"
+                    aria-label="Peta rute interaktif yang menghubungkan 5 proyek AI dan Software Engineering"
                   >
-                    {/* Emerald Line: Hub -> ST-01 (190,58) -> ST-02 (410,58) -> (410,148) -> ST-03 (480,148) -> ST-04 (480,224) */}
                     <path
                       d="M 52 58 L 410 58 L 410 148 L 480 148 L 480 224"
                       fill="none"
@@ -173,8 +130,6 @@ export function HeroAbout({
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
-
-                    {/* Red Line: Hub -> diagonal -> (480,148) -> down from (410,148) to (410,224) -> ST-05 (585,224), plus Express branch at x=515 */}
                     <path
                       d="M 52 82 L 115 82 L 180 148 L 480 148"
                       fill="none"
@@ -199,7 +154,6 @@ export function HeroAbout({
                       strokeLinecap="round"
                     />
 
-                    {/* Left Interchange Pill */}
                     <rect
                       x="22"
                       y="34"
@@ -211,7 +165,6 @@ export function HeroAbout({
                       strokeWidth="6"
                     />
 
-                    {/* Station Circles locked to exact SVG path coordinates */}
                     {[
                       { id: 'ST-01' as StationId, cx: 190, cy: 58, activeFill: '#008844' },
                       { id: 'ST-02' as StationId, cx: 410, cy: 58, activeFill: '#D63329' },
@@ -250,11 +203,11 @@ export function HeroAbout({
                     })}
                   </svg>
 
-                  {/* Interactive Station Label Cards aligned to SVG coordinates */}
-                  {/* ST-01: NoFake (below 190, 58) */}
+                  {/* ST-01: NoFake */}
                   <button
                     type="button"
                     onClick={() => handleStationClick('ST-01')}
+                    aria-label="Pilih proyek ST-01 NoFake"
                     className="group absolute left-[27.94%] top-[23.5%] -translate-x-1/2 text-left"
                   >
                     <div
@@ -274,10 +227,11 @@ export function HeroAbout({
                     </div>
                   </button>
 
-                  {/* ST-02: DeepPlan (right of 410, 58) */}
+                  {/* ST-02: DeepPlan */}
                   <button
                     type="button"
                     onClick={() => handleStationClick('ST-02')}
+                    aria-label="Pilih proyek ST-02 DeepPlan"
                     className="group absolute left-[63.2%] top-[9%] text-left"
                   >
                     <div
@@ -297,10 +251,11 @@ export function HeroAbout({
                     </div>
                   </button>
 
-                  {/* ST-03: BINUS Support Chatbot (right of 480, 148) */}
+                  {/* ST-03: BINUS Support Chatbot */}
                   <button
                     type="button"
                     onClick={() => handleStationClick('ST-03')}
+                    aria-label="Pilih proyek ST-03 BINUS Support Chatbot"
                     className="group absolute left-[73.2%] top-[36.5%] text-left"
                   >
                     <div
@@ -322,10 +277,11 @@ export function HeroAbout({
                     </div>
                   </button>
 
-                  {/* ST-04: Serenity (left of 480, 224) */}
+                  {/* ST-04: Serenity */}
                   <button
                     type="button"
                     onClick={() => handleStationClick('ST-04')}
+                    aria-label="Pilih proyek ST-04 Serenity"
                     className="group absolute right-[32.2%] top-[61%] text-left"
                   >
                     <div
@@ -345,10 +301,11 @@ export function HeroAbout({
                     </div>
                   </button>
 
-                  {/* ST-05: PreFarm (below 585, 224) */}
+                  {/* ST-05: PreFarm */}
                   <button
                     type="button"
                     onClick={() => handleStationClick('ST-05')}
+                    aria-label="Pilih proyek ST-05 PreFarm"
                     className="group absolute left-[86%] top-[75.5%] -translate-x-1/2 text-left"
                   >
                     <div
@@ -404,12 +361,12 @@ export function HeroAbout({
           </div>
         </div>
 
-        {/* Fold Anchor: Measured Coordinate Grid + 2025 Express Stops */}
+        {/* Fold Anchor: Station Index + 2025 Express Stops */}
         <div className="grid grid-cols-1 gap-6 border-t border-[#181A1F]/15 py-6 lg:grid-cols-12">
-          {/* Measured Coordinate Grid */}
+          {/* Station Index */}
           <div className="lg:col-span-6">
             <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
-              MEASURED COORDINATE GRID
+              STATION INDEX
             </h2>
             <div className="overflow-x-auto border border-[#181A1F]/25 bg-[#FAF8F3]">
               <table className="w-full border-collapse text-left font-mono text-xs">
@@ -430,8 +387,8 @@ export function HeroAbout({
                         <td className="border-r border-[#181A1F]/15 px-3 py-2 font-sans font-semibold text-[#181A1F]">
                           {station.name}
                         </td>
-                        <td className="hidden border-r border-[#181A1F]/15 px-3 py-2 tabular-nums text-[#4A4E57] sm:table-cell">
-                          {station.coordinates}
+                        <td className="hidden border-r border-[#181A1F]/15 px-3 py-2 text-[#4A4E57] sm:table-cell">
+                          {station.platform}
                         </td>
                         <td className="px-3 py-2 text-right font-bold tabular-nums text-[#007A3D]">
                           {station.status}
@@ -451,7 +408,7 @@ export function HeroAbout({
                 2025 EXPRESS STOPS
               </h2>
               <a
-                href="#experience"
+                href="#competitions"
                 className="font-mono text-xs font-semibold text-[#D63329] hover:underline"
               >
                 Lihat detail →
@@ -464,7 +421,7 @@ export function HeroAbout({
               {COMPETITIONS_2025.map((comp) => (
                 <a
                   key={comp.name}
-                  href="#experience"
+                  href="#competitions"
                   className="group flex flex-col items-center rounded border border-[#181A1F]/25 bg-[#FAF8F3] px-2.5 py-3 text-center transition-colors hover:border-[#D63329]"
                 >
                   <span className="mb-2 h-3.5 w-3.5 rounded-full border-[3px] border-[#181A1F] bg-[#F5F3EE] transition-colors group-hover:bg-[#D63329]" />
