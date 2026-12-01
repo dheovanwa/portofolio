@@ -29,14 +29,29 @@ function getInitialTheme(): PortfolioTheme {
   return 'station';
 }
 
-function applyThemeToDocument(next: PortfolioTheme) {
-  document.documentElement.dataset.theme = next;
+function getInitialColorMode(): 'light' | 'dark' {
+  if (
+    typeof document !== 'undefined' &&
+    document.documentElement.dataset.colorMode === 'dark'
+  ) {
+    return 'dark';
+  }
+  return 'light';
+}
+
+function applyThemeToDocument(nextTheme: PortfolioTheme, nextColorMode: 'light' | 'dark') {
+  document.documentElement.dataset.theme = nextTheme;
+  document.documentElement.dataset.colorMode = nextColorMode;
   const meta = document.querySelector('meta[name="color-scheme"]');
   if (meta) {
-    meta.setAttribute('content', next === 'tv' ? 'dark' : 'light');
+    meta.setAttribute(
+      'content',
+      nextTheme === 'tv' || nextColorMode === 'dark' ? 'dark' : 'light'
+    );
   }
   try {
-    localStorage.setItem('portfolio-theme', next);
+    localStorage.setItem('portfolio-theme', nextTheme);
+    localStorage.setItem('portfolio-color-mode', nextColorMode);
   } catch {
     // Ignore storage failures when site data is restricted
   }
@@ -46,41 +61,55 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedStationId, setSelectedStationId] = useState<StationId>('ST-01');
   const [theme, setTheme] = useState<PortfolioTheme>(getInitialTheme);
+  const [colorMode, setColorMode] = useState<'light' | 'dark'>(getInitialColorMode);
   const isTv = theme === 'tv';
+  const isDark = isTv || colorMode === 'dark';
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key === 'portfolio-theme') {
         const next: PortfolioTheme = event.newValue === 'tv' ? 'tv' : 'station';
-        document.documentElement.dataset.theme = next;
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) {
-          meta.setAttribute('content', next === 'tv' ? 'dark' : 'light');
-        }
+        applyThemeToDocument(next, colorMode);
         setTheme(next);
+      } else if (event.key === 'portfolio-color-mode') {
+        const nextMode = event.newValue === 'dark' ? 'dark' : 'light';
+        applyThemeToDocument(theme, nextMode);
+        setColorMode(nextMode);
       }
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  }, [theme, colorMode]);
 
-  const handleToggleTheme = () => {
-    const next: PortfolioTheme = isTv ? 'station' : 'tv';
+  const runWithViewTransition = (update: () => void) => {
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
-
     if (doc.startViewTransition) {
       doc.startViewTransition(() => {
-        flushSync(() => {
-          applyThemeToDocument(next);
-          setTheme(next);
-        });
+        flushSync(update);
       });
     } else {
-      applyThemeToDocument(next);
-      setTheme(next);
+      update();
     }
+  };
+
+  const handleToggleTheme = () => {
+    const next: PortfolioTheme = isTv ? 'station' : 'tv';
+    runWithViewTransition(() => {
+      applyThemeToDocument(next, colorMode);
+      setTheme(next);
+    });
+  };
+
+  const handleToggleColorMode = () => {
+    const nextMode: 'light' | 'dark' = colorMode === 'dark' ? 'light' : 'dark';
+    const nextTheme: PortfolioTheme = isTv ? 'station' : theme;
+    runWithViewTransition(() => {
+      applyThemeToDocument(nextTheme, nextMode);
+      setTheme(nextTheme);
+      setColorMode(nextMode);
+    });
   };
 
   return (
@@ -137,8 +166,55 @@ export function App() {
             ))}
           </nav>
 
-          {/* Station / TV Switch + Mobile Menu Button */}
-          <div className="flex items-center gap-2.5">
+          {/* Station / TV Switch + Dark Mode Toggle + Mobile Menu Button */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleToggleColorMode}
+              aria-pressed={colorMode === 'dark'}
+              aria-label={
+                colorMode === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan dark mode'
+              }
+              title={colorMode === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              className={
+                isTv
+                  ? 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#18191D] text-[#D8FA00] transition-colors hover:border-[#D8FA00]'
+                  : 'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#181A1F]/25 bg-[#FAF8F3] text-[#181A1F] transition-colors hover:border-[#181A1F]'
+              }
+            >
+              {isDark ? (
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    strokeLinecap="round"
+                    d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"
+                  />
+                </svg>
+              )}
+            </button>
+
             <ThemeSwitch theme={theme} onToggle={handleToggleTheme} />
 
             <button

@@ -131,6 +131,82 @@
     color: #181a1f;
   }
 
+  html[data-theme="station"][data-color-mode="dark"] {
+    color-scheme: dark;
+    background-color: #111315;
+    color: #f2efe9;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] body {
+    background-color: #111315;
+    color: #f2efe9;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .atlas-grid {
+    background-color: #111315;
+    background-image:
+      linear-gradient(to right, rgba(242, 239, 233, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(242, 239, 233, 0.05) 1px, transparent 1px);
+  }
+
+  /* Scoped Night Transit Atlas palette overrides for Station Dark Mode */
+  html[data-theme="station"][data-color-mode="dark"] .bg-\[\#F5F3EE\],
+  html[data-theme="station"][data-color-mode="dark"] .bg-\[\#F5F3EE\]\/95 {
+    background-color: #111315;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .bg-\[\#ECE8DF\] {
+    background-color: #181b1f;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .bg-\[\#FAF8F3\] {
+    background-color: #1f2329;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .text-\[\#181A1F\] {
+    color: #f2efe9;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .text-\[\#2D3138\] {
+    color: #d6d3cd;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .text-\[\#4A4E57\] {
+    color: #a9afb8;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .text-\[\#007A3D\] {
+    color: #34d399;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/15,
+  html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/12,
+  html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/20,
+  html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/25,
+  html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/35,
+  html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/40 {
+    border-color: rgba(242, 239, 233, 0.18);
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .divide-\[\#181A1F\]\/15 > :not(:last-child),
+  html[data-theme="station"][data-color-mode="dark"] .divide-\[\#181A1F\]\/12 > :not(:last-child) {
+    border-color: rgba(242, 239, 233, 0.14);
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] .bg-\[\#181A1F\] {
+    background-color: #2b3038;
+    color: #f2efe9;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] ::-webkit-scrollbar-track {
+    background: #111315;
+  }
+
+  html[data-theme="station"][data-color-mode="dark"] ::-webkit-scrollbar-thumb {
+    background: #3b424d;
+    border: 2px solid #111315;
+  }
+
   html[data-theme="tv"] {
     font-family: var(--font-tv-sans);
     background-color: #121214;

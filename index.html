@@ -8,13 +8,28 @@
       (function () {
         document.documentElement.classList.add('js-enabled');
         try {
-          var saved = localStorage.getItem('portfolio-theme');
-          var theme = saved === 'tv' ? 'tv' : 'station';
+          var savedTheme = localStorage.getItem('portfolio-theme');
+          var theme = savedTheme === 'tv' ? 'tv' : 'station';
           document.documentElement.dataset.theme = theme;
+
+          var savedMode = localStorage.getItem('portfolio-color-mode');
+          var systemDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var colorMode =
+            savedMode === 'dark' || savedMode === 'light'
+              ? savedMode
+              : systemDark
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.colorMode = colorMode;
+
           var meta = document.querySelector('meta[name="color-scheme"]');
-          if (meta) meta.setAttribute('content', theme === 'tv' ? 'dark' : 'light');
+          if (meta) {
+            meta.setAttribute('content', theme === 'tv' || colorMode === 'dark' ? 'dark' : 'light');
+          }
         } catch (e) {
           document.documentElement.dataset.theme = 'station';
+          document.documentElement.dataset.colorMode = 'light';
         }
       })();
     </script>
