@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dheovanalvian.my.id/sitemap.xml
