@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { HeroAbout } from './components/HeroAbout';
 import { Projects } from './components/Projects';
 import { ExperienceSkills } from './components/ExperienceSkills';
+import { ContactTerminus } from './components/ContactTerminus';
 import type { StationId } from './data/portfolioData';
 
 interface NavLink {
@@ -13,6 +14,7 @@ const NAV_LINKS: NavLink[] = [
   { label: 'DOSSIER', href: '#about' },
   { label: 'STATIONS (5)', href: '#projects' },
   { label: 'CREDENTIALS', href: '#experience' },
+  { label: 'CONTACT', href: '#contact' },
 ];
 
 export function App() {
@@ -115,6 +117,7 @@ export function App() {
           onSelectStation={setSelectedStationId}
         />
         <ExperienceSkills />
+        <ContactTerminus />
       </main>
 
       {/* Atlas Footer */}
