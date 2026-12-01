@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <script>
       (function () {
+        document.documentElement.classList.add('js-enabled');
         try {
           var saved = localStorage.getItem('portfolio-theme');
           var theme = saved === 'tv' ? 'tv' : 'station';

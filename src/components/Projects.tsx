@@ -5,6 +5,7 @@ import {
   type ProjectCategory,
   type StationId,
 } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 import type { PortfolioTheme } from './ThemeSwitch';
 
 type FilterTab = 'All' | ProjectCategory;
@@ -153,7 +154,8 @@ export function Projects({
         </div>
 
         {/* Interactive Station Inspector */}
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <Reveal delayMs={70}>
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Station Selector Rail */}
           <div className="lg:col-span-5">
             <div
@@ -384,8 +386,10 @@ export function Projects({
             </article>
           </div>
         </div>
+        </Reveal>
 
         {/* Full-Scan Timetable Ledger */}
+        <Reveal delayMs={140}>
         <div
           className={
             isTv
@@ -449,6 +453,7 @@ export function Projects({
             ))}
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

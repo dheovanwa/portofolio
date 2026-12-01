@@ -5,6 +5,7 @@ import {
   EDUCATION_HISTORY,
   TECH_STACK_GROUPS,
 } from '../data/portfolioData';
+import { Reveal } from './Reveal';
 import type { PortfolioTheme } from './ThemeSwitch';
 
 interface ExperienceSkillsProps {
@@ -61,6 +62,7 @@ export function ExperienceSkills({ theme = 'station' }: ExperienceSkillsProps) {
         </div>
 
         {/* Education & Activities */}
+        <Reveal delayMs={70}>
         <div id="education" className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div
             className={
@@ -136,16 +138,17 @@ export function ExperienceSkills({ theme = 'station' }: ExperienceSkillsProps) {
             </div>
           </div>
         </div>
+        </Reveal>
 
         {/* Core Tech Stack Ledger */}
         <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {TECH_STACK_GROUPS.map((group) => (
+          {TECH_STACK_GROUPS.map((group, idx) => (
+            <Reveal key={group.group} delayMs={idx * 70}>
             <div
-              key={group.group}
               className={
                 isTv
-                  ? 'rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-6'
-                  : 'border border-[#181A1F]/20 bg-[#FAF8F3] p-5'
+                  ? 'motion-interactive h-full rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-6'
+                  : 'motion-interactive h-full border border-[#181A1F]/20 bg-[#FAF8F3] p-5'
               }
             >
               <h3
@@ -170,10 +173,12 @@ export function ExperienceSkills({ theme = 'station' }: ExperienceSkillsProps) {
                 ))}
               </ul>
             </div>
+            </Reveal>
           ))}
         </div>
 
         {/* Certifications + 2025 Competitions Split */}
+        <Reveal delayMs={140}>
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Certifications */}
           <div className="lg:col-span-6">
@@ -294,6 +299,7 @@ export function ExperienceSkills({ theme = 'station' }: ExperienceSkillsProps) {
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

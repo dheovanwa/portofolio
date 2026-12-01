@@ -1,3 +1,4 @@
+import { Reveal } from './Reveal';
 import type { PortfolioTheme } from './ThemeSwitch';
 
 interface ContactTerminusProps {
@@ -19,6 +20,7 @@ export function ContactTerminus({ theme = 'station' }: ContactTerminusProps) {
       {isTv && <div className="zzz-filmstrip absolute inset-x-0 top-0" aria-hidden="true" />}
 
       <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${isTv ? 'pt-4' : ''}`}>
+        <Reveal delayMs={70}>
         <div
           className={
             isTv
@@ -261,6 +263,7 @@ export function ContactTerminus({ theme = 'station' }: ContactTerminusProps) {
             </dl>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );
