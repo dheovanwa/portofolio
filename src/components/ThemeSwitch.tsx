@@ -15,21 +15,21 @@ export function ThemeSwitch({ theme, onToggle }: ThemeSwitchProps) {
       aria-checked={isTv}
       aria-label={`Ganti tema portofolio (aktif: ${isTv ? 'TV / ZZZ' : 'Station'})`}
       onClick={onToggle}
-      className={`inline-flex items-center gap-1 rounded-full border p-1 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors ${
+      className={`inline-flex shrink-0 items-center gap-0.5 rounded-full border p-0.5 font-mono text-[10px] font-bold uppercase tracking-wider transition-colors sm:gap-1 sm:p-1 sm:text-[11px] ${
         isTv
           ? 'border-[#D8FA00]/60 bg-[#18191D] text-[#F4F4F5]'
           : 'border-[#181A1F]/25 bg-[#FAF8F3] text-[#181A1F]'
       }`}
     >
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-colors ${
+        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition-colors sm:gap-1.5 sm:px-2.5 ${
           !isTv
             ? 'bg-[#007A3D] text-white'
             : 'text-[#A1A1AA]'
         }`}
       >
         <svg
-          className="h-3.5 w-3.5"
+          className="h-3 w-3 sm:h-3.5 sm:w-3.5"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -43,14 +43,14 @@ export function ThemeSwitch({ theme, onToggle }: ThemeSwitchProps) {
       </span>
 
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition-colors ${
+        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 transition-colors sm:gap-1.5 sm:px-2.5 ${
           isTv
             ? 'bg-[#D8FA00] text-[#000000]'
             : 'text-[#4A4E57]'
         }`}
       >
         <svg
-          className="h-3.5 w-3.5"
+          className="h-3 w-3 sm:h-3.5 sm:w-3.5"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"

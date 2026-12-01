@@ -101,12 +101,12 @@ export function App() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <a
             href="#about"
-            className={`flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-wider sm:text-sm ${
+            className={`flex min-w-0 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider sm:gap-2.5 sm:text-sm ${
               isTv ? 'text-[#FFFFFF]' : 'text-[#181A1F]'
             }`}
           >
             {isTv ? (
-              <span className="-skew-x-12 rounded-md bg-[#D8FA00] px-2 py-0.5 font-display text-sm text-[#000000]">
+              <span className="-skew-x-12 shrink-0 rounded-md bg-[#D8FA00] px-2 py-0.5 font-display text-sm text-[#000000]">
                 <span className="inline-block skew-x-12">DWA</span>
               </span>
             ) : (
@@ -115,7 +115,8 @@ export function App() {
                 aria-hidden="true"
               />
             )}
-            <span className="truncate">DHEOVAN W. ALVIAN</span>
+            <span className="hidden truncate sm:inline">DHEOVAN W. ALVIAN</span>
+            <span className="truncate sm:hidden">DHEOVAN</span>
           </a>
 
           {/* Desktop Navigation */}
