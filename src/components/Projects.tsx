@@ -91,12 +91,16 @@ export function Projects({
     };
   }, []);
 
-  // Scroll-scrubbed live train movement across the 5 stations on desktop
+  // Scroll-scrubbed live train movement with smooth lerp across the 5 stations on desktop
+  const targetProgressRef = useRef<number>(0);
+  const currentProgressRef = useRef<number>(0);
+
   useEffect(() => {
     if (!isDesktopScrollTrack || activeFilter !== 'All') return;
 
     let rafId = 0;
-    const updateFromScroll = () => {
+
+    const computeTarget = () => {
       const wrapper = trackWrapperRef.current;
       if (!wrapper) return;
       const rect = wrapper.getBoundingClientRect();
@@ -105,36 +109,56 @@ export function Projects({
       if (scrollable <= 0) return;
 
       const traveled = headerHeight - rect.top;
-      const raw = traveled / scrollable;
-      const clamped = Math.max(0, Math.min(1, raw));
-      setTrainProgress(clamped);
+      const clamped = Math.max(0, Math.min(1, traveled / scrollable));
+      targetProgressRef.current = clamped;
+    };
+
+    const tick = () => {
+      const target = targetProgressRef.current;
+      const current = currentProgressRef.current;
+      const diff = target - current;
+
+      if (Math.abs(diff) < 0.0005) {
+        currentProgressRef.current = target;
+        setTrainProgress(target);
+        rafId = 0;
+        return;
+      }
+
+      const next = current + diff * 0.14;
+      currentProgressRef.current = next;
+      setTrainProgress(next);
 
       const stationIdx = Math.min(
         PROJECT_STATIONS.length - 1,
-        Math.round(clamped * (PROJECT_STATIONS.length - 1))
+        Math.round(next * (PROJECT_STATIONS.length - 1))
       );
       const nextStation = PROJECT_STATIONS[stationIdx];
       if (nextStation) {
         setLocalSelectedId(nextStation.id);
         onSelectStation?.(nextStation.id);
       }
+
+      rafId = window.requestAnimationFrame(tick);
     };
 
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        updateFromScroll();
-      });
+    const onScrollOrResize = () => {
+      computeTarget();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
-    updateFromScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    computeTarget();
+    currentProgressRef.current = targetProgressRef.current;
+    setTrainProgress(targetProgressRef.current);
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
     };
   }, [isDesktopScrollTrack, activeFilter, onSelectStation]);
 
@@ -529,8 +553,8 @@ export function Projects({
                   key={activeStation.id}
                   className={
                     isTv
-                      ? 'flex h-full flex-col justify-between rounded-[24px] border-2 border-[#D8FA00] bg-[#FFFFFF] p-6 text-[#111111]'
-                      : 'flex h-full flex-col justify-between border border-[#181A1F]/25 bg-[#F5F3EE] p-6'
+                      ? 'station-dossier-enter flex h-full flex-col justify-between rounded-[24px] border-2 border-[#D8FA00] bg-[#FFFFFF] p-6 text-[#111111]'
+                      : 'station-dossier-enter flex h-full flex-col justify-between border border-[#181A1F]/25 bg-[#F5F3EE] p-6'
                   }
                 >
                   <div>
