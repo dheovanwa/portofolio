@@ -6,6 +6,11 @@ interface SpaceshipSectionProps {
   isFirst?: boolean;
 }
 
+function smoothstep(t: number): number {
+  const c = Math.max(0, Math.min(1, t));
+  return c * c * (3 - 2 * c);
+}
+
 export function SpaceshipSection({
   children,
   layerIndex,
@@ -15,6 +20,9 @@ export function SpaceshipSection({
   const [stickyTop, setStickyTop] = useState<number>(57);
   const [progress, setProgress] = useState<number>(isFirst ? 1 : 0);
   const [isDesktopAnimated, setIsDesktopAnimated] = useState<boolean>(false);
+
+  const targetProgressRef = useRef<number>(isFirst ? 1 : 0);
+  const currentProgressRef = useRef<number>(isFirst ? 1 : 0);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -26,6 +34,8 @@ export function SpaceshipSection({
       const enabled = !motionQuery.matches && desktopQuery.matches;
       setIsDesktopAnimated(enabled);
       if (!enabled) {
+        targetProgressRef.current = 1;
+        currentProgressRef.current = 1;
         setProgress(1);
       }
     };
@@ -45,7 +55,7 @@ export function SpaceshipSection({
 
     let rafId = 0;
 
-    const measure = () => {
+    const measureTarget = () => {
       const el = sectionRef.current;
       if (!el) return;
 
@@ -53,33 +63,57 @@ export function SpaceshipSection({
       const rect = el.getBoundingClientRect();
       const headerHeight = 57;
 
-      // Stick at headerHeight if section fits in viewport, otherwise stick when bottom hits viewport bottom
       const computedTop =
         rect.height <= vh - headerHeight ? headerHeight : Math.round(vh - rect.height);
       setStickyTop(computedTop);
 
       if (isFirst) {
-        setProgress(1);
+        targetProgressRef.current = 1;
         return;
       }
 
-      // Interpolate 0 -> 1 as the section rises into the viewport
-      const startY = vh * 0.92;
+      const atDocBottom =
+        window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+      if (atDocBottom && rect.top < vh) {
+        targetProgressRef.current = 1;
+        return;
+      }
+
+      const startY = vh * 0.94;
       const endY = headerHeight;
       const raw = (startY - rect.top) / Math.max(1, startY - endY);
-      const clamped = Math.max(0, Math.min(1, raw));
-      setProgress(clamped);
+      targetProgressRef.current = Math.max(0, Math.min(1, raw));
+    };
+
+    const tick = () => {
+      const target = targetProgressRef.current;
+      const current = currentProgressRef.current;
+      const diff = target - current;
+
+      if (Math.abs(diff) < 0.0006) {
+        currentProgressRef.current = target;
+        setProgress(target);
+        rafId = 0;
+        return;
+      }
+
+      const next = current + diff * 0.12;
+      currentProgressRef.current = next;
+      setProgress(next);
+      rafId = window.requestAnimationFrame(tick);
     };
 
     const onScrollOrResize = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        measure();
-      });
+      measureTarget();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
-    measure();
+    measureTarget();
+    currentProgressRef.current = targetProgressRef.current;
+    setProgress(targetProgressRef.current);
+
     window.addEventListener('scroll', onScrollOrResize, { passive: true });
     window.addEventListener('resize', onScrollOrResize, { passive: true });
 
@@ -90,8 +124,10 @@ export function SpaceshipSection({
     };
   }, [isDesktopAnimated, isFirst]);
 
-  const scale = isDesktopAnimated && !isFirst ? 0.95 + 0.05 * progress : 1;
-  const radius = isDesktopAnimated && !isFirst ? Math.round((1 - progress) * 24) : 0;
+  const eased = smoothstep(progress);
+  const scale = isDesktopAnimated && !isFirst ? 0.965 + 0.035 * eased : 1;
+  const opacity = isDesktopAnimated && !isFirst ? 0.9 + 0.1 * eased : 1;
+  const radius = isDesktopAnimated && !isFirst ? Math.round((1 - eased) * 28) : 0;
 
   return (
     <div
@@ -102,18 +138,18 @@ export function SpaceshipSection({
               position: 'sticky',
               top: `${stickyTop}px`,
               zIndex: layerIndex * 10,
+              opacity: progress < 0.999 ? Number(opacity.toFixed(4)) : 1,
               transform: progress < 0.999 ? `scale(${scale.toFixed(4)})` : 'none',
               borderRadius: radius > 0 ? `${radius}px` : '0px',
               overflow: radius > 0 ? 'hidden' : 'visible',
               transformOrigin: 'center top',
               boxShadow:
-                !isFirst && progress > 0.02
-                  ? '0 -16px 40px rgba(0, 0, 0, 0.14)'
+                !isFirst && eased > 0.02
+                  ? '0 -24px 64px rgba(24, 26, 31, 0.12)'
                   : 'none',
             }
           : undefined
       }
-      className="transition-shadow duration-200"
     >
       {children}
     </div>
