@@ -33,16 +33,6 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 700
     lineHeight: 1.4
-  tv-display:
-    fontFamily: "Anton, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 400
-    lineHeight: 0.95
-  tv-body:
-    fontFamily: "Kanit, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.6
 rounded:
   xs: "2px"
   sm: "4px"

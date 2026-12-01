@@ -6,7 +6,6 @@ import {
   type StationId,
 } from '../data/portfolioData';
 import { Reveal } from './Reveal';
-import type { PortfolioTheme } from './ThemeSwitch';
 
 type FilterTab = 'All' | ProjectCategory;
 
@@ -15,7 +14,6 @@ const FILTER_TABS: FilterTab[] = ['All', 'AI & ML', 'Full-Stack', 'Mobile'];
 interface ProjectsProps {
   selectedStationId?: StationId;
   onSelectStation?: (id: StationId) => void;
-  theme?: PortfolioTheme;
 }
 
 interface TrackPoint {
@@ -59,9 +57,7 @@ function buildActivePolyline(points: TrackPoint[], t: number): string {
 export function Projects({
   selectedStationId = 'ST-01',
   onSelectStation,
-  theme = 'station',
 }: ProjectsProps) {
-  const isTv = theme === 'tv';
   const trackWrapperRef = useRef<HTMLDivElement>(null);
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
   const [localSelectedId, setLocalSelectedId] = useState<StationId>(selectedStationId);
@@ -91,7 +87,6 @@ export function Projects({
     };
   }, []);
 
-  // Scroll-scrubbed live train movement with smooth lerp across the 5 stations on desktop
   const targetProgressRef = useRef<number>(0);
   const currentProgressRef = useRef<number>(0);
 
@@ -219,20 +214,11 @@ export function Projects({
   return (
     <section
       id="projects"
-      className={
-        isTv
-          ? 'zzz-stripes-dark relative z-20 py-14 text-[#F4F4F5] sm:py-16'
-          : 'relative z-20 border-b border-[#181A1F]/15 bg-[#ECE8DF] py-14 sm:py-16'
-      }
+      className="relative z-20 border-b border-[#181A1F]/15 bg-[#ECE8DF] py-14 sm:py-16"
     >
-      {isTv && <div className="zzz-filmstrip absolute inset-x-0 top-0" aria-hidden="true" />}
-
-      {/* Tall Scroll Track Wrapper on Desktop when All stations are shown */}
       <div
         ref={trackWrapperRef}
-        className={
-          isDesktopScrollTrack && activeFilter === 'All' ? 'lg:min-h-[280vh]' : ''
-        }
+        className={isDesktopScrollTrack && activeFilter === 'All' ? 'lg:min-h-[280vh]' : ''}
       >
         <div
           className={
@@ -241,41 +227,20 @@ export function Projects({
               : ''
           }
         >
-          <div className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${isTv ? 'pt-2' : ''}`}>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             {/* Header + Line Filter */}
-            <div
-              className={`flex flex-col gap-4 pb-5 sm:flex-row sm:items-end sm:justify-between ${
-                isTv ? 'border-b border-white/10' : 'border-b border-[#181A1F]/15'
-              }`}
-            >
-              <div className="flex items-center gap-4">
-                {isTv && (
-                  <div className="-skew-x-12 rounded-xl bg-[#D8FA00] px-5 py-2 text-[#000000]">
-                    <span className="inline-block skew-x-12 font-display text-3xl leading-none tabular-nums">
-                      02
-                    </span>
-                  </div>
-                )}
-                <div>
-                  <h2
-                    className={`font-display uppercase tracking-[-0.02em] ${
-                      isTv
-                        ? 'text-3xl text-[#FFFFFF] sm:text-4xl'
-                        : 'text-3xl font-extrabold text-[#181A1F] sm:text-4xl'
-                    }`}
-                    style={{ textWrap: 'balance' }}
-                  >
-                    Shipped Project Stations
-                  </h2>
-                  <p
-                    className={`mt-1 max-w-[65ch] text-sm leading-relaxed ${
-                      isTv ? 'text-[#D4D4D8]' : 'text-[#4A4E57]'
-                    }`}
-                  >
-                    Scroll untuk menggerakkan kereta melintasi stasiun ST-01 sampai ST-05 secara
-                    live, atau klik langsung stasiun di jalur.
-                  </p>
-                </div>
+            <div className="flex flex-col gap-4 border-b border-[#181A1F]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2
+                  className="font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-[#181A1F] sm:text-4xl"
+                  style={{ textWrap: 'balance' }}
+                >
+                  Shipped Project Stations
+                </h2>
+                <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[#4A4E57]">
+                  Scroll untuk menggerakkan kereta melintasi stasiun ST-01 sampai ST-05 secara
+                  live, atau klik langsung stasiun di jalur.
+                </p>
               </div>
 
               <div
@@ -292,19 +257,11 @@ export function Projects({
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => handleFilterChange(tab)}
-                      className={
-                        isTv
-                          ? `rounded-full px-4 py-1.5 font-sans text-xs font-bold uppercase tracking-wider transition-colors ${
-                              isSelected
-                                ? 'bg-[#D8FA00] text-[#000000]'
-                                : 'border border-white/20 bg-[#1B1C20] text-[#F4F4F5] hover:border-[#D8FA00]'
-                            }`
-                          : `rounded border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
-                              isSelected
-                                ? 'border-[#181A1F] bg-[#181A1F] text-[#F5F3EE]'
-                                : 'border-[#181A1F]/20 bg-[#F5F3EE] text-[#181A1F] hover:border-[#181A1F]'
-                            }`
-                      }
+                      className={`rounded border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                        isSelected
+                          ? 'border-[#181A1F] bg-[#181A1F] text-[#F5F3EE]'
+                          : 'border-[#181A1F]/20 bg-[#F5F3EE] text-[#181A1F] hover:border-[#181A1F]'
+                      }`}
                     >
                       {tab}
                     </button>
@@ -314,18 +271,12 @@ export function Projects({
             </div>
 
             {/* Live Moving Train Track SVG */}
-            <div
-              className={
-                isTv
-                  ? 'mt-4 rounded-2xl border border-white/15 bg-[#0B0B0D] px-4 py-3'
-                  : 'mt-4 rounded border border-[#181A1F]/20 bg-[#FAF8F3] px-4 py-3'
-              }
-            >
+            <div className="mt-4 rounded border border-[#181A1F]/20 bg-[#FAF8F3] px-4 py-3">
               <div className="mb-1 flex items-center justify-between font-mono text-[11px]">
-                <span className={isTv ? 'font-bold text-[#D8FA00]' : 'font-bold text-[#007A3D]'}>
+                <span className="font-bold text-[#007A3D]">
                   LIVE ROUTE · {activeStation.id} {activeStation.name.toUpperCase()}
                 </span>
-                <span className={isTv ? 'text-[#A1A1AA]' : 'text-[#4A4E57]'}>
+                <span className="text-[#4A4E57]">
                   {Math.round(effectiveProgress * 100)}% ROUTE PROGRESS
                 </span>
               </div>
@@ -336,27 +287,25 @@ export function Projects({
                 role="img"
                 aria-label={`Jalur kereta live menuju stasiun ${activeStation.id} ${activeStation.name}`}
               >
-                {/* Base unlit track */}
                 <polyline
                   points={STATION_TRACK_POINTS.map((p) => `${p.x},${p.y}`).join(' ')}
                   fill="none"
-                  stroke={isTv ? '#2D3038' : '#D5D0C5'}
+                  stroke="#9C988E"
+                  strokeOpacity="0.45"
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
 
-                {/* Active lit track up to train position */}
                 <polyline
                   points={activePolyline}
                   fill="none"
-                  stroke={isTv ? '#D8FA00' : '#008844'}
+                  stroke="#008844"
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
 
-                {/* 5 Station nodes */}
                 {PROJECT_STATIONS.map((station, idx) => {
                   const pt = STATION_TRACK_POINTS[idx];
                   const stationThreshold = idx / (PROJECT_STATIONS.length - 1);
@@ -374,16 +323,8 @@ export function Projects({
                         cx={pt.x}
                         cy={pt.y}
                         r={isCurrent ? 10 : 7.5}
-                        fill={
-                          isPassed
-                            ? isTv
-                              ? '#D8FA00'
-                              : '#008844'
-                            : isTv
-                              ? '#141518'
-                              : '#F5F3EE'
-                        }
-                        stroke={isTv ? '#FFFFFF' : '#181A1F'}
+                        fill={isPassed ? '#008844' : '#F5F3EE'}
+                        stroke="#181A1F"
                         strokeWidth="3"
                       />
                       <text
@@ -393,15 +334,7 @@ export function Projects({
                         fontFamily="JetBrains Mono, monospace"
                         fontSize="11"
                         fontWeight="700"
-                        fill={
-                          isCurrent
-                            ? isTv
-                              ? '#D8FA00'
-                              : '#007A3D'
-                            : isTv
-                              ? '#A1A1AA'
-                              : '#4A4E57'
-                        }
+                        fill={isCurrent ? '#008844' : '#6B7280'}
                       >
                         {station.id}
                       </text>
@@ -409,7 +342,6 @@ export function Projects({
                   );
                 })}
 
-                {/* Live Moving Commuter Train Head */}
                 <g transform={`translate(${trainPos.x}, ${trainPos.y})`}>
                   <rect
                     x="-16"
@@ -417,34 +349,20 @@ export function Projects({
                     width="32"
                     height="20"
                     rx="6"
-                    fill={isTv ? '#FFFFFF' : '#D63329'}
-                    stroke={isTv ? '#000000' : '#181A1F'}
+                    fill="#D63329"
+                    stroke="#181A1F"
                     strokeWidth="2.5"
                   />
-                  <circle cx="8" cy="0" r="3" fill={isTv ? '#000000' : '#FFFFFF'} />
-                  <rect
-                    x="-11"
-                    y="-4"
-                    width="12"
-                    height="8"
-                    rx="2"
-                    fill={isTv ? '#D8FA00' : '#F5F3EE'}
-                  />
+                  <circle cx="8" cy="0" r="3" fill="#FFFFFF" />
+                  <rect x="-11" y="-4" width="12" height="8" rx="2" fill="#F5F3EE" />
                 </g>
               </svg>
             </div>
 
             {/* Interactive Station Inspector */}
             <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {/* Left: Station Selector Rail */}
               <div className="lg:col-span-5">
-                <div
-                  className={
-                    isTv
-                      ? 'space-y-2'
-                      : 'divide-y divide-[#181A1F]/15 border border-[#181A1F]/20 bg-[#FAF8F3]'
-                  }
-                >
+                <div className="divide-y divide-[#181A1F]/15 border border-[#181A1F]/20 bg-[#FAF8F3]">
                   {filteredStations.map((station) => {
                     const isSelected = activeStation.id === station.id;
                     const dotColor =
@@ -455,38 +373,20 @@ export function Projects({
                         key={station.id}
                         type="button"
                         onClick={() => handleStationSelect(station.id)}
-                        className={
-                          isTv
-                            ? `flex w-full items-start justify-between gap-4 rounded-2xl border-2 px-4 py-3 text-left transition-all ${
-                                isSelected
-                                  ? 'border-[#D8FA00] bg-[#D8FA00] text-[#000000]'
-                                  : 'border-white/15 bg-[#1B1C20] text-[#F4F4F5] hover:border-[#D8FA00]/70'
-                              }`
-                            : `flex w-full items-start justify-between gap-4 px-4 py-3 text-left transition-colors ${
-                                isSelected ? 'bg-[#181A1F] text-[#F5F3EE]' : 'hover:bg-[#F5F3EE]'
-                              }`
-                        }
+                        className={`flex w-full items-start justify-between gap-4 px-4 py-3 text-left transition-colors ${
+                          isSelected ? 'bg-[#181A1F] text-[#F5F3EE]' : 'hover:bg-[#F5F3EE]'
+                        }`}
                       >
                         <div className="flex items-start gap-3">
                           <span
                             className={`mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 ${
-                              isTv
-                                ? isSelected
-                                  ? 'border-[#000000] bg-[#000000]'
-                                  : 'border-[#D8FA00] bg-[#D8FA00]'
-                                : `${isSelected ? 'border-[#F5F3EE]' : 'border-[#181A1F]'} ${dotColor}`
-                            }`}
+                              isSelected ? 'border-[#F5F3EE]' : 'border-[#181A1F]'
+                            } ${dotColor}`}
                           />
                           <div>
                             <div
                               className={`font-mono text-[11px] font-bold tabular-nums ${
-                                isTv
-                                  ? isSelected
-                                    ? 'text-[#18181B]'
-                                    : 'text-[#D8FA00]'
-                                  : isSelected
-                                    ? 'text-[#D0D4DC]'
-                                    : 'text-[#4A4E57]'
+                                isSelected ? 'text-[#D0D4DC]' : 'text-[#4A4E57]'
                               }`}
                             >
                               {station.id} · {station.platform}
@@ -496,13 +396,7 @@ export function Projects({
                             </div>
                             <div
                               className={`mt-0.5 text-xs leading-snug ${
-                                isTv
-                                  ? isSelected
-                                    ? 'text-[#18181B]'
-                                    : 'text-[#D4D4D8]'
-                                  : isSelected
-                                    ? 'text-[#E4E7EC]'
-                                    : 'text-[#4A4E57]'
+                                isSelected ? 'text-[#E4E7EC]' : 'text-[#4A4E57]'
                               }`}
                             >
                               {station.stack.join(' · ')}
@@ -511,16 +405,10 @@ export function Projects({
                         </div>
 
                         <span
-                          className={`shrink-0 rounded px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
-                            isTv
-                              ? isSelected
-                                ? 'bg-[#000000] text-[#FFFFFF]'
-                                : 'bg-white/10 text-[#D8FA00]'
-                              : `border ${
-                                  isSelected
-                                    ? 'border-[#F5F3EE]/40 text-[#F5F3EE]'
-                                    : 'border-[#181A1F]/20 text-[#007A3D]'
-                                }`
+                          className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
+                            isSelected
+                              ? 'border-[#F5F3EE]/40 text-[#F5F3EE]'
+                              : 'border-[#181A1F]/20 text-[#007A3D]'
                           }`}
                         >
                           {station.status}
@@ -530,32 +418,21 @@ export function Projects({
                   })}
                 </div>
 
-                {/* Status Legend */}
-                <div
-                  className={`mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] ${
-                    isTv ? 'text-[#A1A1AA]' : 'text-[#4A4E57]'
-                  }`}
-                >
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] text-[#4A4E57]">
                   {(
                     Object.keys(STATUS_DESCRIPTIONS) as Array<keyof typeof STATUS_DESCRIPTIONS>
                   ).map((key) => (
                     <span key={key}>
-                      <strong className={isTv ? 'text-[#D8FA00]' : 'text-[#181A1F]'}>{key}</strong>
-                      : {STATUS_DESCRIPTIONS[key]}
+                      <strong className="text-[#181A1F]">{key}</strong>: {STATUS_DESCRIPTIONS[key]}
                     </span>
                   ))}
                 </div>
               </div>
 
-              {/* Right: Active Station Technical Dossier */}
               <div className="lg:col-span-7">
                 <article
                   key={activeStation.id}
-                  className={
-                    isTv
-                      ? 'station-dossier-enter flex h-full flex-col justify-between rounded-[24px] border-2 border-[#D8FA00] bg-[#FFFFFF] p-6 text-[#111111]'
-                      : 'station-dossier-enter flex h-full flex-col justify-between border border-[#181A1F]/25 bg-[#F5F3EE] p-6'
-                  }
+                  className="station-dossier-enter flex h-full flex-col justify-between border border-[#181A1F]/25 bg-[#F5F3EE] p-6"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#181A1F]/15 pb-3">
@@ -571,13 +448,7 @@ export function Projects({
                           {activeStation.id} · {activeStation.platform}
                         </span>
                       </div>
-                      <span
-                        className={`rounded px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider ${
-                          isTv
-                            ? 'rounded-full bg-[#111111] text-[#D8FA00]'
-                            : 'bg-[#007A3D] text-white'
-                        }`}
-                      >
+                      <span className="rounded bg-[#007A3D] px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider text-white">
                         {activeStation.status}
                       </span>
                     </div>
@@ -594,15 +465,10 @@ export function Projects({
                       {activeStation.technicalDetail}
                     </p>
 
-                    {/* Visual Screenshot Slot */}
                     <div
                       role="img"
                       aria-label={`Placeholder screenshot untuk proyek ${activeStation.name}`}
-                      className={`mt-4 flex min-h-[88px] flex-col items-center justify-center border border-dashed px-4 py-4 text-center ${
-                        isTv
-                          ? 'rounded-2xl border-[#111111]/35 bg-[#EFEFEF]'
-                          : 'rounded border-[#181A1F]/35 bg-[#FAF8F3]'
-                      }`}
+                      className="mt-4 flex min-h-[88px] flex-col items-center justify-center rounded border border-dashed border-[#181A1F]/35 bg-[#FAF8F3] px-4 py-4 text-center"
                     >
                       <span className="font-mono text-xs font-bold text-[#181A1F]">
                         {activeStation.screenshotPlaceholder}
@@ -642,14 +508,7 @@ export function Projects({
                       </ul>
                     </div>
 
-                    {/* Proof & Verification Placeholders */}
-                    <div
-                      className={`mt-4 border p-3.5 font-mono text-[11px] ${
-                        isTv
-                          ? 'rounded-2xl border-[#111111]/20 bg-[#EFEFEF]'
-                          : 'rounded border-[#181A1F]/20 bg-[#FAF8F3]'
-                      }`}
-                    >
+                    <div className="mt-4 rounded border border-[#181A1F]/20 bg-[#FAF8F3] p-3.5 font-mono text-[11px]">
                       <div className="font-bold uppercase tracking-wider text-[#181A1F]">
                         Verification &amp; Proof
                       </div>
@@ -674,11 +533,7 @@ export function Projects({
                     {activeStation.stack.map((tech) => (
                       <span
                         key={tech}
-                        className={
-                          isTv
-                            ? 'rounded-full bg-[#111111] px-3 py-0.5 font-mono text-xs font-bold text-[#D8FA00]'
-                            : 'rounded border border-[#181A1F]/25 bg-[#FAF8F3] px-3 py-0.5 font-mono text-xs font-semibold text-[#181A1F]'
-                        }
+                        className="rounded border border-[#181A1F]/25 bg-[#FAF8F3] px-3 py-0.5 font-mono text-xs font-semibold text-[#181A1F]"
                       >
                         {tech}
                       </span>
@@ -694,60 +549,32 @@ export function Projects({
       {/* Full-Scan Timetable Ledger below the live train track */}
       <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal delayMs={70}>
-          <div
-            className={
-              isTv
-                ? 'overflow-hidden rounded-2xl border border-white/15 bg-[#1B1C20]'
-                : 'border border-[#181A1F]/20 bg-[#FAF8F3]'
-            }
-          >
-            <div
-              className={`px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider ${
-                isTv
-                  ? 'border-b border-white/15 bg-[#0B0B0D] text-[#D8FA00]'
-                  : 'border-b border-[#181A1F]/15 bg-[#181A1F] text-[#F5F3EE]'
-              }`}
-            >
+          <div className="border border-[#181A1F]/20 bg-[#FAF8F3]">
+            <div className="border-b border-[#181A1F]/15 bg-[#181A1F] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#F5F3EE]">
               ALL STATIONS TIMETABLE ({filteredStations.length})
             </div>
-            <div className={isTv ? 'divide-y divide-white/10' : 'divide-y divide-[#181A1F]/12'}>
+            <div className="divide-y divide-[#181A1F]/12">
               {filteredStations.map((station) => (
                 <div
                   key={station.id}
                   className="grid grid-cols-1 gap-3 px-4 py-4 md:grid-cols-12 md:items-center"
                 >
                   <div className="md:col-span-3">
-                    <div
-                      className={`font-mono text-[11px] font-bold tabular-nums ${
-                        isTv ? 'text-[#D8FA00]' : 'text-[#4A4E57]'
-                      }`}
-                    >
+                    <div className="font-mono text-[11px] font-bold tabular-nums text-[#4A4E57]">
                       {station.id} · {station.platform} · {station.status}
                     </div>
-                    <div
-                      className={`font-display text-base font-bold ${
-                        isTv ? 'text-[#FFFFFF]' : 'text-[#181A1F]'
-                      }`}
-                    >
+                    <div className="font-display text-base font-bold text-[#181A1F]">
                       {station.name}
                     </div>
                   </div>
-                  <div
-                    className={`text-sm leading-relaxed md:col-span-5 ${
-                      isTv ? 'text-[#D4D4D8]' : 'text-[#2D3138]'
-                    }`}
-                  >
+                  <div className="text-sm leading-relaxed text-[#2D3138] md:col-span-5">
                     {station.summary}
                   </div>
                   <div className="flex flex-wrap gap-1.5 md:col-span-4 md:justify-end">
                     {station.stack.map((tech) => (
                       <span
                         key={tech}
-                        className={
-                          isTv
-                            ? 'rounded-full border border-white/20 bg-[#0B0B0D] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#F4F4F5]'
-                            : 'rounded border border-[#181A1F]/20 bg-[#F5F3EE] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#181A1F]'
-                        }
+                        className="rounded border border-[#181A1F]/20 bg-[#F5F3EE] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#181A1F]"
                       >
                         {tech}
                       </span>

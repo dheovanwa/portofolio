@@ -51,62 +51,10 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-@font-face {
-  font-family: "Anton";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/anton-400-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Anton";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/anton-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Kanit";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/kanit-400-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Kanit";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/kanit-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Kanit";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/kanit-700-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Kanit";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/kanit-700-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @theme {
   --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-tv-display: "Anton", ui-sans-serif, system-ui, sans-serif;
-  --font-tv-sans: "Kanit", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
@@ -115,13 +63,12 @@
   }
 
   :root:has(> head > meta[name="color-scheme"][content="dark"]),
-  :root[data-theme="tv"],
   :root[data-color-mode="dark"] {
     color-scheme: dark;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="light"]),
-  :root[data-theme="station"][data-color-mode="light"] {
+  :root[data-color-mode="light"] {
     color-scheme: light;
   }
 
@@ -132,34 +79,13 @@
     color: #181a1f;
   }
 
-  html[data-theme="tv"] {
-    font-family: var(--font-tv-sans);
-    background-color: #121214;
-    color: #f4f4f5;
-  }
-
-  html[data-theme="tv"] .font-display {
-    font-family: var(--font-tv-display);
-    font-weight: 400;
-  }
-
   ::selection {
     background-color: #007a3d;
     color: #f5f3ee;
   }
 
-  html[data-theme="tv"] ::selection {
-    background-color: #d8fa00;
-    color: #000000;
-  }
-
   :focus-visible {
     outline: 2px solid #007a3d;
-    outline-offset: 2px;
-  }
-
-  html[data-theme="tv"] :focus-visible {
-    outline: 2px solid #d8fa00;
     outline-offset: 2px;
   }
 
@@ -184,94 +110,80 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #181a1f;
   }
-
-  html[data-theme="tv"] ::-webkit-scrollbar-track {
-    background: #121214;
-  }
-
-  html[data-theme="tv"] ::-webkit-scrollbar-thumb {
-    background: #3b3d44;
-    border-radius: 9999px;
-    border: 2px solid #121214;
-  }
-
-  html[data-theme="tv"] ::-webkit-scrollbar-thumb:hover {
-    background: #d8fa00;
-  }
 }
 
 /* Unlayered Night Transit Atlas overrides (beats @layer utilities in Tailwind v4) */
-html[data-theme="station"][data-color-mode="dark"] {
+html[data-color-mode="dark"] {
   color-scheme: dark;
   background-color: #111315;
   color: #f2efe9;
 }
 
-html[data-theme="station"][data-color-mode="dark"] body {
+html[data-color-mode="dark"] body {
   background-color: #111315;
   color: #f2efe9;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .atlas-grid {
+html[data-color-mode="dark"] .atlas-grid {
   background-color: #111315;
   background-image:
     linear-gradient(to right, rgba(242, 239, 233, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(242, 239, 233, 0.05) 1px, transparent 1px);
 }
 
-html[data-theme="station"][data-color-mode="dark"] .bg-\[\#F5F3EE\],
-html[data-theme="station"][data-color-mode="dark"] .bg-\[\#F5F3EE\]\/95 {
+html[data-color-mode="dark"] .bg-\[\#F5F3EE\],
+html[data-color-mode="dark"] .bg-\[\#F5F3EE\]\/95 {
   background-color: #111315;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .bg-\[\#ECE8DF\] {
+html[data-color-mode="dark"] .bg-\[\#ECE8DF\] {
   background-color: #181b1f;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .bg-\[\#FAF8F3\] {
+html[data-color-mode="dark"] .bg-\[\#FAF8F3\] {
   background-color: #1f2329;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .text-\[\#181A1F\] {
+html[data-color-mode="dark"] .text-\[\#181A1F\] {
   color: #f2efe9;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .text-\[\#2D3138\] {
+html[data-color-mode="dark"] .text-\[\#2D3138\] {
   color: #d6d3cd;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .text-\[\#4A4E57\] {
+html[data-color-mode="dark"] .text-\[\#4A4E57\] {
   color: #a9afb8;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .text-\[\#007A3D\] {
+html[data-color-mode="dark"] .text-\[\#007A3D\] {
   color: #34d399;
 }
 
-html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/15,
-html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/12,
-html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/20,
-html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/25,
-html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/35,
-html[data-theme="station"][data-color-mode="dark"] .border-\[\#181A1F\]\/40 {
+html[data-color-mode="dark"] .border-\[\#181A1F\]\/15,
+html[data-color-mode="dark"] .border-\[\#181A1F\]\/12,
+html[data-color-mode="dark"] .border-\[\#181A1F\]\/20,
+html[data-color-mode="dark"] .border-\[\#181A1F\]\/25,
+html[data-color-mode="dark"] .border-\[\#181A1F\]\/35,
+html[data-color-mode="dark"] .border-\[\#181A1F\]\/40 {
   border-color: rgba(242, 239, 233, 0.18);
 }
 
-html[data-theme="station"][data-color-mode="dark"] .divide-\[\#181A1F\]\/15 > :not(:last-child),
-html[data-theme="station"][data-color-mode="dark"] .divide-\[\#181A1F\]\/12 > :not(:last-child) {
+html[data-color-mode="dark"] .divide-\[\#181A1F\]\/15 > :not(:last-child),
+html[data-color-mode="dark"] .divide-\[\#181A1F\]\/12 > :not(:last-child) {
   border-color: rgba(242, 239, 233, 0.14);
 }
 
-html[data-theme="station"][data-color-mode="dark"] .bg-\[\#181A1F\] {
+html[data-color-mode="dark"] .bg-\[\#181A1F\] {
   background-color: #2b3038;
   color: #f2efe9;
 }
 
-html[data-theme="station"][data-color-mode="dark"] ::-webkit-scrollbar-track {
+html[data-color-mode="dark"] ::-webkit-scrollbar-track {
   background: #111315;
 }
 
-html[data-theme="station"][data-color-mode="dark"] ::-webkit-scrollbar-thumb {
+html[data-color-mode="dark"] ::-webkit-scrollbar-thumb {
   background: #3b424d;
   border: 2px solid #111315;
 }
@@ -281,41 +193,6 @@ html[data-theme="station"][data-color-mode="dark"] ::-webkit-scrollbar-thumb {
     linear-gradient(to right, rgba(24, 26, 31, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(24, 26, 31, 0.06) 1px, transparent 1px);
   background-size: 48px 48px;
-}
-
-.zzz-stripes-dark {
-  background-color: #141518;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.035) 0px,
-    rgba(255, 255, 255, 0.035) 2px,
-    transparent 2px,
-    transparent 12px
-  );
-}
-
-.zzz-stripes-light {
-  background-color: #e4e5e8;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(0, 0, 0, 0.035) 0px,
-    rgba(0, 0, 0, 0.035) 2px,
-    transparent 2px,
-    transparent 14px
-  );
-}
-
-.zzz-filmstrip {
-  height: 22px;
-  background-color: #0b0b0d;
-  background-image: radial-gradient(
-    circle,
-    #f4f4f5 0,
-    #f4f4f5 3.5px,
-    transparent 4px
-  );
-  background-size: 24px 22px;
-  background-position: 0 center;
 }
 
 @keyframes route-pulse {
