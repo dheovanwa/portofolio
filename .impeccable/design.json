@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "name": "Dheovan Winata Alvian — Jakarta AI & Software Route Atlas",
+  "colors": {
+    "map-ground": "#F5F3EE",
+    "map-surface": "#ECE8DF",
+    "map-card": "#FAF8F3",
+    "map-ink": "#181A1F",
+    "map-muted": "#4A4E57",
+    "transit-emerald": "#008844",
+    "transit-emerald-action": "#007A3D",
+    "transit-red": "#D63329"
+  },
+  "typography": {
+    "display": "Archivo",
+    "body": "Public Sans",
+    "mono": "JetBrains Mono"
+  },
+  "browserSurfaces": {
+    "selectionBackground": "#007A3D",
+    "selectionColor": "#F5F3EE",
+    "focusRing": "2px solid #007A3D"
+  }
+}

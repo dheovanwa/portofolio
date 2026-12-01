@@ -1,0 +1,18 @@
+{
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T13:01:37.703Z",
+        "reason": "user confirmed: Jakarta Commuter Route Atlas uncoated map stock (#F5F3EE) selected by user"
+      }
+    ]
+  }
+}

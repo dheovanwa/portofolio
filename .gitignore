@@ -1,0 +1,18 @@
+# Dependencies & Build
+node_modules/
+dist/
+*.local
+
+# Environment
+.env
+.env.*
+
+# Editor & OS
+.DS_Store
+.vscode/
+
+# Impeccable runtime & local-only artifacts
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/config.local.json
