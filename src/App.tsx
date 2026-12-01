@@ -13,7 +13,8 @@ interface NavLink {
 const NAV_LINKS: NavLink[] = [
   { label: 'DOSSIER', href: '#about' },
   { label: 'STATIONS (5)', href: '#projects' },
-  { label: 'CREDENTIALS', href: '#experience' },
+  { label: 'CREDENTIALS', href: '#credentials' },
+  { label: '2025 TRACK', href: '#competitions' },
   { label: 'CONTACT', href: '#contact' },
 ];
 
