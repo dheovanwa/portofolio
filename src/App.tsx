@@ -218,13 +218,11 @@ export function App() {
             theme={theme}
           />
         </SpaceshipSection>
-        <SpaceshipSection layerIndex={2}>
-          <Projects
-            selectedStationId={selectedStationId}
-            onSelectStation={setSelectedStationId}
-            theme={theme}
-          />
-        </SpaceshipSection>
+        <Projects
+          selectedStationId={selectedStationId}
+          onSelectStation={setSelectedStationId}
+          theme={theme}
+        />
         <SpaceshipSection layerIndex={3}>
           <ExperienceSkills theme={theme} />
         </SpaceshipSection>
