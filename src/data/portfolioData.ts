@@ -2,11 +2,20 @@ export type StationId = 'ST-01' | 'ST-02' | 'ST-03' | 'ST-04' | 'ST-05';
 
 export type ProjectCategory = 'AI & ML' | 'Full-Stack' | 'Mobile';
 
+export type ProjectStatus = 'LIVE' | 'ACTIVE' | 'DEPLOYED' | 'FIELD';
+
+export const STATUS_DESCRIPTIONS: Record<ProjectStatus, string> = {
+  LIVE: 'Aplikasi web aktif dan dapat diakses langsung',
+  ACTIVE: 'Dalam pengembangan fitur lanjutan secara aktif',
+  DEPLOYED: 'Model dan layanan inference sudah terpasang',
+  FIELD: 'Prototipe lapangan siap uji coba',
+};
+
 export interface ProjectStation {
   id: StationId;
   name: string;
-  coordinates: string;
-  status: 'LIVE' | 'ACTIVE' | 'DEPLOYED' | 'FIELD';
+  platform: string;
+  status: ProjectStatus;
   line: 'emerald' | 'red';
   lineLabel: string;
   categories: ProjectCategory[];
@@ -14,13 +23,17 @@ export interface ProjectStation {
   technicalDetail: string;
   highlights: string[];
   stack: string[];
+  demoPlaceholder: string;
+  repoPlaceholder: string;
+  metricsPlaceholder: string;
+  screenshotPlaceholder: string;
 }
 
 export const PROJECT_STATIONS: ProjectStation[] = [
   {
     id: 'ST-01',
     name: 'NoFake',
-    coordinates: '6.201°S 106.781°E',
+    platform: 'Web App',
     status: 'LIVE',
     line: 'emerald',
     lineLabel: 'Full-Stack Web',
@@ -35,11 +48,15 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Antarmuka React + TypeScript yang ringan untuk inspeksi bukti klaim.',
     ],
     stack: ['React', 'TypeScript', 'Firebase', 'Web-scraper'],
+    demoPlaceholder: '[TODO: isi link demo NoFake]',
+    repoPlaceholder: '[TODO: isi link repo NoFake]',
+    metricsPlaceholder: '[TODO: isi metrik NoFake, mis. akurasi / waktu proses / jumlah uji]',
+    screenshotPlaceholder: '[SCREENSHOT: NoFake]',
   },
   {
     id: 'ST-02',
     name: 'DeepPlan',
-    coordinates: '6.204°S 106.785°E',
+    platform: 'Android + ML',
     status: 'ACTIVE',
     line: 'red',
     lineLabel: 'Mobile + ML',
@@ -54,11 +71,15 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Integrasi API terstruktur antara klien mobile dan inference backend.',
     ],
     stack: ['Kotlin', 'Python ML'],
+    demoPlaceholder: '[TODO: isi link demo / APK DeepPlan]',
+    repoPlaceholder: '[TODO: isi link repo DeepPlan]',
+    metricsPlaceholder: '[TODO: isi metrik DeepPlan, mis. akurasi estimasi / pengguna uji]',
+    screenshotPlaceholder: '[SCREENSHOT: DeepPlan]',
   },
   {
     id: 'ST-03',
     name: 'BINUS Support Chatbot',
-    coordinates: '6.200°S 106.783°E',
+    platform: 'NLP / LLM',
     status: 'DEPLOYED',
     line: 'red',
     lineLabel: 'LLM Fine-Tuning',
@@ -73,11 +94,16 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Pengujian relevansi jawaban untuk meminimalkan halusinasi informasi kampus.',
     ],
     stack: ['LLM fine-tuning', 'HuggingFace', 'Python'],
+    demoPlaceholder: '[TODO: isi link demo / HuggingFace Space BINUS Support Chatbot]',
+    repoPlaceholder: '[TODO: isi link repo BINUS Support Chatbot]',
+    metricsPlaceholder:
+      '[TODO: isi metrik BINUS Support Chatbot, mis. ukuran dataset / skor evaluasi]',
+    screenshotPlaceholder: '[SCREENSHOT: BINUS Support Chatbot]',
   },
   {
     id: 'ST-04',
     name: 'Serenity',
-    coordinates: '6.208°S 106.790°E',
+    platform: 'Real-Time Web',
     status: 'LIVE',
     line: 'emerald',
     lineLabel: 'Real-Time TS',
@@ -92,11 +118,15 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Antarmuka tenang dan terstruktur untuk interaksi harian yang konsisten.',
     ],
     stack: ['TypeScript', 'Firebase real-time'],
+    demoPlaceholder: '[TODO: isi link demo Serenity]',
+    repoPlaceholder: '[TODO: isi link repo Serenity]',
+    metricsPlaceholder: '[TODO: isi metrik Serenity, mis. latensi sync / jumlah pengguna]',
+    screenshotPlaceholder: '[SCREENSHOT: Serenity]',
   },
   {
     id: 'ST-05',
     name: 'PreFarm',
-    coordinates: '6.212°S 106.795°E',
+    platform: 'Cross-Platform',
     status: 'FIELD',
     line: 'emerald',
     lineLabel: 'AgriTech Mobile + ML',
@@ -111,6 +141,49 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Penyimpanan data historis dan autentikasi terpusat di Firebase.',
     ],
     stack: ['Flutter', 'Firebase', 'ML'],
+    demoPlaceholder: '[TODO: isi link demo PreFarm]',
+    repoPlaceholder: '[TODO: isi link repo PreFarm]',
+    metricsPlaceholder: '[TODO: isi metrik PreFarm, mis. akurasi prediksi / skenario uji]',
+    screenshotPlaceholder: '[SCREENSHOT: PreFarm]',
+  },
+];
+
+export interface EducationItem {
+  institution: string;
+  program: string;
+  period: string;
+  focus: string;
+}
+
+export const EDUCATION_HISTORY: EducationItem[] = [
+  {
+    institution: 'BINUS University',
+    program: 'Program Fast-Track S1–S2 AI & Software Engineering',
+    period: '2023 – 2027/2028 (diharapkan)',
+    focus: 'Artificial Intelligence, Machine Learning, dan Full-Stack Software Engineering',
+  },
+];
+
+export interface ActivityItem {
+  role: string;
+  context: string;
+  period: string;
+  detail: string;
+}
+
+export const ACTIVITIES_HISTORY: ActivityItem[] = [
+  {
+    role: 'Proyek Akademik & Kompetisi Tim (AI & Full-Stack)',
+    context: 'BINUS University & Kompetisi Nasional/Regional',
+    period: '2023 – Sekarang',
+    detail:
+      'Membangun 5 proyek terpasang (NoFake, DeepPlan, BINUS Support Chatbot, Serenity, PreFarm) serta berpartisipasi dalam 4 kompetisi teknologi 2025.',
+  },
+  {
+    role: '[TODO: isi pengalaman asisten lab / magang / freelance / open source jika ada]',
+    context: '[TODO: isi nama organisasi / lab / proyek]',
+    period: '[TODO: isi bulan/tahun]',
+    detail: '[TODO: isi peran dan kontribusi spesifik]',
   },
 ];
 
@@ -118,7 +191,9 @@ export interface CompetitionItem {
   name: string;
   year: string;
   track: string;
-  note: string;
+  role: string;
+  built: string;
+  outcome: string;
 }
 
 export const COMPETITIONS_2025: CompetitionItem[] = [
@@ -126,25 +201,33 @@ export const COMPETITIONS_2025: CompetitionItem[] = [
     name: 'APAC Solution Challenge',
     year: '2025',
     track: 'Regional Google Developer Track',
-    note: 'Membangun solusi berbasis AI & Cloud untuk dampak sosial regional Asia-Pasifik.',
+    role: '[TODO: isi peran tim, mis. AI / Full-Stack Developer]',
+    built: 'Solusi berbasis AI & Cloud untuk dampak sosial regional Asia-Pasifik.',
+    outcome: '[TODO: isi hasil/peringkat APAC Solution Challenge jika ada]',
   },
   {
     name: 'Alibaba GenAI Hackathon',
     year: '2025',
     track: 'Generative AI & Cloud',
-    note: 'Eksplorasi arsitektur GenAI dan deployment cepat di ekosistem Alibaba Cloud.',
+    role: '[TODO: isi peran tim, mis. GenAI Engineer]',
+    built: 'Prototipe arsitektur GenAI dan deployment di ekosistem Alibaba Cloud.',
+    outcome: '[TODO: isi hasil/peringkat Alibaba GenAI Hackathon jika ada]',
   },
   {
     name: 'TechnoScape',
     year: '2025',
     track: 'BNCC National Tech Competition',
-    note: 'Kompetisi rekayasa perangkat lunak nasional di lingkungan BINUS.',
+    role: '[TODO: isi peran tim]',
+    built: 'Aplikasi perangkat lunak untuk kompetisi rekayasa teknologi tingkat nasional.',
+    outcome: '[TODO: isi hasil/peringkat TechnoScape jika ada]',
   },
   {
     name: 'Find IT! UGM',
     year: '2025',
     track: 'National IT Competition',
-    note: 'Kompetisi teknologi tingkat nasional Universitas Gadjah Mada.',
+    role: '[TODO: isi peran tim]',
+    built: 'Solusi teknologi informasi pada kompetisi tingkat nasional Universitas Gadjah Mada.',
+    outcome: '[TODO: isi hasil/peringkat Find IT! UGM jika ada]',
   },
 ];
 
@@ -152,6 +235,7 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   code: string;
+  date: string;
   focus: string;
 }
 
@@ -160,25 +244,22 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: 'AWS Certified AI Practitioner',
     issuer: 'Amazon Web Services',
     code: 'AIF-C01',
+    date: '[TODO: isi bulan/tahun terbit]',
     focus: 'Foundational AI, ML & Generative AI on AWS',
   },
   {
     title: 'Alibaba Cloud Certified Associate (ACA)',
     issuer: 'Alibaba Cloud',
     code: 'ACA',
+    date: '[TODO: isi bulan/tahun terbit]',
     focus: 'Cloud Computing Architecture & Operations',
   },
   {
     title: 'Microsoft Certified: Azure AI Fundamentals',
     issuer: 'Microsoft',
     code: 'AI-900',
+    date: '[TODO: isi bulan/tahun terbit]',
     focus: 'Machine Learning, Computer Vision & NLP Workloads',
-  },
-  {
-    title: 'Sertifikasi Cloud & AI Pendukung',
-    issuer: 'Multi-Cloud & ML Programs',
-    code: 'VERIFIED',
-    focus: 'Sertifikasi lanjutan terkait AI engineering, data, dan deployment cloud',
   },
 ];
 
@@ -189,28 +270,28 @@ export interface StackGroup {
 
 export const TECH_STACK_GROUPS: StackGroup[] = [
   {
-    group: 'Core Languages & AI',
+    group: 'Core Languages & AI (Dipakai di Proyek)',
     items: [
-      { name: 'Python', role: 'ML pipelines, LLM fine-tuning, backend inference' },
-      { name: 'Kotlin', role: 'Native Android engineering' },
-      { name: 'TypeScript', role: 'Type-safe frontend & full-stack logic' },
-      { name: 'HuggingFace', role: 'Fine-tuning & evaluasi model bahasa' },
+      { name: 'Python', role: 'Python ML di DeepPlan & fine-tuning LLM di BINUS Support Chatbot' },
+      { name: 'TypeScript', role: 'Aplikasi web end-to-end di NoFake & Serenity' },
+      { name: 'Kotlin', role: 'Aplikasi Android native di DeepPlan' },
+      { name: 'HuggingFace', role: 'Fine-tuning LLM di BINUS Support Chatbot' },
     ],
   },
   {
-    group: 'Frontend & Mobile',
+    group: 'Frontend, Mobile & Data Real-Time',
     items: [
-      { name: 'React', role: 'Interactive web interfaces & state architecture' },
-      { name: 'Flutter', role: 'Cross-platform mobile apps' },
-      { name: 'Tailwind CSS', role: 'Utility-first layout & responsive styling' },
+      { name: 'React', role: 'Antarmuka web di NoFake' },
+      { name: 'Flutter', role: 'Aplikasi mobile lintas platform di PreFarm' },
+      { name: 'Firebase', role: 'Real-time sync & backend di NoFake, Serenity, dan PreFarm' },
+      { name: 'Web-scraper', role: 'Pipeline ekstraksi konten sumber di NoFake' },
     ],
   },
   {
-    group: 'Cloud & Real-Time Infra',
+    group: 'Cloud & Styling',
     items: [
-      { name: 'Cloud (AWS, Alibaba, Azure)', role: 'AI deployment, compute & managed services' },
-      { name: 'Firebase', role: 'Real-time database, auth & hosting' },
-      { name: 'Web-scraper', role: 'Automated data extraction pipelines' },
+      { name: 'Cloud (AWS, Alibaba, Azure)', role: 'Dasar arsitektur cloud & AI (tersertifikasi)' },
+      { name: 'Tailwind CSS', role: 'Styling responsif pada aplikasi web' },
     ],
   },
 ];
