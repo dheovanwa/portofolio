@@ -124,14 +124,49 @@ export function App() {
       <footer className="border-t border-[#181A1F]/15 bg-[#ECE8DF]">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 font-mono text-xs text-[#4A4E57] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p className="tabular-nums">
-            6.201°S 106.781°E · Dheovan Winata Alvian · BINUS AI &amp; Software Engineering
+            Dheovan Winata Alvian · BINUS Fast-Track S1–S2 AI &amp; Software Engineering
           </p>
-          <a
-            href="#about"
-            className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
-          >
-            Kembali ke Terminus ↑
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="mailto:dheovan@dheovanalvian.my.id"
+              aria-label="Email dheovan@dheovanalvian.my.id"
+              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+            >
+              Email
+            </a>
+            <a
+              href="https://www.linkedin.com/in/dheovan-wa"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Dheovan Winata Alvian (tab baru)"
+              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/dheovanwa"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Dheovan Winata Alvian (tab baru)"
+              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+            >
+              GitHub
+            </a>
+            <a
+              href="/cv-dheovan-winata-alvian.pdf"
+              download="cv-dheovan-winata-alvian.pdf"
+              aria-label="Download CV Dheovan Winata Alvian"
+              className="font-semibold text-[#007A3D] hover:underline"
+            >
+              CV (PDF)
+            </a>
+            <a
+              href="#about"
+              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+            >
+              Top ↑
+            </a>
+          </div>
         </div>
       </footer>
     </div>
