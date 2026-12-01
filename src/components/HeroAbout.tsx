@@ -1,14 +1,19 @@
 import { COMPETITIONS_2025, PROJECT_STATIONS, type StationId } from '../data/portfolioData';
+import type { PortfolioTheme } from './ThemeSwitch';
 
 interface HeroAboutProps {
   selectedStationId?: StationId;
   onSelectStation?: (id: StationId) => void;
+  theme?: PortfolioTheme;
 }
 
 export function HeroAbout({
   selectedStationId = 'ST-01',
   onSelectStation,
+  theme = 'station',
 }: HeroAboutProps) {
+  const isTv = theme === 'tv';
+
   const handleStationClick = (id: StationId) => {
     onSelectStation?.(id);
     const el = document.getElementById('projects');
@@ -16,6 +21,186 @@ export function HeroAbout({
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  if (isTv) {
+    return (
+      <section
+        id="about"
+        className="zzz-stripes-light relative overflow-hidden pb-12 pt-6 text-[#111111] sm:pb-16 sm:pt-10"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2 top-8 hidden select-none font-display text-[88px] leading-none tracking-tight text-black/[0.06] [writing-mode:vertical-rl] lg:block"
+        >
+          DHEOVAN
+        </div>
+
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="relative overflow-hidden rounded-[28px] border-2 border-[#111111] bg-[#141518] text-[#F4F4F5]">
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* White Left Info Rail */}
+              <div className="relative z-10 flex flex-col justify-between bg-[#FFFFFF] p-6 text-[#111111] sm:p-8 lg:col-span-5">
+                <div>
+                  <div className="flex items-start gap-4">
+                    <div
+                      role="img"
+                      aria-label="Placeholder foto Dheovan Winata Alvian"
+                      className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-xl border-2 border-dashed border-[#111111]/40 bg-[#EFEFEF] p-1.5 text-center sm:h-24 sm:w-24"
+                    >
+                      <span className="font-mono text-[9px] font-bold leading-tight text-[#111111]">
+                        [FOTO: Dheovan Winata Alvian]
+                      </span>
+                    </div>
+
+                    <div>
+                      <h1
+                        className="font-display text-3xl uppercase leading-[0.95] tracking-tight text-[#111111] sm:text-4xl lg:text-[2.85rem]"
+                        style={{ textWrap: 'balance' }}
+                      >
+                        Dheovan Winata Alvian
+                      </h1>
+                      <p className="mt-2 font-mono text-xs font-bold leading-snug text-[#111111] sm:text-sm">
+                        Program Fast-Track S1–S2 AI &amp; Software Engineering, BINUS University
+                        (2023–2027/2028)
+                      </p>
+                    </div>
+                  </div>
+
+                  <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#27272A]">
+                    Membangun aplikasi{' '}
+                    <span className="font-bold text-[#111111]">AI terapan</span> (fine-tuning
+                    LLM, pipeline ML) dan{' '}
+                    <span className="font-bold text-[#111111]">Full-Stack &amp; Mobile</span>{' '}
+                    untuk tim produk dan kebutuhan nyata—dibuktikan lewat 5 proyek terpasang
+                    serta 3 sertifikasi cloud/AI (AWS, Alibaba Cloud, Azure).
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <a
+                      href="#projects"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#D8FA00] px-6 py-3 font-sans text-sm font-bold uppercase tracking-wide text-[#000000] transition-transform hover:-translate-y-0.5 hover:bg-[#C6E800]"
+                    >
+                      <span>Inspect 5 Stations</span>
+                      <svg
+                        className="h-4 w-4"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        aria-hidden="true"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 12h14m-6-6 6 6-6 6"
+                        />
+                      </svg>
+                    </a>
+                    <a
+                      href="#credentials"
+                      className="inline-flex items-center gap-2 rounded-full border-2 border-[#111111] px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-[#111111] transition-colors hover:bg-[#111111] hover:text-[#FFFFFF]"
+                    >
+                      <span>Education &amp; Certs</span>
+                    </a>
+                  </div>
+                </div>
+
+                <p className="mt-6 border-t-2 border-[#111111]/10 pt-4 font-mono text-xs leading-relaxed text-[#52565E]">
+                  Di balik layar: ngoding ditemani kopi &amp; Domino&apos;s Pizza via GrabFood,
+                  serta rutin commuting Jakarta naik GoRide/GrabBike.
+                </p>
+              </div>
+
+              {/* Right CRT / TV Mode Console */}
+              <div className="zzz-stripes-dark relative flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="-skew-x-6 rounded-xl border-2 border-[#D8FA00] bg-[#0B0B0D] px-4 py-2">
+                    <div className="skew-x-6 font-display text-xl uppercase tracking-wider text-[#D8FA00]">
+                      TV MODE // CH-01..05
+                    </div>
+                  </div>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#D4D4D8]">
+                    5 SHIPPED STATIONS
+                  </span>
+                </div>
+
+                <div className="my-6 space-y-2.5">
+                  {PROJECT_STATIONS.map((station) => {
+                    const isActive = selectedStationId === station.id;
+                    return (
+                      <button
+                        key={station.id}
+                        type="button"
+                        onClick={() => handleStationClick(station.id)}
+                        className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all ${
+                          isActive
+                            ? 'border-[#D8FA00] bg-[#D8FA00] text-[#000000]'
+                            : 'border-white/15 bg-[#1B1C20]/90 text-[#F4F4F5] hover:border-[#D8FA00]/70 hover:bg-[#22242A]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <span
+                            className={`-skew-x-12 rounded px-2 py-0.5 font-display text-sm tabular-nums ${
+                              isActive
+                                ? 'bg-[#000000] text-[#D8FA00]'
+                                : 'bg-white/10 text-[#D8FA00]'
+                            }`}
+                          >
+                            <span className="inline-block skew-x-12">{station.id}</span>
+                          </span>
+                          <div>
+                            <div className="font-display text-lg uppercase leading-none tracking-wide">
+                              {station.name}
+                            </div>
+                            <div
+                              className={`mt-1 font-mono text-[11px] ${
+                                isActive ? 'text-[#18181B]' : 'text-[#D4D4D8]'
+                              }`}
+                            >
+                              {station.platform} · {station.stack.join(' · ')}
+                            </div>
+                          </div>
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                            isActive
+                              ? 'bg-[#000000] text-[#FFFFFF]'
+                              : 'bg-white/10 text-[#D8FA00]'
+                          }`}
+                        >
+                          {station.status}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="border-t border-white/10 pt-4">
+                  <div className="mb-2.5 flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-wider text-[#D4D4D8]">
+                    <span>2025 EXPRESS STOPS</span>
+                    <a href="#competitions" className="text-[#D8FA00] hover:underline">
+                      LIHAT DETAIL →
+                    </a>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                    {COMPETITIONS_2025.map((comp) => (
+                      <a
+                        key={comp.name}
+                        href="#competitions"
+                        className="rounded-lg border border-white/15 bg-[#0B0B0D] px-2.5 py-2 text-center font-sans text-xs font-bold text-[#F4F4F5] transition-colors hover:border-[#D8FA00] hover:text-[#D8FA00]"
+                      >
+                        {comp.name}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section
@@ -28,7 +213,6 @@ export function HeroAbout({
           {/* Left Column: Identity, Photo Slot & Value Proposition */}
           <div className="lg:col-span-5">
             <div className="flex items-start gap-4">
-              {/* Professional Photo Placeholder Slot */}
               <div
                 role="img"
                 aria-label="Placeholder foto Dheovan Winata Alvian"
@@ -363,7 +547,6 @@ export function HeroAbout({
 
         {/* Fold Anchor: Station Index + 2025 Express Stops */}
         <div className="grid grid-cols-1 gap-6 border-t border-[#181A1F]/15 py-6 lg:grid-cols-12">
-          {/* Station Index */}
           <div className="lg:col-span-6">
             <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
               STATION INDEX
@@ -401,7 +584,6 @@ export function HeroAbout({
             </div>
           </div>
 
-          {/* 2025 Express Stops */}
           <div className="lg:col-span-6">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
