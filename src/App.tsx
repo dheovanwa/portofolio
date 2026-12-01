@@ -4,6 +4,7 @@ import { HeroAbout } from './components/HeroAbout';
 import { Projects } from './components/Projects';
 import { ExperienceSkills } from './components/ExperienceSkills';
 import { ContactTerminus } from './components/ContactTerminus';
+import { SpaceshipSection } from './components/SpaceshipSection';
 import { ThemeSwitch, type PortfolioTheme } from './components/ThemeSwitch';
 import type { StationId } from './data/portfolioData';
 
@@ -208,28 +209,36 @@ export function App() {
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1">
-        <HeroAbout
-          selectedStationId={selectedStationId}
-          onSelectStation={setSelectedStationId}
-          theme={theme}
-        />
-        <Projects
-          selectedStationId={selectedStationId}
-          onSelectStation={setSelectedStationId}
-          theme={theme}
-        />
-        <ExperienceSkills theme={theme} />
-        <ContactTerminus theme={theme} />
+      {/* Main Content (Spaceship-style layered sticky sections on desktop) */}
+      <main className="flex-1 overflow-x-clip">
+        <SpaceshipSection layerIndex={1} isFirst>
+          <HeroAbout
+            selectedStationId={selectedStationId}
+            onSelectStation={setSelectedStationId}
+            theme={theme}
+          />
+        </SpaceshipSection>
+        <SpaceshipSection layerIndex={2}>
+          <Projects
+            selectedStationId={selectedStationId}
+            onSelectStation={setSelectedStationId}
+            theme={theme}
+          />
+        </SpaceshipSection>
+        <SpaceshipSection layerIndex={3}>
+          <ExperienceSkills theme={theme} />
+        </SpaceshipSection>
+        <SpaceshipSection layerIndex={4}>
+          <ContactTerminus theme={theme} />
+        </SpaceshipSection>
       </main>
 
       {/* Footer */}
       <footer
         className={
           isTv
-            ? 'border-t border-white/10 bg-[#111111] text-[#A1A1AA]'
-            : 'border-t border-[#181A1F]/15 bg-[#ECE8DF] text-[#4A4E57]'
+            ? 'relative z-50 border-t border-white/10 bg-[#111111] text-[#A1A1AA]'
+            : 'relative z-50 border-t border-[#181A1F]/15 bg-[#ECE8DF] text-[#4A4E57]'
         }
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 font-mono text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
