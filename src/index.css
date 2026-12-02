@@ -162,7 +162,8 @@ html[data-color-mode="dark"] .text-\[\#4A4E57\] {
   color: #a9afb8;
 }
 
-html[data-color-mode="dark"] .text-\[\#007A3D\] {
+html[data-color-mode="dark"] .text-\[\#007A3D\],
+html[data-color-mode="dark"] .hover\:text-\[\#007A3D\]:hover {
   color: #34d399;
 }
 
