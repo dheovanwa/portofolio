@@ -27,6 +27,12 @@ export const STATUS_DESCRIPTIONS: Record<ProjectStatus, string> = {
   FIELD: 'Prototipe lapangan siap uji coba',
 };
 
+export interface ProjectStory {
+  problem: string;
+  built: string;
+  outcome: string;
+}
+
 export interface ProjectStation {
   id: StationId;
   name: string;
@@ -36,6 +42,7 @@ export interface ProjectStation {
   lineLabel: string;
   categories: ProjectCategory[];
   summary: string;
+  story: ProjectStory;
   technicalDetail: string;
   highlights: string[];
   stack: string[];
@@ -55,9 +62,17 @@ export const PROJECT_STATIONS: ProjectStation[] = [
     lineLabel: 'Full-Stack Web',
     categories: ['Full-Stack', 'AI & ML'],
     summary:
-      'Platform verifikasi informasi dan deteksi klaim menyesatkan berbasis web-scraper real-time.',
+      'NoFake saya bikin karena saya capek melihat berita yang belum jelas benar atau tidak, tapi sudah diteruskan ke mana-mana. Saya bikin alat sederhana: tempel satu klaim, lalu lihat sumber-sumbernya berdampingan.',
+    story: {
+      problem:
+        'Berita yang belum jelas benar atau tidak sering sudah terlanjur diteruskan ke mana-mana.',
+      built:
+        'Aplikasi web untuk mengecek satu klaim ke beberapa sumber berita sekaligus, lalu menampilkan bukti yang saling bertentangan. Dibangun dengan React, TypeScript, dan Firebase.',
+      outcome:
+        'Saya bikin sesederhana mungkin — tempel satu klaim, lalu lihat sumber-sumbernya berdampingan. Saya pakai sendiri sebelum meneruskan berita.',
+    },
     technicalDetail:
-      'Menggabungkan antarmuka React + TypeScript dengan pipeline web-scraping otomatis dan penyimpanan Firebase untuk mengecek kredibilitas sumber serta merangkum bukti silang secara cepat.',
+      'Menggabungkan antarmuka React + TypeScript dengan pipeline web-scraping otomatis dan penyimpanan Firebase untuk mengecek sumber serta merangkum bukti silang.',
     highlights: [
       'Pipeline web-scraper terstruktur untuk ekstraksi konten dan metadata sumber.',
       'Sinkronisasi riwayat verifikasi dan state pengguna menggunakan Firebase.',
@@ -79,11 +94,19 @@ export const PROJECT_STATIONS: ProjectStation[] = [
     lineLabel: 'Mobile + ML',
     categories: ['Mobile', 'AI & ML'],
     summary:
-      'Aplikasi perencana aktivitas dan penjadwalan adaptif Android dengan dukungan model Python ML.',
+      'DeepPlan berawal dari jadwal saya sendiri yang sering bentrok. Saya bikin aplikasi Android yang menyusun ulang tugas saya berdasarkan beban minggu itu.',
+    story: {
+      problem:
+        'Jadwal kuliah dan tugas saya sendiri sering bentrok di tengah minggu yang padat.',
+      built:
+        'Aplikasi Android untuk menyusun jadwal harian. Model Python-nya menebak tugas mana yang paling berat minggu itu, lalu menyusun ulang prioritasnya.',
+      outcome:
+        'Saya pakai sendiri satu semester. Bagian prediksinya masih sering meleset kalau ada tugas mendadak, dan itu yang sedang saya perbaiki.',
+    },
     technicalDetail:
-      'Klien native Kotlin berkomunikasi dengan layanan analitik Python ML untuk memprediksi prioritas tugas, durasi realistis, dan rekomendasi jadwal harian berbasis pola pengguna.',
+      'Klien native Kotlin berkomunikasi dengan layanan analitik Python ML untuk memperkirakan prioritas tugas dan rekomendasi jadwal harian.',
     highlights: [
-      'Aplikasi Android native berbasis Kotlin dengan arsitektur UI yang responsif.',
+      'Aplikasi Android native berbasis Kotlin dengan antarmuka yang responsif.',
       'Layanan Python ML untuk estimasi beban kerja dan penyesuaian jadwal.',
       'Integrasi API terstruktur antara klien mobile dan inference backend.',
     ],
@@ -103,13 +126,19 @@ export const PROJECT_STATIONS: ProjectStation[] = [
     lineLabel: 'LLM Fine-Tuning',
     categories: ['AI & ML'],
     summary:
-      'Asisten percakapan akademik dan layanan kampus BINUS hasil fine-tuning LLM di HuggingFace.',
+      'Chatbot ini saya bikin karena pertanyaan soal kampus itu-itu saja, tapi jawabannya tersebar di mana-mana.',
+    story: {
+      problem: 'Pertanyaan soal kampus itu-itu saja, tapi jawabannya tersebar di mana-mana.',
+      built: 'Chatbot yang dilatih dari FAQ kampus BINUS, memakai HuggingFace dan Python.',
+      outcome:
+        'Saya kumpulkan FAQ-nya, latih modelnya, lalu uji jawabannya satu per satu. Yang paling susah bukan bikin modelnya, tapi memastikan jawabannya tidak mengarang.',
+    },
     technicalDetail:
-      'Melakukan kurasi dataset FAQ kampus, fine-tuning model bahasa menggunakan ekosistem HuggingFace, dan evaluasi akurasi jawaban agar respons tetap relevan pada konteks administrasi mahasiswa.',
+      'Melakukan kurasi dataset FAQ kampus, fine-tuning model bahasa menggunakan ekosistem HuggingFace, serta menguji jawaban satu per satu agar tetap relevan.',
     highlights: [
       'Fine-tuning model LLM domain kampus menggunakan ekosistem HuggingFace.',
       'Kurasi dan pembersihan korpus tanya-jawab akademik serta layanan mahasiswa.',
-      'Pengujian relevansi jawaban untuk meminimalkan halusinasi informasi kampus.',
+      'Pengujian relevansi jawaban untuk meminimalkan jawaban yang mengarang.',
     ],
     stack: ['LLM fine-tuning', 'HuggingFace', 'Python'],
     demoPlaceholder: '',
@@ -127,13 +156,21 @@ export const PROJECT_STATIONS: ProjectStation[] = [
     lineLabel: 'Real-Time TS',
     categories: ['Full-Stack'],
     summary:
-      'Aplikasi web interaktif real-time untuk ruang refleksi dan pemantauan kondisi harian.',
+      'Serenity itu aplikasi kecil buat mencatat kondisi harian. Saya bikin sesederhana mungkin, supaya saya sendiri mau membukanya setiap hari.',
+    story: {
+      problem:
+        'Butuh catatan harian yang ringan tanpa target atau skor yang justru bikin terbebani.',
+      built:
+        'Aplikasi web real-time untuk mencatat kondisi harian, memakai TypeScript dan Firebase.',
+      outcome:
+        'Saya bikin sesederhana mungkin, supaya saya sendiri mau membukanya setiap hari. Tidak ada target, tidak ada skor. Cuma catatan.',
+    },
     technicalDetail:
-      'Dibangun penuh dengan TypeScript dan Firebase real-time database/listeners sehingga pembaruan sesi, catatan, dan status berlangsung instan tanpa reload halaman.',
+      'Dibangun penuh dengan TypeScript dan Firebase real-time database/listeners sehingga pembaruan catatan berlangsung instan tanpa reload halaman.',
     highlights: [
       'Arsitektur TypeScript end-to-end dengan kontrak data yang ketat.',
       'Sinkronisasi real-time berbasis Firebase untuk pembaruan sesi langsung.',
-      'Antarmuka tenang dan terstruktur untuk interaksi harian yang konsisten.',
+      'Antarmuka tenang dan sederhana untuk catatan harian.',
     ],
     stack: ['TypeScript', 'Firebase real-time'],
     demoPlaceholder: '',
@@ -151,12 +188,19 @@ export const PROJECT_STATIONS: ProjectStation[] = [
     lineLabel: 'AgriTech Mobile + ML',
     categories: ['Mobile', 'AI & ML'],
     summary:
-      'Aplikasi pertanian cerdas lintas platform untuk pemantauan kondisi lahan dan prediksi panen.',
+      'PreFarm masih prototipe lapangan. Idenya sederhana: petani butuh tahu kapan tanamannya bermasalah, sebelum terlambat.',
+    story: {
+      problem: 'Petani butuh tahu kapan tanamannya bermasalah, sebelum terlambat.',
+      built:
+        'Aplikasi mobile Flutter untuk memantau kondisi lahan, dengan model ML untuk prediksi panen, dan Firebase untuk datanya.',
+      outcome:
+        'Masih prototipe lapangan. Saya bikin aplikasinya, tapi saya belum cukup tahu soal pertanian — jadi bagian ini masih banyak tebakan saya.',
+    },
     technicalDetail:
-      'Mengintegrasikan aplikasi mobile Flutter dengan backend Firebase serta model Machine Learning untuk membantu pengambilan keputusan tanam dan deteksi dini anomali lahan.',
+      'Mengintegrasikan aplikasi mobile Flutter dengan backend Firebase serta model Machine Learning untuk pemantauan kondisi lahan dan prediksi panen.',
     highlights: [
       'Aplikasi mobile lintas platform dengan Flutter untuk penggunaan lapangan.',
-      'Integrasi model ML untuk prediksi dan analisis kondisi pertanian.',
+      'Integrasi model ML untuk prediksi panen dan kondisi lahan.',
       'Penyimpanan data historis dan autentikasi terpusat di Firebase.',
     ],
     stack: ['Flutter', 'Firebase', 'ML'],
@@ -178,10 +222,9 @@ export interface EducationItem {
 export const EDUCATION_HISTORY: EducationItem[] = [
   {
     institution: 'BINUS University',
-    program:
-      'Master of Information Technology (Master Track · Fast-Track S1–S2 AI & Software Engineering)',
-    period: '2023 – 2028',
-    focus: 'Artificial Intelligence, Machine Learning, dan Full-Stack Software Engineering',
+    program: 'Fast-Track S1–S2 AI & Software Engineering',
+    period: '2023 – 2028 · Semester 5',
+    focus: '',
   },
   {
     institution: 'SMAK Saint John',
@@ -220,7 +263,7 @@ export const ACTIVITIES_HISTORY: ActivityItem[] = [
     context: 'BINUS University & Kompetisi Nasional/Regional',
     period: '2023 – Sekarang',
     detail:
-      'Membangun 5 proyek terpasang (NoFake, DeepPlan, BINUS Support Chatbot, Serenity, PreFarm) serta berpartisipasi dalam 4 kompetisi teknologi 2025.',
+      'Membangun 5 proyek (NoFake, DeepPlan, BINUS Support Chatbot, Serenity, PreFarm) serta berpartisipasi dalam 4 kompetisi teknologi 2025.',
   },
 ];
 
@@ -239,7 +282,7 @@ export const COMPETITIONS_2025: CompetitionItem[] = [
     year: '2025',
     track: 'Regional Google Developer Track',
     role: 'AI & Cloud Developer',
-    built: 'Solusi berbasis AI & Cloud untuk dampak sosial regional Asia-Pasifik.',
+    built: 'Membangun prototipe solusi AI dan layanan cloud pada track regional Google Developer.',
     outcome: '',
   },
   {
@@ -247,7 +290,7 @@ export const COMPETITIONS_2025: CompetitionItem[] = [
     year: '2025',
     track: 'Generative AI & Cloud',
     role: 'GenAI & Cloud Engineer',
-    built: 'Prototipe arsitektur GenAI dan deployment di ekosistem Alibaba Cloud.',
+    built: 'Membuat prototipe aplikasi GenAI dan menguji deployment di ekosistem Alibaba Cloud.',
     outcome: '',
   },
   {
@@ -255,7 +298,7 @@ export const COMPETITIONS_2025: CompetitionItem[] = [
     year: '2025',
     track: 'BNCC National Tech Competition',
     role: 'Full-Stack Software Engineer',
-    built: 'Aplikasi perangkat lunak untuk kompetisi rekayasa teknologi tingkat nasional.',
+    built: 'Mengembangkan aplikasi perangkat lunak bersama tim untuk kompetisi BNCC tingkat nasional.',
     outcome: '',
   },
   {
@@ -263,7 +306,7 @@ export const COMPETITIONS_2025: CompetitionItem[] = [
     year: '2025',
     track: 'National IT Competition',
     role: 'AI & Software Engineer',
-    built: 'Solusi teknologi informasi pada kompetisi tingkat nasional Universitas Gadjah Mada.',
+    built: 'Membangun solusi perangkat lunak dan AI untuk kompetisi teknologi nasional di UGM.',
     outcome: '',
   },
 ];
@@ -298,34 +341,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: '',
     focus: 'Machine Learning, Computer Vision & NLP Workloads',
   },
-  {
-    title: 'Introduction to Git and Github',
-    issuer: '',
-    code: '',
-    date: '',
-    focus: '',
-  },
-  {
-    title: 'Get Started with Figma',
-    issuer: '',
-    code: '',
-    date: '',
-    focus: '',
-  },
-  {
-    title: 'Introduction to C',
-    issuer: '',
-    code: '',
-    date: '',
-    focus: '',
-  },
-  {
-    title: 'C Intermediate',
-    issuer: '',
-    code: '',
-    date: '',
-    focus: '',
-  },
 ];
 
 export interface StackGroup {
@@ -340,7 +355,7 @@ export const TECH_STACK_GROUPS: StackGroup[] = [
       { name: 'Python', role: 'Python ML di DeepPlan & fine-tuning LLM di BINUS Support Chatbot' },
       { name: 'TypeScript', role: 'Aplikasi web end-to-end di NoFake & Serenity' },
       { name: 'Kotlin', role: 'Aplikasi Android native di DeepPlan' },
-      { name: 'C', role: 'Pemrograman C dasar & menengah (Introduction to C, C Intermediate)' },
+      { name: 'C', role: 'Pemrograman sistem dasar hingga menengah' },
       { name: 'HuggingFace', role: 'Fine-tuning LLM di BINUS Support Chatbot' },
     ],
   },
@@ -358,8 +373,8 @@ export const TECH_STACK_GROUPS: StackGroup[] = [
     items: [
       { name: 'Cloud (AWS, Alibaba, Azure)', role: 'Dasar arsitektur cloud & AI (tersertifikasi)' },
       { name: 'Tailwind CSS', role: 'Styling responsif pada aplikasi web' },
-      { name: 'Git & GitHub', role: 'Version control & kolaborasi repositori (Introduction to Git and Github)' },
-      { name: 'Figma', role: 'Desain antarmuka & prototyping (Get Started with Figma)' },
+      { name: 'Git & GitHub', role: 'Version control & kolaborasi repositori' },
+      { name: 'Figma', role: 'Desain antarmuka & prototyping' },
     ],
   },
 ];

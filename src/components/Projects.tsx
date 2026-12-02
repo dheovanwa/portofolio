@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   isRealContent,
   PROJECT_STATIONS,
-  STATUS_DESCRIPTIONS,
   type ProjectCategory,
   type StationId,
 } from '../data/portfolioData';
@@ -373,14 +372,13 @@ export function Projects({
             <div className="flex flex-col gap-4 border-b border-[#181A1F]/15 pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2
-                  className="font-display text-3xl font-extrabold uppercase tracking-[-0.02em] text-[#181A1F] sm:text-4xl"
+                  className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[#181A1F] sm:text-4xl"
                   style={{ textWrap: 'balance' }}
                 >
-                  Shipped Project Stations
+                  Proyek yang Saya Bangun
                 </h2>
-                <p className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[#4A4E57]">
-                  Scroll untuk menggerakkan kereta melintasi stasiun ST-01 sampai ST-05 secara
-                  live, atau klik langsung stasiun di jalur.
+                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[#4A4E57]">
+                  Scroll untuk menggerakkan rute dari ST-01 ke ST-05, atau pilih proyek langsung.
                 </p>
               </div>
 
@@ -398,7 +396,7 @@ export function Projects({
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => handleFilterChange(tab)}
-                      className={`rounded border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                      className={`rounded border px-3.5 py-1.5 font-sans text-xs font-semibold transition-colors ${
                         isSelected
                           ? 'border-[#181A1F] bg-[#181A1F] text-[#F5F3EE]'
                           : 'border-[#181A1F]/20 bg-[#F5F3EE] text-[#181A1F] hover:border-[#181A1F]'
@@ -412,13 +410,14 @@ export function Projects({
             </div>
 
             {/* Live Moving Train Track SVG */}
-            <div className="mt-4 rounded border border-[#181A1F]/20 bg-[#FAF8F3] px-4 py-3">
-              <div className="mb-1 flex items-center justify-between font-mono text-[11px]">
-                <span className="font-bold text-[#007A3D]">
-                  LIVE ROUTE · {activeStation.id} {activeStation.name.toUpperCase()}
+            <div className="mt-4 rounded border border-[#181A1F]/15 bg-[#FAF8F3] px-4 py-3">
+              <div className="mb-1 flex items-center justify-between text-xs">
+                <span className="font-sans font-semibold text-[#007A3D]">
+                  Rute aktif · <span className="font-mono">{activeStation.id}</span> —{' '}
+                  {activeStation.name}
                 </span>
-                <span className="text-[#4A4E57] tabular-nums">
-                  {Math.round(effectiveProgress * 100)}% ROUTE PROGRESS
+                <span className="font-mono text-[11px] text-[#4A4E57] tabular-nums">
+                  {Math.round(effectiveProgress * 100)}%
                 </span>
               </div>
 
@@ -501,9 +500,9 @@ export function Projects({
             </div>
 
             {/* Interactive Station Inspector */}
-            <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <div className="divide-y divide-[#181A1F]/15 border border-[#181A1F]/20 bg-[#FAF8F3]">
+                <div className="divide-y divide-[#181A1F]/12 overflow-hidden rounded border border-[#181A1F]/15 bg-[#FAF8F3]">
                   {filteredStations.map((station) => {
                     const isSelected = activeStation.id === station.id;
                     const dotColor =
@@ -514,69 +513,50 @@ export function Projects({
                         key={station.id}
                         type="button"
                         onClick={() => handleStationSelect(station.id)}
-                        className={`flex w-full items-start justify-between gap-4 px-4 py-3 text-left transition-colors ${
+                        className={`flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors ${
                           isSelected ? 'bg-[#181A1F] text-[#F5F3EE]' : 'hover:bg-[#F5F3EE]'
                         }`}
                       >
-                        <div className="flex items-start gap-3">
-                          <span
-                            className={`mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 ${
-                              isSelected ? 'border-[#F5F3EE]' : 'border-[var(--svg-node-stroke)]'
-                            } ${dotColor}`}
-                          />
-                          <div>
-                            <div
-                              className={`font-mono text-[11px] font-bold tabular-nums ${
-                                isSelected ? 'text-[#D0D4DC]' : 'text-[#4A4E57]'
-                              }`}
-                            >
-                              {station.id} · {station.platform}
-                            </div>
-                            <div className="mt-0.5 font-display text-base font-bold tracking-tight">
-                              {station.name}
-                            </div>
-                            <div
-                              className={`mt-0.5 text-xs leading-snug ${
-                                isSelected ? 'text-[#E4E7EC]' : 'text-[#4A4E57]'
-                              }`}
-                            >
-                              {station.stack.join(' · ')}
-                            </div>
+                        <span
+                          className={`mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 ${
+                            isSelected ? 'border-[#F5F3EE]' : 'border-[var(--svg-node-stroke)]'
+                          } ${dotColor}`}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div
+                            className={`text-xs ${
+                              isSelected ? 'text-[#D0D4DC]' : 'text-[#4A4E57]'
+                            }`}
+                          >
+                            <span className="font-mono text-[11px] font-semibold tabular-nums">
+                              {station.id}
+                            </span>
+                            <span className="font-sans"> · {station.platform}</span>
+                          </div>
+                          <div className="mt-0.5 font-display text-base font-bold tracking-tight">
+                            {station.name}
+                          </div>
+                          <div
+                            className={`mt-0.5 text-xs leading-snug ${
+                              isSelected ? 'text-[#E4E7EC]' : 'text-[#4A4E57]'
+                            }`}
+                          >
+                            {station.stack.join(' · ')}
                           </div>
                         </div>
-
-                        <span
-                          className={`shrink-0 rounded border px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums ${
-                            isSelected
-                              ? 'border-[#F5F3EE]/40 text-[#F5F3EE]'
-                              : 'border-[#181A1F]/20 text-[#007A3D]'
-                          }`}
-                        >
-                          {station.status}
-                        </span>
                       </button>
                     );
                   })}
-                </div>
-
-                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] text-[#4A4E57]">
-                  {(
-                    Object.keys(STATUS_DESCRIPTIONS) as Array<keyof typeof STATUS_DESCRIPTIONS>
-                  ).map((key) => (
-                    <span key={key}>
-                      <strong className="text-[#181A1F]">{key}</strong>: {STATUS_DESCRIPTIONS[key]}
-                    </span>
-                  ))}
                 </div>
               </div>
 
               <div className="lg:col-span-7">
                 <article
                   key={activeStation.id}
-                  className="station-dossier-enter flex h-full flex-col justify-between border border-[#181A1F]/25 bg-[#F5F3EE] p-6"
+                  className="station-dossier-enter flex h-full flex-col justify-between rounded border border-[#181A1F]/20 bg-[#F5F3EE] p-6 sm:p-7"
                 >
                   <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#181A1F]/15 pb-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-3.5">
                       <div className="flex items-center gap-3">
                         <span
                           className={`h-4 w-4 rounded-full border-[3px] border-[var(--svg-node-stroke)] ${
@@ -586,28 +566,47 @@ export function Projects({
                           }`}
                         />
                         <span className="font-mono text-xs font-bold tabular-nums text-[#4A4E57]">
-                          {activeStation.id} · {activeStation.platform}
+                          {activeStation.id}
                         </span>
                       </div>
-                      <span className="rounded bg-[#007A3D] px-2.5 py-1 font-mono text-[11px] font-bold tracking-wider text-white">
-                        {activeStation.status}
+                      <span className="rounded border border-[#181A1F]/15 bg-[#FAF8F3] px-2.5 py-0.5 font-sans text-xs font-medium text-[#4A4E57]">
+                        {activeStation.platform}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-[#181A1F] sm:text-3xl">
+                    <h3 className="mt-5 font-display text-2xl font-extrabold tracking-tight text-[#181A1F] sm:text-3xl">
                       {activeStation.name}
                     </h3>
 
-                    <p className="mt-2 max-w-[65ch] text-sm font-medium leading-relaxed text-[#181A1F] sm:text-base">
-                      {activeStation.summary}
-                    </p>
-
-                    <p className="mt-2 max-w-[65ch] text-xs leading-relaxed text-[#4A4E57] sm:text-sm">
-                      {activeStation.technicalDetail}
-                    </p>
+                    <dl className="mt-5 space-y-4">
+                      <div>
+                        <dt className="font-sans text-xs font-semibold text-[#007A3D]">
+                          Masalah
+                        </dt>
+                        <dd className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[#2D3138] sm:text-base">
+                          {activeStation.story.problem}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-sans text-xs font-semibold text-[#007A3D]">
+                          Yang saya bikin
+                        </dt>
+                        <dd className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[#2D3138] sm:text-base">
+                          {activeStation.story.built}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-sans text-xs font-semibold text-[#007A3D]">
+                          Hasilnya
+                        </dt>
+                        <dd className="mt-1 max-w-[65ch] text-sm leading-relaxed text-[#181A1F] sm:text-base">
+                          {activeStation.story.outcome}
+                        </dd>
+                      </div>
+                    </dl>
 
                     {hasScreenshot && (
-                      <div className="mt-4 overflow-hidden rounded border border-[#181A1F]/20 bg-[#FAF8F3]">
+                      <div className="mt-5 overflow-hidden rounded border border-[#181A1F]/15 bg-[#FAF8F3]">
                         <img
                           src={activeStation.screenshotPlaceholder}
                           alt={`Tampilan antarmuka proyek ${activeStation.name}`}
@@ -616,52 +615,22 @@ export function Projects({
                       </div>
                     )}
 
-                    <div className="mt-4 border-t border-[#181A1F]/12 pt-4">
-                      <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
-                        Technical Architecture Notes
-                      </h4>
-                      <ul className="mt-2 space-y-1.5">
-                        {activeStation.highlights.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs leading-relaxed text-[#2D3138] sm:text-sm"
-                          >
-                            <svg
-                              className="mt-1 h-3.5 w-3.5 shrink-0 text-[#007A3D]"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.5"
-                              aria-hidden="true"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M5 13l4 4L19 7"
-                              />
-                            </svg>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
                     {(hasDemo || hasRepo || hasArchitecture) && (
-                      <div className="mt-4 rounded border border-[#181A1F]/20 bg-[#FAF8F3] p-3.5 font-mono text-[11px]">
-                        <div className="font-bold uppercase tracking-wider text-[#181A1F]">
-                          Verification &amp; Proof
+                      <div className="mt-6 border-t border-[#181A1F]/12 pt-4">
+                        <div className="font-sans text-xs font-semibold text-[#181A1F]">
+                          Tautan &amp; Arsitektur
                         </div>
-                        <dl className="mt-1.5 space-y-1.5 text-[#2D3138]">
+                        <dl className="mt-2.5 space-y-2 text-xs leading-relaxed text-[#2D3138] sm:text-sm">
                           {hasDemo && (
                             <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                              <dt className="shrink-0 font-bold text-[#4A4E57]">Live Demo:</dt>
+                              <dt className="shrink-0 font-medium text-[#4A4E57]">Live Demo:</dt>
                               <dd>
                                 {activeStation.demoPlaceholder.startsWith('http') ? (
                                   <a
                                     href={activeStation.demoPlaceholder}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="font-semibold text-[#007A3D] hover:underline"
+                                    className="font-mono text-xs font-semibold text-[#007A3D] hover:underline"
                                   >
                                     {activeStation.demoPlaceholder}
                                   </a>
@@ -673,13 +642,13 @@ export function Projects({
                           )}
                           {hasRepo && (
                             <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                              <dt className="shrink-0 font-bold text-[#4A4E57]">Repository:</dt>
+                              <dt className="shrink-0 font-medium text-[#4A4E57]">Repository:</dt>
                               <dd>
                                 <a
                                   href={activeStation.repoPlaceholder}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-semibold text-[#007A3D] hover:underline"
+                                  className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#007A3D] hover:underline"
                                 >
                                   <span>{activeStation.repoPlaceholder}</span>
                                   <svg
@@ -702,7 +671,7 @@ export function Projects({
                           )}
                           {hasArchitecture && (
                             <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                              <dt className="shrink-0 font-bold text-[#4A4E57]">Architecture:</dt>
+                              <dt className="shrink-0 font-medium text-[#4A4E57]">Architecture:</dt>
                               <dd>{activeStation.architectureSpec}</dd>
                             </div>
                           )}
@@ -711,11 +680,11 @@ export function Projects({
                     )}
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#181A1F]/15 pt-4">
+                  <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#181A1F]/12 pt-4">
                     {activeStation.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-[#181A1F]/25 bg-[#FAF8F3] px-3 py-0.5 font-mono text-xs font-semibold text-[#181A1F]"
+                        className="rounded border border-[#181A1F]/15 bg-[#FAF8F3] px-3 py-0.5 font-mono text-xs font-medium text-[#181A1F]"
                       >
                         {tech}
                       </span>
@@ -728,24 +697,32 @@ export function Projects({
         </div>
       </div>
 
-      {/* Full-Scan Timetable Ledger below the live train track */}
-      <div className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Full-Scan Project List below the live train track */}
+      <div className="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal delayMs={70}>
-          <div className="border border-[#181A1F]/20 bg-[#FAF8F3]">
-            <div className="border-b border-[#181A1F]/15 bg-[#181A1F] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#F5F3EE]">
-              ALL STATIONS TIMETABLE ({filteredStations.length})
+          <div className="rounded border border-[#181A1F]/15 bg-[#FAF8F3] px-5 py-5 sm:px-6">
+            <div className="flex items-baseline justify-between border-b border-[#181A1F]/12 pb-3">
+              <h3 className="font-display text-lg font-bold tracking-tight text-[#181A1F]">
+                Daftar Lengkap Proyek
+              </h3>
+              <span className="font-mono text-xs text-[#4A4E57] tabular-nums">
+                {filteredStations.length} proyek
+              </span>
             </div>
             <div className="divide-y divide-[#181A1F]/12">
               {filteredStations.map((station) => (
                 <div
                   key={station.id}
-                  className="grid grid-cols-1 gap-3 px-4 py-4 md:grid-cols-12 md:items-center"
+                  className="grid grid-cols-1 gap-3 py-4 last:pb-1 md:grid-cols-12 md:items-center md:gap-5"
                 >
                   <div className="md:col-span-3">
-                    <div className="font-mono text-[11px] font-bold tabular-nums text-[#4A4E57]">
-                      {station.id} · {station.platform} · {station.status}
+                    <div className="text-xs text-[#4A4E57]">
+                      <span className="font-mono text-[11px] font-semibold tabular-nums">
+                        {station.id}
+                      </span>
+                      <span className="font-sans"> · {station.platform}</span>
                     </div>
-                    <div className="font-display text-base font-bold text-[#181A1F]">
+                    <div className="mt-0.5 font-display text-base font-bold text-[#181A1F]">
                       {station.name}
                     </div>
                   </div>
@@ -756,7 +733,7 @@ export function Projects({
                     {station.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-[#181A1F]/20 bg-[#F5F3EE] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#181A1F]"
+                        className="rounded border border-[#181A1F]/15 bg-[#F5F3EE] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#181A1F]"
                       >
                         {tech}
                       </span>
