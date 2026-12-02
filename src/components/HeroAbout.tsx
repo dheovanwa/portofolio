@@ -98,25 +98,29 @@ export function HeroAbout({
 
               <div>
                 <h1
-                  className="font-display text-3xl font-extrabold uppercase leading-[0.98] tracking-[-0.03em] text-[#181A1F] sm:text-4xl lg:text-[2.8rem]"
+                  className="font-display text-3xl font-extrabold leading-[1.02] tracking-[-0.03em] text-[#181A1F] sm:text-4xl lg:text-[2.75rem]"
                   style={{ textWrap: 'balance' }}
                 >
                   Dheovan Winata Alvian
                 </h1>
-                <p className="mt-2 font-mono text-xs font-semibold leading-snug text-[#007A3D] tabular-nums sm:text-sm">
-                  Master of Information Technology (Master Track · Fast-Track S1–S2), BINUS
-                  University (2023–2028) · Semester 5
+                <p className="mt-2 font-sans text-xs font-semibold leading-snug text-[#007A3D] tabular-nums sm:text-sm">
+                  BINUS University · Fast-Track S1–S2 AI &amp; Software Engineering (2023–2028) ·
+                  Semester 5
                 </p>
               </div>
             </div>
 
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#2D3138] sm:text-[1.0625rem]">
-              Membangun aplikasi <span className="font-semibold text-[#181A1F]">AI terapan</span>{' '}
-              (fine-tuning LLM, pipeline ML) dan{' '}
-              <span className="font-semibold text-[#181A1F]">Full-Stack &amp; Mobile</span> untuk
-              tim produk dan kebutuhan nyata—dibuktikan lewat 5 proyek terpasang serta 3
-              sertifikasi cloud/AI (AWS, Alibaba Cloud, Azure).
-            </p>
+            <div className="mt-5 max-w-[65ch] space-y-3 text-base leading-relaxed text-[#2D3138] sm:text-[1.0625rem]">
+              <p>
+                Saya Dheovan, mahasiswa BINUS Fast-Track S1–S2, semester 5. Saya suka bikin aplikasi
+                yang saya pakai sendiri — buat cek berita, atur jadwal kuliah, sampai tanya-tanya
+                soal kampus.
+              </p>
+              <p>
+                Lima proyek di bawah ini semuanya berawal dari hal kecil yang mengganggu saya
+                sehari-hari. Bukan dari ide besar, dari kebiasaan saya sendiri.
+              </p>
+            </div>
 
             {/* Primary & Secondary Actions */}
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -124,7 +128,7 @@ export function HeroAbout({
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded bg-[#007A3D] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#006331]"
               >
-                <span>Inspect Route &amp; Projects</span>
+                <span>Lihat 5 Proyek</span>
                 <svg
                   className="h-4 w-4"
                   viewBox="0 0 24 24"
@@ -138,33 +142,29 @@ export function HeroAbout({
               </a>
               <a
                 href="#credentials"
-                className="inline-flex items-center gap-2 rounded border border-[#181A1F]/25 bg-[#ECE8DF] px-4 py-3 text-sm font-semibold text-[#181A1F] transition-colors hover:border-[#181A1F]"
+                className="inline-flex items-center gap-2 rounded border border-[#181A1F]/20 bg-[#ECE8DF] px-4 py-3 text-sm font-semibold text-[#181A1F] transition-colors hover:border-[#181A1F]"
               >
-                <span>Education &amp; Credentials</span>
+                <span>Riwayat &amp; Sertifikasi</span>
               </a>
             </div>
 
-            {/* Location, Languages & Subtle Casual Routine Line at Bottom of Hero */}
-            <div className="mt-6 space-y-2 border-t border-[#181A1F]/15 pt-4 font-mono text-xs leading-relaxed text-[#4A4E57]">
-              <p className="text-[#2D3138]">
-                Lokasi: Bekasi, West Java, Indonesia · Bahasa: Indonesia (Native), Inggris
-                (Professional Working)
-              </p>
+            {/* Personal Note at Bottom of Hero */}
+            <div className="mt-6 border-t border-[#181A1F]/15 pt-4 font-sans text-sm leading-relaxed text-[#4A4E57]">
               <p>
-                Di balik layar: ngoding ditemani kopi &amp; Domino&apos;s Pizza via GrabFood, serta
-                rutin commuting Jakarta naik GoRide/GrabBike.
+                Saya di Bekasi. Kalau lagi ngoding, biasanya ditemani kopi. Kalau lagi suntuk,
+                saya naik GoRide keliling Jakarta.
               </p>
             </div>
           </div>
 
           {/* Right Column: Interactive Jakarta AI & Software Route Map */}
           <div className="lg:col-span-7">
-            <div className="relative rounded border border-[#181A1F]/20 bg-[#FAF8F3] p-4 sm:p-6">
+            <div className="relative rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-4 sm:p-6">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
-                  JAKARTA AI &amp; SOFTWARE ROUTE ATLAS
+                <span className="font-display text-sm font-bold text-[#181A1F]">
+                  Peta Proyek
                 </span>
-                <div className="flex items-center gap-4 font-mono text-[11px] text-[#4A4E57]">
+                <div className="flex items-center gap-4 font-sans text-xs text-[#4A4E57]">
                   <span className="inline-flex items-center gap-1.5">
                     <span className="h-2 w-4 rounded-xs bg-[#008844]" />
                     Full-Stack / Field
@@ -281,7 +281,7 @@ export function HeroAbout({
                         ST-01
                       </div>
                       <div className="font-display text-sm font-bold text-[#181A1F]">NoFake</div>
-                      <div className="mt-0.5 whitespace-nowrap font-mono text-[10px] text-[#4A4E57]">
+                      <div className="mt-0.5 whitespace-nowrap font-sans text-[11px] text-[#4A4E57]">
                         React · TS · Firebase
                       </div>
                     </div>
@@ -305,7 +305,7 @@ export function HeroAbout({
                         ST-02
                       </div>
                       <div className="font-display text-sm font-bold text-[#181A1F]">DeepPlan</div>
-                      <div className="mt-0.5 whitespace-nowrap font-mono text-[10px] text-[#4A4E57]">
+                      <div className="mt-0.5 whitespace-nowrap font-sans text-[11px] text-[#4A4E57]">
                         Kotlin · Python ML
                       </div>
                     </div>
@@ -331,7 +331,7 @@ export function HeroAbout({
                       <div className="font-display text-sm font-bold leading-tight text-[#181A1F]">
                         BINUS Support Chatbot
                       </div>
-                      <div className="mt-0.5 whitespace-nowrap font-mono text-[10px] text-[#4A4E57]">
+                      <div className="mt-0.5 whitespace-nowrap font-sans text-[11px] text-[#4A4E57]">
                         LLM fine-tuning · HF
                       </div>
                     </div>
@@ -355,7 +355,7 @@ export function HeroAbout({
                         ST-04
                       </div>
                       <div className="font-display text-sm font-bold text-[#181A1F]">Serenity</div>
-                      <div className="mt-0.5 whitespace-nowrap font-mono text-[10px] text-[#4A4E57]">
+                      <div className="mt-0.5 whitespace-nowrap font-sans text-[11px] text-[#4A4E57]">
                         TS · Firebase real-time
                       </div>
                     </div>
@@ -379,7 +379,7 @@ export function HeroAbout({
                         ST-05
                       </div>
                       <div className="font-display text-sm font-bold text-[#181A1F]">PreFarm</div>
-                      <div className="mt-0.5 whitespace-nowrap font-mono text-[10px] text-[#4A4E57]">
+                      <div className="mt-0.5 whitespace-nowrap font-sans text-[11px] text-[#4A4E57]">
                         Flutter · Firebase · ML
                       </div>
                     </div>
@@ -411,24 +411,28 @@ export function HeroAbout({
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-[10px] font-semibold text-[#4A4E57]">
+                    <span className="font-sans text-[11px] font-medium text-[#4A4E57]">
                       {station.stack.slice(0, 2).join(' · ')}
                     </span>
                   </button>
                 ))}
               </div>
+
+              <p className="mt-3 font-sans text-xs text-[#4A4E57]">
+                Peta ini saya gambar sendiri untuk menjelaskan 5 proyek saya.
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Fold Anchor: Station Index + 2025 Express Stops */}
-        <div className="grid grid-cols-1 gap-6 border-t border-[#181A1F]/15 py-6 lg:grid-cols-12">
+        {/* Fold Anchor: Daftar Proyek + Kompetisi 2025 */}
+        <div className="grid grid-cols-1 gap-8 border-t border-[#181A1F]/15 py-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="mb-3 font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
-              STATION INDEX
+            <h2 className="mb-3 font-display text-sm font-bold text-[#181A1F]">
+              Daftar Proyek
             </h2>
-            <div className="overflow-x-auto border border-[#181A1F]/25 bg-[#FAF8F3]">
-              <table className="w-full border-collapse text-left font-mono text-xs">
+            <div className="overflow-x-auto rounded border border-[#181A1F]/15 bg-[#FAF8F3]">
+              <table className="w-full border-collapse text-left text-xs">
                 <tbody>
                   {PROJECT_STATIONS.map((station) => {
                     const isActive = selectedStationId === station.id;
@@ -436,21 +440,18 @@ export function HeroAbout({
                       <tr
                         key={station.id}
                         onClick={() => handleStationClick(station.id)}
-                        className={`cursor-pointer border-b border-[#181A1F]/15 last:border-b-0 transition-colors ${
+                        className={`cursor-pointer border-b border-[#181A1F]/12 last:border-b-0 transition-colors ${
                           isActive ? 'bg-[#008844]/10' : 'hover:bg-[#ECE8DF]'
                         }`}
                       >
-                        <td className="border-r border-[#181A1F]/15 px-3 py-2 font-bold tabular-nums text-[#181A1F]">
+                        <td className="px-4 py-3 font-mono font-bold tabular-nums text-[#181A1F]">
                           {station.id}
                         </td>
-                        <td className="border-r border-[#181A1F]/15 px-3 py-2 font-sans font-semibold text-[#181A1F]">
+                        <td className="px-4 py-3 font-sans font-semibold text-[#181A1F]">
                           {station.name}
                         </td>
-                        <td className="hidden border-r border-[#181A1F]/15 px-3 py-2 text-[#4A4E57] sm:table-cell">
+                        <td className="px-4 py-3 text-right font-sans text-[#4A4E57]">
                           {station.platform}
-                        </td>
-                        <td className="px-3 py-2 text-right font-bold tabular-nums text-[#007A3D]">
-                          {station.status}
                         </td>
                       </tr>
                     );
@@ -462,25 +463,25 @@ export function HeroAbout({
 
           <div className="lg:col-span-6">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
-                2025 EXPRESS STOPS
+              <h2 className="font-display text-sm font-bold text-[#181A1F]">
+                Kompetisi 2025
               </h2>
               <a
                 href="#competitions"
-                className="font-mono text-xs font-semibold text-[#D63329] hover:underline"
+                className="font-sans text-xs font-semibold text-[#D63329] hover:underline"
               >
                 Lihat detail →
               </a>
             </div>
-            <div className="rounded bg-[#D63329] px-3 py-1.5 text-center font-mono text-xs font-bold uppercase tracking-widest text-white">
-              EXPRESS · 2025 TRACK
+            <div className="rounded bg-[#D63329] px-3 py-1.5 text-center font-sans text-xs font-semibold text-white">
+              Track 2025
             </div>
-            <div className="relative mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="relative mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {COMPETITIONS_2025.map((comp) => (
                 <a
                   key={comp.name}
                   href="#competitions"
-                  className="group flex flex-col items-center rounded border border-[#181A1F]/25 bg-[#FAF8F3] px-2.5 py-3 text-center transition-colors hover:border-[#D63329]"
+                  className="group flex flex-col items-center rounded border border-[#181A1F]/15 bg-[#FAF8F3] px-3 py-3.5 text-center transition-colors hover:border-[#D63329]"
                 >
                   <span className="mb-2 h-3.5 w-3.5 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[var(--svg-node-fill)] transition-colors group-hover:bg-[#D63329]" />
                   <span className="font-display text-xs font-bold leading-snug text-[#181A1F]">

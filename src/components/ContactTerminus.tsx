@@ -8,20 +8,18 @@ export function ContactTerminus() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal delayMs={70}>
-          <div className="grid grid-cols-1 gap-8 border border-[#181A1F]/25 bg-[#FAF8F3] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+          <div className="grid grid-cols-1 gap-8 rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h2
-                className="font-display text-2xl font-extrabold uppercase tracking-[-0.02em] text-[#181A1F] sm:text-3xl"
+                className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[#181A1F] sm:text-3xl"
                 style={{ textWrap: 'balance' }}
               >
-                Open for AI &amp; Full-Stack Roles
+                Kontak &amp; Kolaborasi
               </h2>
 
               <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[#2D3138] sm:text-base">
-                Terbuka untuk peluang magang, full-time, maupun kolaborasi teknis di bidang{' '}
-                <span className="font-semibold text-[#181A1F]">AI Engineering</span> dan{' '}
-                <span className="font-semibold text-[#181A1F]">Full-Stack Development</span>.
-                Hubungi langsung lewat email, LinkedIn, atau unduh CV di bawah ini.
+                Kalau ada magang atau proyek AI dan full-stack, kabari saya. Email paling cepat
+                dibalas. Kalau mau lihat riwayat saya, ada di LinkedIn. CV saya ada di bawah ini.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -110,12 +108,10 @@ export function ContactTerminus() {
             </div>
 
             <div className="border-t border-[#181A1F]/15 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <dl className="space-y-3 font-mono text-xs">
-                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    EMAIL
-                  </dt>
-                  <dd className="text-right font-semibold text-[#181A1F]">
+              <dl className="space-y-3 font-sans text-xs">
+                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Email</dt>
+                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
                     <a
                       href="mailto:dheovan@dheovanalvian.my.id"
                       className="hover:text-[#007A3D] hover:underline"
@@ -124,11 +120,9 @@ export function ContactTerminus() {
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    ALT. EMAIL
-                  </dt>
-                  <dd className="text-right font-semibold text-[#181A1F]">
+                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Email Alternatif</dt>
+                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
                     <a
                       href="mailto:dheovanwa@gmail.com"
                       aria-label="Kirim email alternatif ke dheovanwa@gmail.com"
@@ -138,11 +132,9 @@ export function ContactTerminus() {
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    MOBILE
-                  </dt>
-                  <dd className="text-right font-semibold tabular-nums text-[#181A1F]">
+                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Telepon</dt>
+                  <dd className="text-right font-mono font-semibold tabular-nums text-[#181A1F]">
                     <a
                       href="tel:+62895335914166"
                       aria-label="Hubungi nomor telepon 0895335914166"
@@ -152,11 +144,9 @@ export function ContactTerminus() {
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    LINKEDIN
-                  </dt>
-                  <dd className="text-right font-semibold text-[#181A1F]">
+                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">LinkedIn</dt>
+                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
                     <a
                       href="https://www.linkedin.com/in/dheovan-wa"
                       target="_blank"
@@ -167,34 +157,26 @@ export function ContactTerminus() {
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    LOCATION
-                  </dt>
-                  <dd className="text-right font-semibold text-[#181A1F]">
-                    Bekasi, West Java, Indonesia
-                  </dd>
+                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Lokasi</dt>
+                  <dd className="text-right font-semibold text-[#181A1F]">Bekasi, Indonesia</dd>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    LANGUAGES
-                  </dt>
+                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Bahasa</dt>
                   <dd className="text-right font-semibold text-[#181A1F]">
                     ID (Native) · EN (Professional)
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    DOMAIN
-                  </dt>
-                  <dd className="text-right font-semibold text-[#181A1F]">dheovanalvian.my.id</dd>
+                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Domain</dt>
+                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
+                    dheovanalvian.my.id
+                  </dd>
                 </div>
-                <div className="flex items-center justify-between gap-2">
-                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
-                    STATUS
-                  </dt>
-                  <dd className="rounded bg-[#007A3D] px-2 py-0.5 font-bold text-white">
-                    AVAILABLE
+                <div className="flex items-center justify-between gap-3">
+                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Status</dt>
+                  <dd className="rounded bg-[#007A3D] px-2.5 py-0.5 font-sans font-semibold text-white">
+                    Tersedia
                   </dd>
                 </div>
               </dl>

@@ -14,11 +14,11 @@ interface NavLink {
 }
 
 const NAV_LINKS: NavLink[] = [
-  { num: '01', label: 'DOSSIER', href: '#about' },
-  { num: '02', label: 'STATIONS (5)', href: '#projects' },
-  { num: '03', label: 'CREDENTIALS', href: '#credentials' },
-  { num: '04', label: '2025 TRACK', href: '#competitions' },
-  { num: '05', label: 'CONTACT', href: '#contact' },
+  { num: '01', label: 'Tentang', href: '#about' },
+  { num: '02', label: 'Proyek (5)', href: '#projects' },
+  { num: '03', label: 'Riwayat', href: '#credentials' },
+  { num: '04', label: 'Kompetisi', href: '#competitions' },
+  { num: '05', label: 'Kontak', href: '#contact' },
 ];
 
 function getInitialColorMode(): 'light' | 'dark' {
@@ -141,23 +141,23 @@ export function App() {
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <a
             href="#about"
-            className="flex min-w-0 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F] sm:gap-2.5 sm:text-sm"
+            className="flex min-w-0 items-center gap-2 font-sans text-sm font-bold tracking-tight text-[#181A1F] sm:gap-2.5 sm:text-base"
           >
             <span
               className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[#008844]"
               aria-hidden="true"
             />
-            <span className="hidden truncate sm:inline">DHEOVAN W. ALVIAN</span>
-            <span className="truncate sm:hidden">DHEOVAN</span>
+            <span className="hidden truncate sm:inline">Dheovan W. Alvian</span>
+            <span className="truncate sm:hidden">Dheovan</span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="font-mono text-xs font-semibold tracking-wider text-[#181A1F] transition-colors hover:text-[#007A3D]"
+                className="font-sans text-sm font-medium text-[#181A1F] transition-colors hover:text-[#007A3D]"
               >
                 {link.label}
               </a>
@@ -253,7 +253,7 @@ export function App() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded px-2 py-2 font-mono text-xs font-semibold tracking-wider text-[#181A1F] hover:bg-[#ECE8DF] hover:text-[#007A3D]"
+                  className="rounded px-2 py-2 font-sans text-sm font-medium text-[#181A1F] hover:bg-[#ECE8DF] hover:text-[#007A3D]"
                 >
                   {link.label}
                 </a>
@@ -287,7 +287,7 @@ export function App() {
 
       {/* Footer */}
       <footer className="relative z-50 border-t border-[#181A1F]/15 bg-[#ECE8DF] text-[#4A4E57]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 font-mono text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 font-sans text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p className="tabular-nums">
             Dheovan Winata Alvian · BINUS Fast-Track S1–S2 AI &amp; Software Engineering
           </p>
