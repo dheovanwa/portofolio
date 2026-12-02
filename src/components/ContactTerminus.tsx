@@ -112,8 +112,10 @@ export function ContactTerminus() {
             <div className="border-t border-[#181A1F]/15 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <dl className="space-y-3 font-mono text-xs">
                 <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="font-bold uppercase tracking-wider text-[#4A4E57]">EMAIL</dt>
-                  <dd className="font-semibold text-[#181A1F]">
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    EMAIL
+                  </dt>
+                  <dd className="text-right font-semibold text-[#181A1F]">
                     <a
                       href="mailto:dheovan@dheovanalvian.my.id"
                       className="hover:text-[#007A3D] hover:underline"
@@ -123,8 +125,38 @@ export function ContactTerminus() {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="font-bold uppercase tracking-wider text-[#4A4E57]">LINKEDIN</dt>
-                  <dd className="font-semibold text-[#181A1F]">
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    ALT. EMAIL
+                  </dt>
+                  <dd className="text-right font-semibold text-[#181A1F]">
+                    <a
+                      href="mailto:dheovanwa@gmail.com"
+                      aria-label="Kirim email alternatif ke dheovanwa@gmail.com"
+                      className="hover:text-[#007A3D] hover:underline"
+                    >
+                      dheovanwa@gmail.com
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    MOBILE
+                  </dt>
+                  <dd className="text-right font-semibold tabular-nums text-[#181A1F]">
+                    <a
+                      href="tel:+62895335914166"
+                      aria-label="Hubungi nomor telepon 0895335914166"
+                      className="hover:text-[#007A3D] hover:underline"
+                    >
+                      0895335914166
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    LINKEDIN
+                  </dt>
+                  <dd className="text-right font-semibold text-[#181A1F]">
                     <a
                       href="https://www.linkedin.com/in/dheovan-wa"
                       target="_blank"
@@ -136,11 +168,31 @@ export function ContactTerminus() {
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="font-bold uppercase tracking-wider text-[#4A4E57]">DOMAIN</dt>
-                  <dd className="font-semibold text-[#181A1F]">dheovanalvian.my.id</dd>
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    LOCATION
+                  </dt>
+                  <dd className="text-right font-semibold text-[#181A1F]">
+                    Bekasi, West Java, Indonesia
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    LANGUAGES
+                  </dt>
+                  <dd className="text-right font-semibold text-[#181A1F]">
+                    ID (Native) · EN (Professional)
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-2 border-b border-[#181A1F]/12 pb-2.5">
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    DOMAIN
+                  </dt>
+                  <dd className="text-right font-semibold text-[#181A1F]">dheovanalvian.my.id</dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="font-bold uppercase tracking-wider text-[#4A4E57]">STATUS</dt>
+                  <dt className="shrink-0 font-bold uppercase tracking-wider text-[#4A4E57]">
+                    STATUS
+                  </dt>
                   <dd className="rounded bg-[#007A3D] px-2 py-0.5 font-bold text-white">
                     AVAILABLE
                   </dd>

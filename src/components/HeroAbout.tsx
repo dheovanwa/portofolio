@@ -103,9 +103,9 @@ export function HeroAbout({
                 >
                   Dheovan Winata Alvian
                 </h1>
-                <p className="mt-2 font-mono text-xs font-semibold leading-snug text-[#007A3D] sm:text-sm">
-                  Program Fast-Track S1–S2 AI &amp; Software Engineering, BINUS University
-                  (2023–2027/2028)
+                <p className="mt-2 font-mono text-xs font-semibold leading-snug text-[#007A3D] tabular-nums sm:text-sm">
+                  Master of Information Technology (Master Track · Fast-Track S1–S2), BINUS
+                  University (2023–2028) · Semester 5
                 </p>
               </div>
             </div>
@@ -144,11 +144,17 @@ export function HeroAbout({
               </a>
             </div>
 
-            {/* Subtle Casual Routine Line at Bottom of Hero */}
-            <p className="mt-6 border-t border-[#181A1F]/15 pt-4 font-mono text-xs leading-relaxed text-[#4A4E57]">
-              Di balik layar: ngoding ditemani kopi &amp; Domino&apos;s Pizza via GrabFood, serta
-              rutin commuting Jakarta naik GoRide/GrabBike.
-            </p>
+            {/* Location, Languages & Subtle Casual Routine Line at Bottom of Hero */}
+            <div className="mt-6 space-y-2 border-t border-[#181A1F]/15 pt-4 font-mono text-xs leading-relaxed text-[#4A4E57]">
+              <p className="text-[#2D3138]">
+                Lokasi: Bekasi, West Java, Indonesia · Bahasa: Indonesia (Native), Inggris
+                (Professional Working)
+              </p>
+              <p>
+                Di balik layar: ngoding ditemani kopi &amp; Domino&apos;s Pizza via GrabFood, serta
+                rutin commuting Jakarta naik GoRide/GrabBike.
+              </p>
+            </div>
           </div>
 
           {/* Right Column: Interactive Jakarta AI & Software Route Map */}
