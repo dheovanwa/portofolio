@@ -178,9 +178,32 @@ export interface EducationItem {
 export const EDUCATION_HISTORY: EducationItem[] = [
   {
     institution: 'BINUS University',
-    program: 'Program Fast-Track S1–S2 AI & Software Engineering',
-    period: '2023 – 2027/2028 (diharapkan)',
+    program:
+      'Master of Information Technology (Master Track · Fast-Track S1–S2 AI & Software Engineering)',
+    period: '2023 – 2028',
     focus: 'Artificial Intelligence, Machine Learning, dan Full-Stack Software Engineering',
+  },
+  {
+    institution: 'SMAK Saint John',
+    program: 'Sekolah Menengah Atas, Ilmu Pengetahuan Alam',
+    period: '',
+    focus: '',
+  },
+];
+
+export interface LanguageItem {
+  language: string;
+  proficiency: string;
+}
+
+export const LANGUAGES: LanguageItem[] = [
+  {
+    language: 'Bahasa Indonesia',
+    proficiency: 'Native or Bilingual',
+  },
+  {
+    language: 'Bahasa Inggris',
+    proficiency: 'Professional Working',
   },
 ];
 
@@ -275,6 +298,34 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: '',
     focus: 'Machine Learning, Computer Vision & NLP Workloads',
   },
+  {
+    title: 'Introduction to Git and Github',
+    issuer: '',
+    code: '',
+    date: '',
+    focus: '',
+  },
+  {
+    title: 'Get Started with Figma',
+    issuer: '',
+    code: '',
+    date: '',
+    focus: '',
+  },
+  {
+    title: 'Introduction to C',
+    issuer: '',
+    code: '',
+    date: '',
+    focus: '',
+  },
+  {
+    title: 'C Intermediate',
+    issuer: '',
+    code: '',
+    date: '',
+    focus: '',
+  },
 ];
 
 export interface StackGroup {
@@ -284,11 +335,12 @@ export interface StackGroup {
 
 export const TECH_STACK_GROUPS: StackGroup[] = [
   {
-    group: 'Core Languages & AI (Dipakai di Proyek)',
+    group: 'Core Languages & AI',
     items: [
       { name: 'Python', role: 'Python ML di DeepPlan & fine-tuning LLM di BINUS Support Chatbot' },
       { name: 'TypeScript', role: 'Aplikasi web end-to-end di NoFake & Serenity' },
       { name: 'Kotlin', role: 'Aplikasi Android native di DeepPlan' },
+      { name: 'C', role: 'Pemrograman C dasar & menengah (Introduction to C, C Intermediate)' },
       { name: 'HuggingFace', role: 'Fine-tuning LLM di BINUS Support Chatbot' },
     ],
   },
@@ -302,10 +354,12 @@ export const TECH_STACK_GROUPS: StackGroup[] = [
     ],
   },
   {
-    group: 'Cloud & Styling',
+    group: 'Cloud, Styling & Tooling',
     items: [
       { name: 'Cloud (AWS, Alibaba, Azure)', role: 'Dasar arsitektur cloud & AI (tersertifikasi)' },
       { name: 'Tailwind CSS', role: 'Styling responsif pada aplikasi web' },
+      { name: 'Git & GitHub', role: 'Version control & kolaborasi repositori (Introduction to Git and Github)' },
+      { name: 'Figma', role: 'Desain antarmuka & prototyping (Get Started with Figma)' },
     ],
   },
 ];
