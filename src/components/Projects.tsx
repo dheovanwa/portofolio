@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  isRealContent,
   PROJECT_STATIONS,
   STATUS_DESCRIPTIONS,
   type ProjectCategory,
@@ -11,9 +12,16 @@ type FilterTab = 'All' | ProjectCategory;
 
 const FILTER_TABS: FilterTab[] = ['All', 'AI & ML', 'Full-Stack', 'Mobile'];
 
+export interface StationNavigationRequest {
+  id: StationId;
+  nonce: number;
+}
+
 interface ProjectsProps {
   selectedStationId?: StationId;
   onSelectStation?: (id: StationId) => void;
+  onUserSelectStation?: (id: StationId) => void;
+  navigationRequest?: StationNavigationRequest | null;
 }
 
 interface TrackPoint {
@@ -57,18 +65,120 @@ function buildActivePolyline(points: TrackPoint[], t: number): string {
 export function Projects({
   selectedStationId = 'ST-01',
   onSelectStation,
+  onUserSelectStation,
+  navigationRequest = null,
 }: ProjectsProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const trackWrapperRef = useRef<HTMLDivElement>(null);
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
   const [localSelectedId, setLocalSelectedId] = useState<StationId>(selectedStationId);
-  const [trainProgress, setTrainProgress] = useState<number>(0);
+  const [trainProgress, setTrainProgress] = useState<number>(() => {
+    const idx = PROJECT_STATIONS.findIndex((s) => s.id === selectedStationId);
+    return idx >= 0 ? idx / (PROJECT_STATIONS.length - 1) : 0;
+  });
   const [isDesktopScrollTrack, setIsDesktopScrollTrack] = useState<boolean>(false);
 
+  const isProgrammaticScrollRef = useRef<boolean>(false);
+  const programmaticLockTimerRef = useRef<number | null>(null);
+  const scrollFrameRef = useRef<number | null>(null);
+  const targetProgressRef = useRef<number>(trainProgress);
+  const currentProgressRef = useRef<number>(trainProgress);
+  const handledNonceRef = useRef<number>(0);
+
   const currentId = onSelectStation ? selectedStationId : localSelectedId;
-  const setCurrentId = (id: StationId) => {
-    setLocalSelectedId(id);
-    onSelectStation?.(id);
-  };
+
+  const releaseProgrammaticLock = useCallback(() => {
+    isProgrammaticScrollRef.current = false;
+    if (programmaticLockTimerRef.current !== null) {
+      window.clearTimeout(programmaticLockTimerRef.current);
+      programmaticLockTimerRef.current = null;
+    }
+  }, []);
+
+  const lockProgrammaticScroll = useCallback(
+    (durationMs = 700) => {
+      isProgrammaticScrollRef.current = true;
+      if (programmaticLockTimerRef.current !== null) {
+        window.clearTimeout(programmaticLockTimerRef.current);
+      }
+      programmaticLockTimerRef.current = window.setTimeout(() => {
+        isProgrammaticScrollRef.current = false;
+        programmaticLockTimerRef.current = null;
+      }, durationMs);
+    },
+    []
+  );
+
+  const scrollToStation = useCallback(
+    (id: StationId) => {
+      const idx = PROJECT_STATIONS.findIndex((s) => s.id === id);
+      if (idx < 0) return;
+
+      const targetProgress = idx / (PROJECT_STATIONS.length - 1);
+      lockProgrammaticScroll(700);
+      targetProgressRef.current = targetProgress;
+      currentProgressRef.current = targetProgress;
+      setTrainProgress(targetProgress);
+
+      if (scrollFrameRef.current !== null) {
+        window.cancelAnimationFrame(scrollFrameRef.current);
+      }
+
+      scrollFrameRef.current = window.requestAnimationFrame(() => {
+        scrollFrameRef.current = window.requestAnimationFrame(() => {
+          scrollFrameRef.current = null;
+          const prefersReducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+          ).matches;
+          const isDesktop =
+            !prefersReducedMotion && window.matchMedia('(min-width: 1024px)').matches;
+          const headerEl = document.querySelector('header');
+          const headerHeight = headerEl ? Math.round(headerEl.getBoundingClientRect().height) : 57;
+          const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+          const wrapper = trackWrapperRef.current;
+          if (isDesktop && wrapper) {
+            const scrollable = wrapper.offsetHeight - window.innerHeight + headerHeight;
+            if (scrollable > 0) {
+              const wrapperDocTop = wrapper.getBoundingClientRect().top + window.scrollY;
+              const targetScrollY =
+                wrapperDocTop - headerHeight + targetProgress * scrollable;
+              window.scrollTo({ top: Math.max(0, targetScrollY), behavior });
+              return;
+            }
+          }
+
+          const sectionEl = sectionRef.current;
+          if (sectionEl) {
+            const sectionTop = sectionEl.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({
+              top: Math.max(0, sectionTop - headerHeight),
+              behavior,
+            });
+          }
+        });
+      });
+    },
+    [lockProgrammaticScroll]
+  );
+
+  useEffect(() => {
+    const onUserInterrupt = () => {
+      if (isProgrammaticScrollRef.current) {
+        releaseProgrammaticLock();
+      }
+    };
+    window.addEventListener('wheel', onUserInterrupt, { passive: true });
+    window.addEventListener('touchstart', onUserInterrupt, { passive: true });
+    return () => {
+      window.removeEventListener('wheel', onUserInterrupt);
+      window.removeEventListener('touchstart', onUserInterrupt);
+      releaseProgrammaticLock();
+      if (scrollFrameRef.current !== null) {
+        window.cancelAnimationFrame(scrollFrameRef.current);
+      }
+    };
+  }, [releaseProgrammaticLock]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -87,8 +197,16 @@ export function Projects({
     };
   }, []);
 
-  const targetProgressRef = useRef<number>(0);
-  const currentProgressRef = useRef<number>(0);
+  useEffect(() => {
+    if (!navigationRequest || navigationRequest.nonce === handledNonceRef.current) return;
+    handledNonceRef.current = navigationRequest.nonce;
+
+    setLocalSelectedId(navigationRequest.id);
+    if (activeFilter !== 'All') {
+      setActiveFilter('All');
+    }
+    scrollToStation(navigationRequest.id);
+  }, [navigationRequest, activeFilter, scrollToStation]);
 
   useEffect(() => {
     if (!isDesktopScrollTrack || activeFilter !== 'All') return;
@@ -96,6 +214,7 @@ export function Projects({
     let rafId = 0;
 
     const computeTarget = () => {
+      if (isProgrammaticScrollRef.current) return;
       const wrapper = trackWrapperRef.current;
       if (!wrapper) return;
       const rect = wrapper.getBoundingClientRect();
@@ -109,6 +228,10 @@ export function Projects({
     };
 
     const tick = () => {
+      if (isProgrammaticScrollRef.current) {
+        rafId = 0;
+        return;
+      }
       const target = targetProgressRef.current;
       const current = currentProgressRef.current;
       const diff = target - current;
@@ -138,15 +261,18 @@ export function Projects({
     };
 
     const onScrollOrResize = () => {
+      if (isProgrammaticScrollRef.current) return;
       computeTarget();
       if (!rafId) {
         rafId = window.requestAnimationFrame(tick);
       }
     };
 
-    computeTarget();
-    currentProgressRef.current = targetProgressRef.current;
-    setTrainProgress(targetProgressRef.current);
+    if (!isProgrammaticScrollRef.current) {
+      computeTarget();
+      currentProgressRef.current = targetProgressRef.current;
+      setTrainProgress(targetProgressRef.current);
+    }
 
     window.addEventListener('scroll', onScrollOrResize, { passive: true });
     window.addEventListener('resize', onScrollOrResize, { passive: true });
@@ -164,30 +290,39 @@ export function Projects({
         ? PROJECT_STATIONS
         : PROJECT_STATIONS.filter((station) => station.categories.includes(tab));
     if (nextList.length > 0) {
-      setCurrentId(nextList[0].id);
-      const idx = PROJECT_STATIONS.findIndex((s) => s.id === nextList[0].id);
+      const firstId = nextList[0].id;
+      setLocalSelectedId(firstId);
+      if (onUserSelectStation) {
+        onUserSelectStation(firstId);
+      } else {
+        onSelectStation?.(firstId);
+      }
+      const idx = PROJECT_STATIONS.findIndex((s) => s.id === firstId);
       if (idx >= 0) {
-        setTrainProgress(idx / (PROJECT_STATIONS.length - 1));
+        const nextProgress = idx / (PROJECT_STATIONS.length - 1);
+        targetProgressRef.current = nextProgress;
+        currentProgressRef.current = nextProgress;
+        setTrainProgress(nextProgress);
       }
     }
   };
 
   const handleStationSelect = (id: StationId) => {
-    setCurrentId(id);
-    const idx = PROJECT_STATIONS.findIndex((s) => s.id === id);
-    if (idx >= 0) {
-      const targetProgress = idx / (PROJECT_STATIONS.length - 1);
-      setTrainProgress(targetProgress);
-
-      if (isDesktopScrollTrack && activeFilter === 'All' && trackWrapperRef.current) {
-        const wrapper = trackWrapperRef.current;
-        const headerHeight = 57;
-        const scrollable = wrapper.offsetHeight - window.innerHeight + headerHeight;
-        if (scrollable > 0) {
-          const wrapperDocTop = wrapper.getBoundingClientRect().top + window.scrollY;
-          const targetScrollY = wrapperDocTop - headerHeight + targetProgress * scrollable;
-          window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
-        }
+    setLocalSelectedId(id);
+    if (onUserSelectStation) {
+      onUserSelectStation(id);
+    } else {
+      onSelectStation?.(id);
+    }
+    if (isDesktopScrollTrack && activeFilter === 'All') {
+      scrollToStation(id);
+    } else {
+      const idx = PROJECT_STATIONS.findIndex((s) => s.id === id);
+      if (idx >= 0) {
+        const nextProgress = idx / (PROJECT_STATIONS.length - 1);
+        targetProgressRef.current = nextProgress;
+        currentProgressRef.current = nextProgress;
+        setTrainProgress(nextProgress);
       }
     }
   };
@@ -211,14 +346,20 @@ export function Projects({
   const trainPos = interpolateTrackPoint(STATION_TRACK_POINTS, effectiveProgress);
   const activePolyline = buildActivePolyline(STATION_TRACK_POINTS, effectiveProgress);
 
+  const hasDemo = isRealContent(activeStation.demoPlaceholder);
+  const hasRepo = isRealContent(activeStation.repoPlaceholder);
+  const hasArchitecture = isRealContent(activeStation.architectureSpec);
+  const hasScreenshot = isRealContent(activeStation.screenshotPlaceholder);
+
   return (
     <section
+      ref={sectionRef}
       id="projects"
       className="relative z-20 border-b border-[#181A1F]/15 bg-[#ECE8DF] py-14 sm:py-16"
     >
       <div
         ref={trackWrapperRef}
-        className={isDesktopScrollTrack && activeFilter === 'All' ? 'lg:min-h-[280vh]' : ''}
+        className={isDesktopScrollTrack && activeFilter === 'All' ? 'lg:min-h-[200vh]' : ''}
       >
         <div
           className={
@@ -276,7 +417,7 @@ export function Projects({
                 <span className="font-bold text-[#007A3D]">
                   LIVE ROUTE · {activeStation.id} {activeStation.name.toUpperCase()}
                 </span>
-                <span className="text-[#4A4E57]">
+                <span className="text-[#4A4E57] tabular-nums">
                   {Math.round(effectiveProgress * 100)}% ROUTE PROGRESS
                 </span>
               </div>
@@ -323,8 +464,8 @@ export function Projects({
                         cx={pt.x}
                         cy={pt.y}
                         r={isCurrent ? 10 : 7.5}
-                        fill={isPassed ? '#008844' : '#F5F3EE'}
-                        stroke="#181A1F"
+                        fill={isPassed ? '#008844' : 'var(--svg-node-fill)'}
+                        stroke="var(--svg-node-stroke)"
                         strokeWidth="3"
                       />
                       <text
@@ -334,7 +475,7 @@ export function Projects({
                         fontFamily="JetBrains Mono, monospace"
                         fontSize="11"
                         fontWeight="700"
-                        fill={isCurrent ? '#008844' : '#6B7280'}
+                        fill={isCurrent ? '#008844' : 'var(--svg-label-muted)'}
                       >
                         {station.id}
                       </text>
@@ -350,7 +491,7 @@ export function Projects({
                     height="20"
                     rx="6"
                     fill="#D63329"
-                    stroke="#181A1F"
+                    stroke="var(--svg-node-stroke)"
                     strokeWidth="2.5"
                   />
                   <circle cx="8" cy="0" r="3" fill="#FFFFFF" />
@@ -380,7 +521,7 @@ export function Projects({
                         <div className="flex items-start gap-3">
                           <span
                             className={`mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 ${
-                              isSelected ? 'border-[#F5F3EE]' : 'border-[#181A1F]'
+                              isSelected ? 'border-[#F5F3EE]' : 'border-[var(--svg-node-stroke)]'
                             } ${dotColor}`}
                           />
                           <div>
@@ -438,7 +579,7 @@ export function Projects({
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#181A1F]/15 pb-3">
                       <div className="flex items-center gap-3">
                         <span
-                          className={`h-4 w-4 rounded-full border-[3px] border-[#181A1F] ${
+                          className={`h-4 w-4 rounded-full border-[3px] border-[var(--svg-node-stroke)] ${
                             activeStation.line === 'emerald'
                               ? 'bg-[#008844]'
                               : 'bg-[#D63329]'
@@ -465,18 +606,15 @@ export function Projects({
                       {activeStation.technicalDetail}
                     </p>
 
-                    <div
-                      role="img"
-                      aria-label={`Placeholder screenshot untuk proyek ${activeStation.name}`}
-                      className="mt-4 flex min-h-[88px] flex-col items-center justify-center rounded border border-dashed border-[#181A1F]/35 bg-[#FAF8F3] px-4 py-4 text-center"
-                    >
-                      <span className="font-mono text-xs font-bold text-[#181A1F]">
-                        {activeStation.screenshotPlaceholder}
-                      </span>
-                      <span className="mt-0.5 font-mono text-[11px] text-[#4A4E57]">
-                        Tambahkan screenshot antarmuka proyek di folder public/
-                      </span>
-                    </div>
+                    {hasScreenshot && (
+                      <div className="mt-4 overflow-hidden rounded border border-[#181A1F]/20 bg-[#FAF8F3]">
+                        <img
+                          src={activeStation.screenshotPlaceholder}
+                          alt={`Tampilan antarmuka proyek ${activeStation.name}`}
+                          className="h-auto w-full object-cover"
+                        />
+                      </div>
+                    )}
 
                     <div className="mt-4 border-t border-[#181A1F]/12 pt-4">
                       <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F]">
@@ -508,25 +646,69 @@ export function Projects({
                       </ul>
                     </div>
 
-                    <div className="mt-4 rounded border border-[#181A1F]/20 bg-[#FAF8F3] p-3.5 font-mono text-[11px]">
-                      <div className="font-bold uppercase tracking-wider text-[#181A1F]">
-                        Verification &amp; Proof
+                    {(hasDemo || hasRepo || hasArchitecture) && (
+                      <div className="mt-4 rounded border border-[#181A1F]/20 bg-[#FAF8F3] p-3.5 font-mono text-[11px]">
+                        <div className="font-bold uppercase tracking-wider text-[#181A1F]">
+                          Verification &amp; Proof
+                        </div>
+                        <dl className="mt-1.5 space-y-1.5 text-[#2D3138]">
+                          {hasDemo && (
+                            <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                              <dt className="shrink-0 font-bold text-[#4A4E57]">Live Demo:</dt>
+                              <dd>
+                                {activeStation.demoPlaceholder.startsWith('http') ? (
+                                  <a
+                                    href={activeStation.demoPlaceholder}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-semibold text-[#007A3D] hover:underline"
+                                  >
+                                    {activeStation.demoPlaceholder}
+                                  </a>
+                                ) : (
+                                  activeStation.demoPlaceholder
+                                )}
+                              </dd>
+                            </div>
+                          )}
+                          {hasRepo && (
+                            <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                              <dt className="shrink-0 font-bold text-[#4A4E57]">Repository:</dt>
+                              <dd>
+                                <a
+                                  href={activeStation.repoPlaceholder}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 font-semibold text-[#007A3D] hover:underline"
+                                >
+                                  <span>{activeStation.repoPlaceholder}</span>
+                                  <svg
+                                    className="h-3 w-3 shrink-0"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    aria-hidden="true"
+                                  >
+                                    <path
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                      d="M7 17 17 7M7 7h10v10"
+                                    />
+                                  </svg>
+                                </a>
+                              </dd>
+                            </div>
+                          )}
+                          {hasArchitecture && (
+                            <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+                              <dt className="shrink-0 font-bold text-[#4A4E57]">Architecture:</dt>
+                              <dd>{activeStation.architectureSpec}</dd>
+                            </div>
+                          )}
+                        </dl>
                       </div>
-                      <dl className="mt-1.5 space-y-1 text-[#2D3138]">
-                        <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                          <dt className="font-bold text-[#4A4E57]">Live Demo:</dt>
-                          <dd>{activeStation.demoPlaceholder}</dd>
-                        </div>
-                        <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                          <dt className="font-bold text-[#4A4E57]">Repository:</dt>
-                          <dd>{activeStation.repoPlaceholder}</dd>
-                        </div>
-                        <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                          <dt className="font-bold text-[#4A4E57]">Metrics:</dt>
-                          <dd>{activeStation.metricsPlaceholder}</dd>
-                        </div>
-                      </dl>
-                    </div>
+                    )}
                   </div>
 
                   <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[#181A1F]/15 pt-4">

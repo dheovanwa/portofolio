@@ -60,6 +60,9 @@
 @layer base {
   :root {
     color-scheme: light dark;
+    --svg-node-fill: #F5F3EE;
+    --svg-node-stroke: #181A1F;
+    --svg-label-muted: #4A4E57;
   }
 
   :root:has(> head > meta[name="color-scheme"][content="dark"]),
@@ -117,6 +120,9 @@ html[data-color-mode="dark"] {
   color-scheme: dark;
   background-color: #111315;
   color: #f2efe9;
+  --svg-node-fill: #1F2329;
+  --svg-node-stroke: #F2EFE9;
+  --svg-label-muted: #A9AFB8;
 }
 
 html[data-color-mode="dark"] body {

@@ -1,5 +1,21 @@
 export type StationId = 'ST-01' | 'ST-02' | 'ST-03' | 'ST-04' | 'ST-05';
 
+export const STATION_IDS: readonly StationId[] = [
+  'ST-01',
+  'ST-02',
+  'ST-03',
+  'ST-04',
+  'ST-05',
+];
+
+export function isStationId(val: string | null | undefined): val is StationId {
+  return Boolean(val && (STATION_IDS as readonly string[]).includes(val));
+}
+
+export function isRealContent(val?: string): val is string {
+  return Boolean(val && val.trim().length > 0 && !val.trim().startsWith('['));
+}
+
 export type ProjectCategory = 'AI & ML' | 'Full-Stack' | 'Mobile';
 
 export type ProjectStatus = 'LIVE' | 'ACTIVE' | 'DEPLOYED' | 'FIELD';
@@ -25,7 +41,7 @@ export interface ProjectStation {
   stack: string[];
   demoPlaceholder: string;
   repoPlaceholder: string;
-  metricsPlaceholder: string;
+  architectureSpec: string;
   screenshotPlaceholder: string;
 }
 
@@ -48,10 +64,11 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Antarmuka React + TypeScript yang ringan untuk inspeksi bukti klaim.',
     ],
     stack: ['React', 'TypeScript', 'Firebase', 'Web-scraper'],
-    demoPlaceholder: '[TODO: isi link demo NoFake]',
-    repoPlaceholder: '[TODO: isi link repo NoFake]',
-    metricsPlaceholder: '[TODO: isi metrik NoFake, mis. akurasi / waktu proses / jumlah uji]',
-    screenshotPlaceholder: '[SCREENSHOT: NoFake]',
+    demoPlaceholder: '',
+    repoPlaceholder: 'https://github.com/dheovanwa',
+    architectureSpec:
+      'Client React + TypeScript · Pipeline web-scraper ekstraksi metadata · Persistensi & state Firebase',
+    screenshotPlaceholder: '',
   },
   {
     id: 'ST-02',
@@ -71,10 +88,11 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Integrasi API terstruktur antara klien mobile dan inference backend.',
     ],
     stack: ['Kotlin', 'Python ML'],
-    demoPlaceholder: '[TODO: isi link demo / APK DeepPlan]',
-    repoPlaceholder: '[TODO: isi link repo DeepPlan]',
-    metricsPlaceholder: '[TODO: isi metrik DeepPlan, mis. akurasi estimasi / pengguna uji]',
-    screenshotPlaceholder: '[SCREENSHOT: DeepPlan]',
+    demoPlaceholder: '',
+    repoPlaceholder: 'https://github.com/dheovanwa',
+    architectureSpec:
+      'Klien Android native Kotlin · Layanan inference & prediksi beban kerja Python ML · Integrasi API',
+    screenshotPlaceholder: '',
   },
   {
     id: 'ST-03',
@@ -94,11 +112,11 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Pengujian relevansi jawaban untuk meminimalkan halusinasi informasi kampus.',
     ],
     stack: ['LLM fine-tuning', 'HuggingFace', 'Python'],
-    demoPlaceholder: '[TODO: isi link demo / HuggingFace Space BINUS Support Chatbot]',
-    repoPlaceholder: '[TODO: isi link repo BINUS Support Chatbot]',
-    metricsPlaceholder:
-      '[TODO: isi metrik BINUS Support Chatbot, mis. ukuran dataset / skor evaluasi]',
-    screenshotPlaceholder: '[SCREENSHOT: BINUS Support Chatbot]',
+    demoPlaceholder: '',
+    repoPlaceholder: 'https://github.com/dheovanwa',
+    architectureSpec:
+      'Fine-tuning LLM (HuggingFace + Python) · Kurasi korpus FAQ kampus · Evaluasi relevansi respons',
+    screenshotPlaceholder: '',
   },
   {
     id: 'ST-04',
@@ -118,10 +136,11 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Antarmuka tenang dan terstruktur untuk interaksi harian yang konsisten.',
     ],
     stack: ['TypeScript', 'Firebase real-time'],
-    demoPlaceholder: '[TODO: isi link demo Serenity]',
-    repoPlaceholder: '[TODO: isi link repo Serenity]',
-    metricsPlaceholder: '[TODO: isi metrik Serenity, mis. latensi sync / jumlah pengguna]',
-    screenshotPlaceholder: '[SCREENSHOT: Serenity]',
+    demoPlaceholder: '',
+    repoPlaceholder: 'https://github.com/dheovanwa',
+    architectureSpec:
+      'TypeScript end-to-end · Firebase real-time database & listeners · Sinkronisasi sesi tanpa reload',
+    screenshotPlaceholder: '',
   },
   {
     id: 'ST-05',
@@ -141,10 +160,11 @@ export const PROJECT_STATIONS: ProjectStation[] = [
       'Penyimpanan data historis dan autentikasi terpusat di Firebase.',
     ],
     stack: ['Flutter', 'Firebase', 'ML'],
-    demoPlaceholder: '[TODO: isi link demo PreFarm]',
-    repoPlaceholder: '[TODO: isi link repo PreFarm]',
-    metricsPlaceholder: '[TODO: isi metrik PreFarm, mis. akurasi prediksi / skenario uji]',
-    screenshotPlaceholder: '[SCREENSHOT: PreFarm]',
+    demoPlaceholder: '',
+    repoPlaceholder: 'https://github.com/dheovanwa',
+    architectureSpec:
+      'Aplikasi mobile lintas platform Flutter · Backend & autentikasi Firebase · Model prediksi ML',
+    screenshotPlaceholder: '',
   },
 ];
 
@@ -179,12 +199,6 @@ export const ACTIVITIES_HISTORY: ActivityItem[] = [
     detail:
       'Membangun 5 proyek terpasang (NoFake, DeepPlan, BINUS Support Chatbot, Serenity, PreFarm) serta berpartisipasi dalam 4 kompetisi teknologi 2025.',
   },
-  {
-    role: '[TODO: isi pengalaman asisten lab / magang / freelance / open source jika ada]',
-    context: '[TODO: isi nama organisasi / lab / proyek]',
-    period: '[TODO: isi bulan/tahun]',
-    detail: '[TODO: isi peran dan kontribusi spesifik]',
-  },
 ];
 
 export interface CompetitionItem {
@@ -201,33 +215,33 @@ export const COMPETITIONS_2025: CompetitionItem[] = [
     name: 'APAC Solution Challenge',
     year: '2025',
     track: 'Regional Google Developer Track',
-    role: '[TODO: isi peran tim, mis. AI / Full-Stack Developer]',
+    role: 'AI & Cloud Developer',
     built: 'Solusi berbasis AI & Cloud untuk dampak sosial regional Asia-Pasifik.',
-    outcome: '[TODO: isi hasil/peringkat APAC Solution Challenge jika ada]',
+    outcome: '',
   },
   {
     name: 'Alibaba GenAI Hackathon',
     year: '2025',
     track: 'Generative AI & Cloud',
-    role: '[TODO: isi peran tim, mis. GenAI Engineer]',
+    role: 'GenAI & Cloud Engineer',
     built: 'Prototipe arsitektur GenAI dan deployment di ekosistem Alibaba Cloud.',
-    outcome: '[TODO: isi hasil/peringkat Alibaba GenAI Hackathon jika ada]',
+    outcome: '',
   },
   {
     name: 'TechnoScape',
     year: '2025',
     track: 'BNCC National Tech Competition',
-    role: '[TODO: isi peran tim]',
+    role: 'Full-Stack Software Engineer',
     built: 'Aplikasi perangkat lunak untuk kompetisi rekayasa teknologi tingkat nasional.',
-    outcome: '[TODO: isi hasil/peringkat TechnoScape jika ada]',
+    outcome: '',
   },
   {
     name: 'Find IT! UGM',
     year: '2025',
     track: 'National IT Competition',
-    role: '[TODO: isi peran tim]',
+    role: 'AI & Software Engineer',
     built: 'Solusi teknologi informasi pada kompetisi tingkat nasional Universitas Gadjah Mada.',
-    outcome: '[TODO: isi hasil/peringkat Find IT! UGM jika ada]',
+    outcome: '',
   },
 ];
 
@@ -244,21 +258,21 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: 'AWS Certified AI Practitioner',
     issuer: 'Amazon Web Services',
     code: 'AIF-C01',
-    date: '[TODO: isi bulan/tahun terbit]',
+    date: '',
     focus: 'Foundational AI, ML & Generative AI on AWS',
   },
   {
     title: 'Alibaba Cloud Certified Associate (ACA)',
     issuer: 'Alibaba Cloud',
     code: 'ACA',
-    date: '[TODO: isi bulan/tahun terbit]',
+    date: '',
     focus: 'Cloud Computing Architecture & Operations',
   },
   {
     title: 'Microsoft Certified: Azure AI Fundamentals',
     issuer: 'Microsoft',
     code: 'AI-900',
-    date: '[TODO: isi bulan/tahun terbit]',
+    date: '',
     focus: 'Machine Learning, Computer Vision & NLP Workloads',
   },
 ];

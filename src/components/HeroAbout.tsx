@@ -10,7 +10,10 @@ export function HeroAbout({
   onSelectStation,
 }: HeroAboutProps) {
   const handleStationClick = (id: StationId) => {
-    onSelectStation?.(id);
+    if (onSelectStation) {
+      onSelectStation(id);
+      return;
+    }
     const el = document.getElementById('projects');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -25,17 +28,72 @@ export function HeroAbout({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* First Viewport: Dossier Left + Interactive Transit Map Right */}
         <div className="grid grid-cols-1 gap-8 py-8 lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-12">
-          {/* Left Column: Identity, Photo Slot & Value Proposition */}
+          {/* Left Column: Identity, Transit Station Emblem & Value Proposition */}
           <div className="lg:col-span-5">
             <div className="flex items-start gap-4">
               <div
                 role="img"
-                aria-label="Placeholder foto Dheovan Winata Alvian"
-                className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded border border-dashed border-[#181A1F]/40 bg-[#FAF8F3] p-1.5 text-center sm:h-24 sm:w-24"
+                aria-label="Emblem Stasiun Terminus L01 Dheovan Winata Alvian"
+                className="flex h-20 w-20 shrink-0 flex-col items-center justify-between rounded border border-[#181A1F]/25 bg-[#FAF8F3] p-2 sm:h-24 sm:w-24 sm:p-2.5"
               >
-                <span className="font-mono text-[9px] font-bold leading-tight text-[#181A1F]">
-                  [FOTO: Dheovan Winata Alvian]
-                </span>
+                <div className="flex w-full items-center justify-between font-mono text-[8px] font-bold uppercase tracking-wider text-[#4A4E57] tabular-nums">
+                  <span>TERMINUS</span>
+                  <span>L01</span>
+                </div>
+
+                <div className="font-display text-2xl font-extrabold leading-none tracking-[-0.04em] text-[#181A1F] sm:text-[1.75rem]">
+                  DWA
+                </div>
+
+                <svg
+                  viewBox="0 0 64 14"
+                  className="h-3.5 w-full"
+                  aria-hidden="true"
+                >
+                  <line
+                    x1="8"
+                    y1="7"
+                    x2="56"
+                    y2="7"
+                    stroke="var(--svg-node-stroke)"
+                    strokeWidth="2"
+                    strokeOpacity="0.25"
+                  />
+                  <line
+                    x1="8"
+                    y1="7"
+                    x2="32"
+                    y2="7"
+                    stroke="#008844"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <line
+                    x1="32"
+                    y1="7"
+                    x2="56"
+                    y2="7"
+                    stroke="#D63329"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <circle
+                    cx="14"
+                    cy="7"
+                    r="4.5"
+                    fill="#008844"
+                    stroke="var(--svg-node-stroke)"
+                    strokeWidth="2"
+                  />
+                  <circle
+                    cx="50"
+                    cy="7"
+                    r="4.5"
+                    fill="#D63329"
+                    stroke="var(--svg-node-stroke)"
+                    strokeWidth="2"
+                  />
+                </svg>
               </div>
 
               <div>
@@ -114,62 +172,59 @@ export function HeroAbout({
 
               {/* Desktop / Tablet Schematic Route Diagram */}
               <div className="hidden sm:block">
-                <div className="relative aspect-[680/320] w-full">
+                <div className="relative aspect-[680/340] w-full">
                   <svg
-                    viewBox="0 0 680 320"
+                    viewBox="0 0 680 340"
                     className="h-full w-full"
                     role="img"
                     aria-label="Peta rute interaktif yang menghubungkan 5 proyek AI dan Software Engineering"
                   >
+                    {/* Emerald Line: Terminus -> ST-01 -> Interchange (ST-02) -> ST-04 -> ST-05 */}
                     <path
-                      d="M 52 58 L 410 58 L 410 148 L 480 148 L 480 224"
+                      d="M 52 54 L 365 54 L 415 104 L 415 236 L 575 236"
                       fill="none"
                       stroke="#008844"
                       strokeWidth="10"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
+                    {/* Red Line Trunk: Terminus -> ST-03 */}
                     <path
-                      d="M 52 82 L 115 82 L 180 148 L 480 148"
+                      d="M 52 82 L 78 82 L 132 150 L 462 150"
                       fill="none"
                       stroke="#D63329"
                       strokeWidth="10"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
+                    {/* Red Line Spur: Trunk -> ST-02 */}
                     <path
-                      d="M 410 148 L 410 224 L 585 224"
+                      d="M 325 150 L 365 110 L 365 54"
                       fill="none"
                       stroke="#D63329"
                       strokeWidth="10"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                    />
-                    <path
-                      d="M 515 224 L 515 316"
-                      fill="none"
-                      stroke="#D63329"
-                      strokeWidth="10"
-                      strokeLinecap="round"
                     />
 
+                    {/* Terminus Capsule */}
                     <rect
-                      x="22"
+                      x="20"
                       y="34"
-                      width="34"
-                      height="74"
-                      rx="17"
+                      width="32"
+                      height="72"
+                      rx="16"
                       fill="#008844"
-                      stroke="#181A1F"
-                      strokeWidth="6"
+                      stroke="var(--svg-node-stroke)"
+                      strokeWidth="5.5"
                     />
 
                     {[
-                      { id: 'ST-01' as StationId, cx: 190, cy: 58, activeFill: '#008844' },
-                      { id: 'ST-02' as StationId, cx: 410, cy: 58, activeFill: '#D63329' },
-                      { id: 'ST-03' as StationId, cx: 480, cy: 148, activeFill: '#D63329' },
-                      { id: 'ST-04' as StationId, cx: 480, cy: 224, activeFill: '#008844' },
-                      { id: 'ST-05' as StationId, cx: 585, cy: 224, activeFill: '#D63329' },
+                      { id: 'ST-01' as StationId, cx: 225, cy: 54, activeFill: '#008844' },
+                      { id: 'ST-02' as StationId, cx: 365, cy: 54, activeFill: '#D63329' },
+                      { id: 'ST-03' as StationId, cx: 462, cy: 150, activeFill: '#D63329' },
+                      { id: 'ST-04' as StationId, cx: 415, cy: 236, activeFill: '#008844' },
+                      { id: 'ST-05' as StationId, cx: 575, cy: 236, activeFill: '#008844' },
                     ].map((node) => {
                       const isActive = selectedStationId === node.id;
                       return (
@@ -193,8 +248,8 @@ export function HeroAbout({
                             cx={node.cx}
                             cy={node.cy}
                             r="9.5"
-                            fill={isActive ? node.activeFill : '#F5F3EE'}
-                            stroke="#181A1F"
+                            fill={isActive ? node.activeFill : 'var(--svg-node-fill)'}
+                            stroke="var(--svg-node-stroke)"
                             strokeWidth="3.5"
                           />
                         </g>
@@ -207,7 +262,7 @@ export function HeroAbout({
                     type="button"
                     onClick={() => handleStationClick('ST-01')}
                     aria-label="Pilih proyek ST-01 NoFake"
-                    className="group absolute left-[27.94%] top-[23.5%] -translate-x-1/2 text-left"
+                    className="group absolute left-[33.1%] top-[21.5%] -translate-x-1/2 text-left"
                   >
                     <div
                       className={`rounded border bg-[#F5F3EE]/95 px-2.5 py-1.5 transition-colors group-hover:border-[#008844] ${
@@ -231,7 +286,7 @@ export function HeroAbout({
                     type="button"
                     onClick={() => handleStationClick('ST-02')}
                     aria-label="Pilih proyek ST-02 DeepPlan"
-                    className="group absolute left-[63.2%] top-[9%] text-left"
+                    className="group absolute left-[58.5%] top-[3.5%] text-left"
                   >
                     <div
                       className={`rounded border bg-[#F5F3EE]/95 px-2.5 py-1.5 transition-colors group-hover:border-[#D63329] ${
@@ -255,7 +310,7 @@ export function HeroAbout({
                     type="button"
                     onClick={() => handleStationClick('ST-03')}
                     aria-label="Pilih proyek ST-03 BINUS Support Chatbot"
-                    className="group absolute left-[73.2%] top-[36.5%] text-left"
+                    className="group absolute left-[71%] top-[34%] max-w-[152px] text-left"
                   >
                     <div
                       className={`rounded border bg-[#F5F3EE]/95 px-2.5 py-1.5 transition-colors group-hover:border-[#D63329] ${
@@ -281,7 +336,7 @@ export function HeroAbout({
                     type="button"
                     onClick={() => handleStationClick('ST-04')}
                     aria-label="Pilih proyek ST-04 Serenity"
-                    className="group absolute right-[32.2%] top-[61%] text-left"
+                    className="group absolute right-[42%] top-[61%] text-left"
                   >
                     <div
                       className={`rounded border bg-[#F5F3EE]/95 px-2.5 py-1.5 transition-colors group-hover:border-[#008844] ${
@@ -305,12 +360,12 @@ export function HeroAbout({
                     type="button"
                     onClick={() => handleStationClick('ST-05')}
                     aria-label="Pilih proyek ST-05 PreFarm"
-                    className="group absolute left-[86%] top-[75.5%] -translate-x-1/2 text-left"
+                    className="group absolute left-[84.6%] top-[74.5%] -translate-x-1/2 text-left"
                   >
                     <div
-                      className={`rounded border bg-[#F5F3EE]/95 px-2.5 py-1.5 transition-colors group-hover:border-[#D63329] ${
+                      className={`rounded border bg-[#F5F3EE]/95 px-2.5 py-1.5 transition-colors group-hover:border-[#008844] ${
                         selectedStationId === 'ST-05'
-                          ? 'border-[#D63329]'
+                          ? 'border-[#008844]'
                           : 'border-[#181A1F]/15'
                       }`}
                     >
@@ -337,7 +392,7 @@ export function HeroAbout({
                   >
                     <div className="flex items-center gap-3">
                       <span
-                        className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 border-[#181A1F] ${
+                        className={`h-3.5 w-3.5 shrink-0 rounded-full border-2 border-[var(--svg-node-stroke)] ${
                           station.line === 'emerald' ? 'bg-[#008844]' : 'bg-[#D63329]'
                         }`}
                       />
@@ -421,7 +476,7 @@ export function HeroAbout({
                   href="#competitions"
                   className="group flex flex-col items-center rounded border border-[#181A1F]/25 bg-[#FAF8F3] px-2.5 py-3 text-center transition-colors hover:border-[#D63329]"
                 >
-                  <span className="mb-2 h-3.5 w-3.5 rounded-full border-[3px] border-[#181A1F] bg-[#F5F3EE] transition-colors group-hover:bg-[#D63329]" />
+                  <span className="mb-2 h-3.5 w-3.5 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[var(--svg-node-fill)] transition-colors group-hover:bg-[#D63329]" />
                   <span className="font-display text-xs font-bold leading-snug text-[#181A1F]">
                     {comp.name}
                   </span>

@@ -17,9 +17,8 @@ export function SpaceshipSection({
   isFirst = false,
 }: SpaceshipSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [stickyTop, setStickyTop] = useState<number>(57);
   const [progress, setProgress] = useState<number>(isFirst ? 1 : 0);
-  const [isDesktopAnimated, setIsDesktopAnimated] = useState<boolean>(false);
+  const [isMotionEnabled, setIsMotionEnabled] = useState<boolean>(false);
 
   const targetProgressRef = useRef<number>(isFirst ? 1 : 0);
   const currentProgressRef = useRef<number>(isFirst ? 1 : 0);
@@ -28,11 +27,10 @@ export function SpaceshipSection({
     if (typeof window === 'undefined') return;
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
 
     const updateMode = () => {
-      const enabled = !motionQuery.matches && desktopQuery.matches;
-      setIsDesktopAnimated(enabled);
+      const enabled = !motionQuery.matches && !isFirst;
+      setIsMotionEnabled(enabled);
       if (!enabled) {
         targetProgressRef.current = 1;
         currentProgressRef.current = 1;
@@ -42,16 +40,14 @@ export function SpaceshipSection({
 
     updateMode();
     motionQuery.addEventListener('change', updateMode);
-    desktopQuery.addEventListener('change', updateMode);
 
     return () => {
       motionQuery.removeEventListener('change', updateMode);
-      desktopQuery.removeEventListener('change', updateMode);
     };
-  }, []);
+  }, [isFirst]);
 
   useEffect(() => {
-    if (!isDesktopAnimated) return;
+    if (!isMotionEnabled) return;
 
     let rafId = 0;
 
@@ -61,16 +57,6 @@ export function SpaceshipSection({
 
       const vh = window.innerHeight;
       const rect = el.getBoundingClientRect();
-      const headerHeight = 57;
-
-      const computedTop =
-        rect.height <= vh - headerHeight ? headerHeight : Math.round(vh - rect.height);
-      setStickyTop(computedTop);
-
-      if (isFirst) {
-        targetProgressRef.current = 1;
-        return;
-      }
 
       const atDocBottom =
         window.scrollY + vh >= document.documentElement.scrollHeight - 4;
@@ -79,8 +65,8 @@ export function SpaceshipSection({
         return;
       }
 
-      const startY = vh * 0.94;
-      const endY = headerHeight;
+      const startY = vh * 0.96;
+      const endY = vh * 0.62;
       const raw = (startY - rect.top) / Math.max(1, startY - endY);
       targetProgressRef.current = Math.max(0, Math.min(1, raw));
     };
@@ -90,14 +76,14 @@ export function SpaceshipSection({
       const current = currentProgressRef.current;
       const diff = target - current;
 
-      if (Math.abs(diff) < 0.0006) {
+      if (Math.abs(diff) < 0.001) {
         currentProgressRef.current = target;
         setProgress(target);
         rafId = 0;
         return;
       }
 
-      const next = current + diff * 0.12;
+      const next = current + diff * 0.16;
       currentProgressRef.current = next;
       setProgress(next);
       rafId = window.requestAnimationFrame(tick);
@@ -122,34 +108,24 @@ export function SpaceshipSection({
       window.removeEventListener('scroll', onScrollOrResize);
       window.removeEventListener('resize', onScrollOrResize);
     };
-  }, [isDesktopAnimated, isFirst]);
+  }, [isMotionEnabled]);
 
   const eased = smoothstep(progress);
-  const scale = isDesktopAnimated && !isFirst ? 0.965 + 0.035 * eased : 1;
-  const opacity = isDesktopAnimated && !isFirst ? 0.9 + 0.1 * eased : 1;
-  const radius = isDesktopAnimated && !isFirst ? Math.round((1 - eased) * 28) : 0;
+  const translateY = isMotionEnabled ? (1 - eased) * 18 : 0;
+  const opacity = isMotionEnabled ? 0.86 + 0.14 * eased : 1;
+  const isSettled = !isMotionEnabled || progress >= 0.999;
 
   return (
     <div
       ref={sectionRef}
-      style={
-        isDesktopAnimated
-          ? {
-              position: 'sticky',
-              top: `${stickyTop}px`,
-              zIndex: layerIndex * 10,
-              opacity: progress < 0.999 ? Number(opacity.toFixed(4)) : 1,
-              transform: progress < 0.999 ? `scale(${scale.toFixed(4)})` : 'none',
-              borderRadius: radius > 0 ? `${radius}px` : '0px',
-              overflow: radius > 0 ? 'hidden' : 'visible',
-              transformOrigin: 'center top',
-              boxShadow:
-                !isFirst && eased > 0.02
-                  ? '0 -24px 64px rgba(24, 26, 31, 0.12)'
-                  : 'none',
-            }
-          : undefined
-      }
+      style={{
+        position: 'relative',
+        zIndex: layerIndex * 10,
+        opacity: isSettled ? 1 : Number(opacity.toFixed(4)),
+        transform: isSettled
+          ? 'none'
+          : `translate3d(0, ${translateY.toFixed(2)}px, 0)`,
+      }}
     >
       {children}
     </div>

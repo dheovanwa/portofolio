@@ -3,6 +3,7 @@ import {
   CERTIFICATIONS,
   COMPETITIONS_2025,
   EDUCATION_HISTORY,
+  isRealContent,
   TECH_STACK_GROUPS,
 } from '../data/portfolioData';
 import { Reveal } from './Reveal';
@@ -121,7 +122,8 @@ export function ExperienceSkills() {
                         {cert.title}
                       </div>
                       <div className="mt-0.5 text-xs font-medium text-[#007A3D]">
-                        {cert.issuer} · {cert.date}
+                        {cert.issuer}
+                        {isRealContent(cert.date) ? ` · ${cert.date}` : ''}
                       </div>
                       <div className="mt-1.5 text-xs leading-relaxed text-[#4A4E57]">
                         {cert.focus}
@@ -143,7 +145,7 @@ export function ExperienceSkills() {
                 <div className="relative space-y-6 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-[3px] before:bg-[#D63329]">
                   {COMPETITIONS_2025.map((comp) => (
                     <div key={comp.name} className="relative">
-                      <span className="absolute -left-6 top-1 h-4 w-4 rounded-full border-[3px] border-[#181A1F] bg-[#F5F3EE]" />
+                      <span className="absolute -left-6 top-1 h-4 w-4 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[var(--svg-node-fill)]" />
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="font-display text-base font-bold text-[#181A1F]">
                           {comp.name}
@@ -164,10 +166,12 @@ export function ExperienceSkills() {
                           <dt className="inline font-bold text-[#181A1F]">Dibangun: </dt>
                           <dd className="inline">{comp.built}</dd>
                         </div>
-                        <div>
-                          <dt className="inline font-bold text-[#181A1F]">Hasil: </dt>
-                          <dd className="inline text-[#4A4E57]">{comp.outcome}</dd>
-                        </div>
+                        {isRealContent(comp.outcome) && (
+                          <div>
+                            <dt className="inline font-bold text-[#181A1F]">Hasil: </dt>
+                            <dd className="inline text-[#4A4E57]">{comp.outcome}</dd>
+                          </div>
+                        )}
                       </dl>
                     </div>
                   ))}

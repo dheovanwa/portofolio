@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { HeroAbout } from './components/HeroAbout';
-import { Projects } from './components/Projects';
+import { Projects, type StationNavigationRequest } from './components/Projects';
 import { ExperienceSkills } from './components/ExperienceSkills';
 import { ContactTerminus } from './components/ContactTerminus';
 import { SpaceshipSection } from './components/SpaceshipSection';
-import type { StationId } from './data/portfolioData';
+import { isStationId, type StationId } from './data/portfolioData';
 
 interface NavLink {
   num: string;
@@ -31,6 +31,17 @@ function getInitialColorMode(): 'light' | 'dark' {
   return 'light';
 }
 
+function getInitialStationFromUrl(): { id: StationId; fromUrl: boolean } {
+  if (typeof window === 'undefined') {
+    return { id: 'ST-01', fromUrl: false };
+  }
+  const param = new URLSearchParams(window.location.search).get('station');
+  if (isStationId(param)) {
+    return { id: param, fromUrl: true };
+  }
+  return { id: 'ST-01', fromUrl: false };
+}
+
 function applyColorModeToDocument(nextColorMode: 'light' | 'dark') {
   document.documentElement.dataset.colorMode = nextColorMode;
   const meta = document.querySelector('meta[name="color-scheme"]');
@@ -45,8 +56,13 @@ function applyColorModeToDocument(nextColorMode: 'light' | 'dark') {
 }
 
 export function App() {
+  const [initialStation] = useState(getInitialStationFromUrl);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedStationId, setSelectedStationId] = useState<StationId>('ST-01');
+  const [selectedStationId, setSelectedStationId] = useState<StationId>(initialStation.id);
+  const [stationNavigationRequest, setStationNavigationRequest] =
+    useState<StationNavigationRequest | null>(
+      initialStation.fromUrl ? { id: initialStation.id, nonce: 1 } : null
+    );
   const [colorMode, setColorMode] = useState<'light' | 'dark'>(getInitialColorMode);
   const isDark = colorMode === 'dark';
 
@@ -61,6 +77,43 @@ export function App() {
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   }, []);
+
+  const syncStationUrl = useCallback((id: StationId) => {
+    if (typeof window === 'undefined') return;
+    window.history.replaceState(null, '', '?station=' + id + window.location.hash);
+  }, []);
+
+  const handleStationScrollSync = useCallback((id: StationId) => {
+    setSelectedStationId(id);
+  }, []);
+
+  const handleUserStationSelect = useCallback(
+    (id: StationId, options?: { scrollToProjects?: boolean }) => {
+      setSelectedStationId(id);
+      syncStationUrl(id);
+      if (options?.scrollToProjects) {
+        setStationNavigationRequest((prev) => ({
+          id,
+          nonce: (prev?.nonce ?? 0) + 1,
+        }));
+      }
+    },
+    [syncStationUrl]
+  );
+
+  const handleHeroStationSelect = useCallback(
+    (id: StationId) => {
+      handleUserStationSelect(id, { scrollToProjects: true });
+    },
+    [handleUserStationSelect]
+  );
+
+  const handleProjectsStationClick = useCallback(
+    (id: StationId) => {
+      handleUserStationSelect(id, { scrollToProjects: false });
+    },
+    [handleUserStationSelect]
+  );
 
   const handleToggleColorMode = () => {
     const nextMode: 'light' | 'dark' = isDark ? 'light' : 'dark';
@@ -91,7 +144,7 @@ export function App() {
             className="flex min-w-0 items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#181A1F] sm:gap-2.5 sm:text-sm"
           >
             <span
-              className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-[#181A1F] bg-[#008844]"
+              className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[#008844]"
               aria-hidden="true"
             />
             <span className="hidden truncate sm:inline">DHEOVAN W. ALVIAN</span>
@@ -215,12 +268,14 @@ export function App() {
         <SpaceshipSection layerIndex={1} isFirst>
           <HeroAbout
             selectedStationId={selectedStationId}
-            onSelectStation={setSelectedStationId}
+            onSelectStation={handleHeroStationSelect}
           />
         </SpaceshipSection>
         <Projects
           selectedStationId={selectedStationId}
-          onSelectStation={setSelectedStationId}
+          onSelectStation={handleStationScrollSync}
+          onUserSelectStation={handleProjectsStationClick}
+          navigationRequest={stationNavigationRequest}
         />
         <SpaceshipSection layerIndex={3}>
           <ExperienceSkills />
