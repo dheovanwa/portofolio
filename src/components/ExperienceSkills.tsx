@@ -1,5 +1,4 @@
 import {
-  ACTIVITIES_HISTORY,
   CERTIFICATIONS,
   COMPETITIONS_2025,
   EDUCATION_HISTORY,
@@ -13,135 +12,56 @@ export function ExperienceSkills() {
   return (
     <section
       id="credentials"
-      className="atlas-grid bg-[#F5F3EE] py-14 sm:py-20"
+      className="bg-[var(--map-ground)] py-14 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="border-b border-[#181A1F]/15 pb-6">
+        <div className="border-b border-[var(--map-border)] pb-6">
           <h2
-            className="font-display text-3xl font-extrabold tracking-[-0.02em] text-[#181A1F] sm:text-4xl"
+            className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[var(--map-ink)] sm:text-4xl"
             style={{ textWrap: 'balance' }}
           >
-            Riwayat, Tech Stack &amp; Sertifikasi
+            Kredensial, Tech Stack &amp; Kompetisi
           </h2>
-          <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#4A4E57] sm:text-base">
-            Riwayat pendidikan, aktivitas pengembangan, bahasa, tech stack inti, sertifikasi,
-            serta kompetisi 2025.
+          <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--map-muted)] sm:text-base">
+            Pendidikan, bahasa, perangkat utama yang saya pakai membangun proyek, sertifikasi
+            cloud/AI, dan rekam jejak kompetisi 2025.
           </p>
         </div>
 
-        {/* Education, Activities & Languages */}
-        <Reveal delayMs={70}>
-          <div id="education" className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-6 sm:p-7 lg:col-span-6">
-              <h3 className="mb-4 font-display text-lg font-bold tracking-tight text-[#181A1F]">
-                Pendidikan
-              </h3>
-              <div className="divide-y divide-[#181A1F]/12">
-                {EDUCATION_HISTORY.map((edu) => (
-                  <div key={`${edu.institution}-${edu.program}`} className="py-4 first:pt-0 last:pb-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-display text-base font-bold text-[#181A1F]">
-                        {edu.institution}
-                      </span>
-                      {isRealContent(edu.period) && (
-                        <span className="rounded bg-[#007A3D] px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums text-white">
-                          {edu.period}
-                        </span>
-                      )}
-                    </div>
-                    <div className="mt-1 font-sans text-xs font-semibold text-[#007A3D]">
-                      {edu.program}
-                    </div>
-                    {isRealContent(edu.focus) && (
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#2D3138]">{edu.focus}</p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-8 lg:col-span-6">
-              <div className="rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-6 sm:p-7">
-                <h3 className="mb-4 font-display text-lg font-bold tracking-tight text-[#181A1F]">
-                  Aktivitas
-                </h3>
-                <div className="divide-y divide-[#181A1F]/12">
-                  {ACTIVITIES_HISTORY.map((act) => (
-                    <div key={act.role} className="py-3.5 first:pt-0 last:pb-0">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-display text-sm font-bold text-[#181A1F]">
-                          {act.role}
-                        </span>
-                        <span className="font-mono text-[11px] font-semibold tabular-nums text-[#4A4E57]">
-                          {act.period}
-                        </span>
-                      </div>
-                      <div className="mt-0.5 font-sans text-xs font-medium text-[#007A3D]">
-                        {act.context}
-                      </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#4A4E57]">{act.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-6 sm:p-7">
-                <h3 className="mb-4 font-display text-lg font-bold tracking-tight text-[#181A1F]">
-                  Bahasa
-                </h3>
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  {LANGUAGES.map((lang) => (
-                    <div
-                      key={lang.language}
-                      className="rounded border border-[#181A1F]/12 bg-[#F5F3EE] px-4 py-3"
-                    >
-                      <div className="font-display text-sm font-bold text-[#181A1F]">
-                        {lang.language}
-                      </div>
-                      <div className="mt-0.5 font-sans text-xs font-semibold text-[#007A3D]">
-                        {lang.proficiency}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
         {/* Core Tech Stack Ledger */}
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3">
-          {TECH_STACK_GROUPS.map((group, idx) => (
-            <Reveal key={group.group} delayMs={idx * 70}>
-              <div className="motion-interactive h-full rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-6">
-                <h3 className="mb-4 font-sans text-sm font-bold text-[#007A3D]">
-                  {group.group}
-                </h3>
-                <ul className="space-y-4">
-                  {group.items.map((item) => (
-                    <li key={item.name} className="flex flex-col">
-                      <span className="font-display text-base font-bold text-[#181A1F]">
-                        {item.name}
-                      </span>
-                      <span className="text-xs leading-relaxed text-[#4A4E57]">
-                        {item.role}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
+        <div className="mt-10 grid grid-cols-1 gap-8 border-b border-[var(--map-border)] pb-12 lg:grid-cols-3">
+          {TECH_STACK_GROUPS.map((group) => (
+            <div
+              key={group.group}
+              className="border-t-2 border-[var(--map-ink)] pt-4"
+            >
+              <h3 className="mb-4 font-sans text-sm font-bold text-[var(--transit-emerald-text)]">
+                {group.group}
+              </h3>
+              <ul className="space-y-3.5">
+                {group.items.map((item) => (
+                  <li key={item.name} className="flex flex-col">
+                    <span className="font-display text-base font-bold text-[var(--map-ink)]">
+                      {item.name}
+                    </span>
+                    <span className="text-xs leading-relaxed text-[var(--map-muted)]">
+                      {item.role}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
 
         {/* Certifications + 2025 Competitions Split */}
-        <Reveal delayMs={140}>
-          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <Reveal delayMs={60}>
+          <div className="mt-12 grid grid-cols-1 gap-8 border-b border-[var(--map-border)] pb-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <h3 className="mb-4 font-display text-xl font-bold tracking-tight text-[#181A1F]">
+              <h3 className="mb-4 font-display text-xl font-bold tracking-tight text-[var(--map-ink)]">
                 Sertifikasi
               </h3>
-              <div className="divide-y divide-[#181A1F]/12 rounded border border-[#181A1F]/15 bg-[#FAF8F3]">
+              <div className="divide-y divide-[var(--map-border)] rounded border border-[var(--map-border)] bg-[var(--map-card)]">
                 {CERTIFICATIONS.map((cert) => {
                   const hasIssuer = isRealContent(cert.issuer);
                   const hasDate = isRealContent(cert.date);
@@ -152,11 +72,11 @@ export function ExperienceSkills() {
                       className="flex items-start justify-between gap-4 p-5"
                     >
                       <div>
-                        <div className="font-display text-base font-bold text-[#181A1F]">
+                        <div className="font-display text-base font-bold text-[var(--map-ink)]">
                           {cert.title}
                         </div>
                         {(hasIssuer || hasDate) && (
-                          <div className="mt-0.5 text-xs font-medium text-[#007A3D]">
+                          <div className="mt-0.5 text-xs font-medium text-[var(--transit-emerald-text)]">
                             {hasIssuer ? cert.issuer : ''}
                             {hasIssuer && hasDate ? ' · ' : ''}
                             {hasDate ? (
@@ -167,13 +87,13 @@ export function ExperienceSkills() {
                           </div>
                         )}
                         {isRealContent(cert.focus) && (
-                          <div className="mt-1.5 text-xs leading-relaxed text-[#4A4E57]">
+                          <div className="mt-1.5 text-xs leading-relaxed text-[var(--map-muted)]">
                             {cert.focus}
                           </div>
                         )}
                       </div>
                       {isRealContent(cert.code) && (
-                        <span className="shrink-0 rounded border border-[#181A1F]/20 bg-[#F5F3EE] px-2.5 py-1 font-mono text-[11px] font-bold tabular-nums text-[#181A1F]">
+                        <span className="shrink-0 rounded border border-[var(--map-border-strong)] bg-[var(--map-ground)] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-[var(--map-ink)]">
                           {cert.code}
                         </span>
                       )}
@@ -184,38 +104,41 @@ export function ExperienceSkills() {
             </div>
 
             <div id="competitions" className="lg:col-span-6">
-              <h3 className="mb-4 font-display text-xl font-bold tracking-tight text-[#181A1F]">
+              <h3 className="mb-4 font-display text-xl font-bold tracking-tight text-[var(--map-ink)]">
                 Kompetisi 2025
               </h3>
-              <div className="rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-6 sm:p-7">
-                <div className="relative space-y-6 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-[3px] before:bg-[#D63329]">
+              <div className="rounded border border-[var(--map-border)] bg-[var(--map-card)] p-6 sm:p-7">
+                <div className="relative space-y-6 pl-6 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-[3px] before:bg-[var(--transit-red)]">
                   {COMPETITIONS_2025.map((comp) => (
                     <div key={comp.name} className="relative">
-                      <span className="absolute -left-6 top-1 h-4 w-4 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[var(--svg-node-fill)]" />
+                      <span
+                        className="absolute -left-6 top-1 h-4 w-4 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[var(--svg-node-fill)]"
+                        aria-hidden="true"
+                      />
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="font-display text-base font-bold text-[#181A1F]">
+                        <h4 className="font-display text-base font-bold text-[var(--map-ink)]">
                           {comp.name}
                         </h4>
-                        <span className="rounded bg-[#D63329] px-2 py-0.5 font-mono text-[10px] font-bold tabular-nums text-white">
+                        <span className="rounded bg-[var(--transit-red)] px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-white">
                           {comp.year}
                         </span>
                       </div>
-                      <div className="mt-0.5 font-sans text-xs font-semibold text-[#4A4E57]">
+                      <div className="mt-0.5 font-sans text-xs font-semibold text-[var(--map-muted)]">
                         {comp.track}
                       </div>
-                      <dl className="mt-2 space-y-1 text-xs leading-relaxed text-[#2D3138]">
+                      <dl className="mt-2 space-y-1 text-xs leading-relaxed text-[var(--map-ink-soft)]">
                         <div>
-                          <dt className="inline font-bold text-[#181A1F]">Peran: </dt>
+                          <dt className="inline font-bold text-[var(--map-ink)]">Peran: </dt>
                           <dd className="inline">{comp.role}</dd>
                         </div>
                         <div>
-                          <dt className="inline font-bold text-[#181A1F]">Dibangun: </dt>
+                          <dt className="inline font-bold text-[var(--map-ink)]">Dibangun: </dt>
                           <dd className="inline">{comp.built}</dd>
                         </div>
                         {isRealContent(comp.outcome) && (
                           <div>
-                            <dt className="inline font-bold text-[#181A1F]">Hasil: </dt>
-                            <dd className="inline text-[#4A4E57]">{comp.outcome}</dd>
+                            <dt className="inline font-bold text-[var(--map-ink)]">Hasil: </dt>
+                            <dd className="inline text-[var(--map-muted)]">{comp.outcome}</dd>
                           </div>
                         )}
                       </dl>
@@ -226,6 +149,63 @@ export function ExperienceSkills() {
             </div>
           </div>
         </Reveal>
+
+        {/* Education & Languages */}
+        <div
+          id="education"
+          className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12"
+        >
+          <div className="lg:col-span-7">
+            <h3 className="mb-4 font-display text-lg font-bold tracking-tight text-[var(--map-ink)]">
+              Pendidikan
+            </h3>
+            <div className="divide-y divide-[var(--map-border)] border-t border-[var(--map-border)]">
+              {EDUCATION_HISTORY.map((edu) => (
+                <div key={`${edu.institution}-${edu.program}`} className="py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-display text-base font-bold text-[var(--map-ink)]">
+                      {edu.institution}
+                    </span>
+                    {isRealContent(edu.period) && (
+                      <span className="rounded bg-[var(--transit-emerald-action)] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-white">
+                        {edu.period}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-1 font-sans text-xs font-semibold text-[var(--transit-emerald-text)]">
+                    {edu.program}
+                  </div>
+                  {isRealContent(edu.focus) && (
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--map-ink-soft)]">
+                      {edu.focus}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <h3 className="mb-4 font-display text-lg font-bold tracking-tight text-[var(--map-ink)]">
+              Bahasa
+            </h3>
+            <div className="divide-y divide-[var(--map-border)] border-t border-[var(--map-border)]">
+              {LANGUAGES.map((lang) => (
+                <div
+                  key={lang.language}
+                  className="flex items-center justify-between gap-4 py-4"
+                >
+                  <span className="font-display text-sm font-bold text-[var(--map-ink)]">
+                    {lang.language}
+                  </span>
+                  <span className="font-sans text-xs font-semibold text-[var(--transit-emerald-text)]">
+                    {lang.proficiency}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

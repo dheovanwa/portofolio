@@ -15,6 +15,19 @@ export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
   const [animating, setAnimating] = useState<boolean>(false);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => {
+      if (motionQuery.matches) {
+        setRevealed(true);
+        setAnimating(false);
+      }
+    };
+    motionQuery.addEventListener('change', onChange);
+    return () => motionQuery.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
     if (revealed) return;
     const node = ref.current;
     if (!node || typeof IntersectionObserver === 'undefined') {
@@ -38,10 +51,9 @@ export function Reveal({ children, delayMs = 0, className = '' }: RevealProps) {
 
     observer.observe(node);
 
-    // Safety fallback so content never stays hidden if observer doesn't fire
     const fallbackTimer = window.setTimeout(() => {
       setRevealed(true);
-    }, 1800);
+    }, 1500);
 
     return () => {
       observer.disconnect();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,24 +11,20 @@
           var savedMode = localStorage.getItem('portfolio-color-mode');
           var systemDark =
             window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var colorMode =
-            savedMode === 'dark' || savedMode === 'light'
-              ? savedMode
-              : systemDark
-                ? 'dark'
-                : 'light';
+          var hasOverride = savedMode === 'dark' || savedMode === 'light';
+          var colorMode = hasOverride ? savedMode : systemDark ? 'dark' : 'light';
           document.documentElement.dataset.colorMode = colorMode;
 
           var meta = document.querySelector('meta[name="color-scheme"]');
           if (meta) {
-            meta.setAttribute('content', colorMode === 'dark' ? 'dark' : 'light');
+            meta.setAttribute('content', hasOverride ? savedMode : 'light dark');
           }
         } catch (e) {
           document.documentElement.dataset.colorMode = 'light';
         }
       })();
     </script>
-    <title>Dheovan Winata Alvian — Jakarta AI &amp; Software Route Atlas</title>
+    <title>Dheovan Winata Alvian — Portofolio AI &amp; Software Engineering</title>
     <meta
       name="description"
       content="Portofolio Dheovan Winata Alvian, mahasiswa Program Fast-Track S1–S2 AI & Software Engineering BINUS University. Fokus AI terapan, LLM fine-tuning, Full-Stack & Mobile."
@@ -42,11 +38,11 @@
     <meta property="og:url" content="https://dheovanalvian.my.id/" />
     <meta
       property="og:title"
-      content="Dheovan Winata Alvian — Jakarta AI & Software Route Atlas"
+      content="Dheovan Winata Alvian — Portofolio AI & Software Engineering"
     />
     <meta
       property="og:description"
-      content="Portofolio AI Engineering & Full-Stack Development: 5 proyek terpasang (NoFake, DeepPlan, BINUS Support Chatbot, Serenity, PreFarm), sertifikasi AWS/Alibaba/Azure, dan kompetisi 2025."
+      content="Portofolio AI Engineering & Full-Stack Development: 5 proyek (NoFake, DeepPlan, BINUS Support Chatbot, Serenity, PreFarm), sertifikasi AWS/Alibaba/Azure, dan kompetisi 2025."
     />
     <meta property="og:image" content="https://dheovanalvian.my.id/og-image.png" />
 
@@ -54,7 +50,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Dheovan Winata Alvian — Jakarta AI & Software Route Atlas"
+      content="Dheovan Winata Alvian — Portofolio AI & Software Engineering"
     />
     <meta
       name="twitter:description"

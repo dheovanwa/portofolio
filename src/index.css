@@ -60,35 +60,84 @@
 @layer base {
   :root {
     color-scheme: light dark;
+    --map-ground: #F5F3EE;
+    --map-surface: #ECE8DF;
+    --map-card: #FAF8F3;
+    --map-card-hover: #ECE8DF;
+    --map-ink: #181A1F;
+    --map-ink-soft: #2D3138;
+    --map-muted: #4A4E57;
+    --map-border: rgba(24, 26, 31, 0.16);
+    --map-border-strong: rgba(24, 26, 31, 0.28);
+    --map-ink-btn: #181A1F;
+    --map-ink-btn-hover: #2D3138;
+    --map-ink-btn-text: #F5F3EE;
+    --transit-emerald: #008844;
+    --transit-emerald-text: #007A3D;
+    --transit-emerald-action: #007A3D;
+    --transit-emerald-action-hover: #006331;
+    --transit-red: #D63329;
+    --transit-red-text: #B8251E;
+    --scrollbar-thumb: #9C988E;
     --svg-node-fill: #F5F3EE;
     --svg-node-stroke: #181A1F;
     --svg-label-muted: #4A4E57;
   }
 
-  :root:has(> head > meta[name="color-scheme"][content="dark"]),
-  :root[data-color-mode="dark"] {
+  html[data-color-mode="dark"] {
+    color-scheme: dark;
+    --map-ground: #111315;
+    --map-surface: #181B1F;
+    --map-card: #1F2329;
+    --map-card-hover: #262B33;
+    --map-ink: #F2EFE9;
+    --map-ink-soft: #D6D3CD;
+    --map-muted: #A9AFB8;
+    --map-border: rgba(242, 239, 233, 0.16);
+    --map-border-strong: rgba(242, 239, 233, 0.34);
+    --map-ink-btn: #2B3038;
+    --map-ink-btn-hover: #373E48;
+    --map-ink-btn-text: #F2EFE9;
+    --transit-emerald: #008844;
+    --transit-emerald-text: #34D399;
+    --transit-emerald-action: #007A3D;
+    --transit-emerald-action-hover: #006331;
+    --transit-red: #D63329;
+    --transit-red-text: #F87171;
+    --scrollbar-thumb: #3B424D;
+    --svg-node-fill: #1F2329;
+    --svg-node-stroke: #F2EFE9;
+    --svg-label-muted: #A9AFB8;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
   }
 
-  :root:has(> head > meta[name="color-scheme"][content="light"]),
-  :root[data-color-mode="light"] {
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
     color-scheme: light;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
     font-family: var(--font-sans);
-    background-color: #f5f3ee;
-    color: #181a1f;
+    background-color: var(--map-ground);
+    color: var(--map-ink);
+  }
+
+  body {
+    background-color: var(--map-ground);
+    color: var(--map-ink);
   }
 
   ::selection {
-    background-color: #007a3d;
-    color: #f5f3ee;
+    background-color: var(--transit-emerald-action);
+    color: #F5F3EE;
   }
 
   :focus-visible {
-    outline: 2px solid #007a3d;
+    outline: 2px solid var(--transit-emerald-text);
     outline-offset: 2px;
   }
 
@@ -102,142 +151,41 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #ece8df;
+    background: var(--map-surface);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #9c988e;
-    border: 2px solid #ece8df;
+    background: var(--scrollbar-thumb);
+    border: 2px solid var(--map-surface);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #181a1f;
+    background: var(--map-ink);
   }
 }
 
-/* Unlayered Night Transit Atlas overrides (beats @layer utilities in Tailwind v4) */
-html[data-color-mode="dark"] {
-  color-scheme: dark;
-  background-color: #111315;
-  color: #f2efe9;
-  --svg-node-fill: #1F2329;
-  --svg-node-stroke: #F2EFE9;
-  --svg-label-muted: #A9AFB8;
+/* Route atlas grid reserved exclusively for the Hero interactive map canvas */
+.atlas-map-grid {
+  background-color: var(--map-card);
+  background-image:
+    linear-gradient(to right, rgba(24, 26, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 26, 31, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-html[data-color-mode="dark"] body {
-  background-color: #111315;
-  color: #f2efe9;
-}
-
-html[data-color-mode="dark"] .atlas-grid {
-  background-color: #111315;
+html[data-color-mode="dark"] .atlas-map-grid {
   background-image:
     linear-gradient(to right, rgba(242, 239, 233, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(242, 239, 233, 0.05) 1px, transparent 1px);
 }
 
-html[data-color-mode="dark"] .bg-\[\#F5F3EE\],
-html[data-color-mode="dark"] .bg-\[\#F5F3EE\]\/95 {
-  background-color: #111315;
-}
-
-html[data-color-mode="dark"] .bg-\[\#ECE8DF\] {
-  background-color: #181b1f;
-}
-
-html[data-color-mode="dark"] .bg-\[\#FAF8F3\] {
-  background-color: #1f2329;
-}
-
-html[data-color-mode="dark"] .hover\:bg-\[\#F5F3EE\]:hover,
-html[data-color-mode="dark"] .hover\:bg-\[\#ECE8DF\]:hover {
-  background-color: #262b33;
-}
-
-html[data-color-mode="dark"] .text-\[\#181A1F\] {
-  color: #f2efe9;
-}
-
-html[data-color-mode="dark"] .text-\[\#2D3138\] {
-  color: #d6d3cd;
-}
-
-html[data-color-mode="dark"] .text-\[\#4A4E57\] {
-  color: #a9afb8;
-}
-
-html[data-color-mode="dark"] .text-\[\#007A3D\],
-html[data-color-mode="dark"] .hover\:text-\[\#007A3D\]:hover {
-  color: #34d399;
-}
-
-html[data-color-mode="dark"] .border-\[\#181A1F\]\/15,
-html[data-color-mode="dark"] .border-\[\#181A1F\]\/12,
-html[data-color-mode="dark"] .border-\[\#181A1F\]\/20,
-html[data-color-mode="dark"] .border-\[\#181A1F\]\/25,
-html[data-color-mode="dark"] .border-\[\#181A1F\]\/35,
-html[data-color-mode="dark"] .border-\[\#181A1F\]\/40 {
-  border-color: rgba(242, 239, 233, 0.18);
-}
-
-html[data-color-mode="dark"] .border-\[\#181A1F\] {
-  border-color: rgba(242, 239, 233, 0.55);
-}
-
-html[data-color-mode="dark"] .hover\:border-\[\#181A1F\]:hover {
-  border-color: #f2efe9;
-}
-
-html[data-color-mode="dark"] .divide-\[\#181A1F\]\/15 > :not(:last-child),
-html[data-color-mode="dark"] .divide-\[\#181A1F\]\/12 > :not(:last-child) {
-  border-color: rgba(242, 239, 233, 0.14);
-}
-
-html[data-color-mode="dark"] .bg-\[\#181A1F\] {
-  background-color: #2b3038;
-  color: #f2efe9;
-}
-
-html[data-color-mode="dark"] ::-webkit-scrollbar-track {
-  background: #111315;
-}
-
-html[data-color-mode="dark"] ::-webkit-scrollbar-thumb {
-  background: #3b424d;
-  border: 2px solid #111315;
-}
-
-.atlas-grid {
-  background-image:
-    linear-gradient(to right, rgba(24, 26, 31, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 26, 31, 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-@keyframes route-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(0, 136, 68, 0.35);
-  }
-  70% {
-    box-shadow: 0 0 0 8px rgba(0, 136, 68, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(0, 136, 68, 0);
-  }
-}
-
-.station-active-ring {
-  animation: route-pulse 2.2s ease-in-out infinite;
-}
-
-/* Calm & Crisp Motion System (450ms entrance, 160ms hover, ease-out family) */
+/* Calm & Crisp Motion System */
 .js-enabled .motion-reveal {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 12px, 0);
   transition:
-    opacity 450ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 450ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .js-enabled .motion-reveal.is-revealed {
@@ -245,29 +193,16 @@ html[data-color-mode="dark"] ::-webkit-scrollbar-thumb {
   transform: translate3d(0, 0, 0);
 }
 
-.motion-interactive {
-  transition:
-    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.motion-interactive:hover,
-.motion-interactive:focus-visible {
-  transform: translate3d(0, -2px, 0) scale(1.02);
-}
-
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 280ms;
+  animation-duration: 240ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @keyframes station-dossier-enter {
   from {
     opacity: 0;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
@@ -275,25 +210,20 @@ html[data-color-mode="dark"] ::-webkit-scrollbar-thumb {
   }
 }
 
-.station-dossier-enter {
-  animation: station-dossier-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+@media (prefers-reduced-motion: no-preference) {
+  .station-dossier-enter {
+    animation: station-dossier-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .station-active-ring,
-  .station-dossier-enter {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 
+  .js-enabled .motion-reveal,
   .motion-reveal {
     opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .motion-interactive,
-  .motion-interactive:hover,
-  .motion-interactive:focus-visible {
     transform: none;
     transition: none;
   }

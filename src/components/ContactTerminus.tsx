@@ -4,29 +4,29 @@ export function ContactTerminus() {
   return (
     <section
       id="contact"
-      className="border-t border-[#181A1F]/15 bg-[#ECE8DF] py-14 sm:py-16"
+      className="border-t border-[var(--map-border)] bg-[var(--map-surface)] py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal delayMs={70}>
-          <div className="grid grid-cols-1 gap-8 rounded border border-[#181A1F]/15 bg-[#FAF8F3] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+        <Reveal delayMs={60}>
+          <div className="grid grid-cols-1 gap-8 rounded border border-[var(--map-border)] bg-[var(--map-card)] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h2
-                className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[#181A1F] sm:text-3xl"
+                className="font-display text-2xl font-extrabold tracking-[-0.02em] text-[var(--map-ink)] sm:text-3xl"
                 style={{ textWrap: 'balance' }}
               >
                 Kontak &amp; Kolaborasi
               </h2>
 
-              <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[#2D3138] sm:text-base">
-                Kalau ada magang atau proyek AI dan full-stack, kabari saya. Email paling cepat
-                dibalas. Kalau mau lihat riwayat saya, ada di LinkedIn. CV saya ada di bawah ini.
+              <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[var(--map-ink-soft)] sm:text-base">
+                Terbuka untuk peluang magang maupun kolaborasi proyek AI dan full-stack. Email
+                adalah jalur paling cepat untuk menghubungi saya.
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="mailto:dheovan@dheovanalvian.my.id"
                   aria-label="Kirim email ke dheovan@dheovanalvian.my.id"
-                  className="inline-flex items-center gap-2 rounded bg-[#007A3D] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#006331]"
+                  className="inline-flex items-center gap-2 rounded bg-[var(--transit-emerald-action)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--transit-emerald-action-hover)]"
                 >
                   <svg
                     className="h-4 w-4"
@@ -43,30 +43,10 @@ export function ContactTerminus() {
                 </a>
 
                 <a
-                  href="https://www.linkedin.com/in/dheovan-wa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Buka profil LinkedIn Dheovan Winata Alvian di tab baru"
-                  className="inline-flex items-center gap-2 rounded border border-[#181A1F]/25 bg-[#F5F3EE] px-4 py-2.5 text-sm font-semibold text-[#181A1F] transition-colors hover:border-[#181A1F]"
-                >
-                  <span>LinkedIn</span>
-                  <svg
-                    className="h-3.5 w-3.5"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    aria-hidden="true"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M7 7h10v10" />
-                  </svg>
-                </a>
-
-                <a
                   href="/cv-dheovan-winata-alvian.pdf"
                   download="cv-dheovan-winata-alvian.pdf"
-                  aria-label="Download CV Dheovan Winata Alvian (PDF)"
-                  className="inline-flex items-center gap-2 rounded border border-[#181A1F] bg-[#181A1F] px-4 py-2.5 text-sm font-semibold text-[#F5F3EE] transition-colors hover:bg-[#2D3138]"
+                  aria-label="Unduh CV Dheovan Winata Alvian (PDF)"
+                  className="inline-flex items-center gap-2 rounded border border-[var(--map-ink-btn)] bg-[var(--map-ink-btn)] px-4 py-2.5 text-sm font-semibold text-[var(--map-ink-btn-text)] transition-colors hover:bg-[var(--map-ink-btn-hover)]"
                 >
                   <svg
                     className="h-4 w-4"
@@ -82,7 +62,27 @@ export function ContactTerminus() {
                       d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16"
                     />
                   </svg>
-                  <span>Download CV</span>
+                  <span>Unduh CV</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/dheovan-wa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Buka profil LinkedIn Dheovan Winata Alvian di tab baru"
+                  className="inline-flex items-center gap-2 rounded border border-[var(--map-border-strong)] bg-[var(--map-ground)] px-4 py-2.5 text-sm font-semibold text-[var(--map-ink)] transition-colors hover:border-[var(--map-ink)]"
+                >
+                  <span>LinkedIn</span>
+                  <svg
+                    className="h-3.5 w-3.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    aria-hidden="true"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17 17 7M7 7h10v10" />
+                  </svg>
                 </a>
 
                 <a
@@ -90,7 +90,7 @@ export function ContactTerminus() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Buka GitHub Dheovan Winata Alvian di tab baru"
-                  className="inline-flex items-center gap-2 rounded border border-[#181A1F]/25 bg-[#F5F3EE] px-4 py-2.5 text-sm font-semibold text-[#181A1F] transition-colors hover:border-[#181A1F]"
+                  className="inline-flex items-center gap-2 rounded border border-[var(--map-border-strong)] bg-[var(--map-ground)] px-4 py-2.5 text-sm font-semibold text-[var(--map-ink)] transition-colors hover:border-[var(--map-ink)]"
                 >
                   <span>GitHub (@dheovanwa)</span>
                   <svg
@@ -107,75 +107,43 @@ export function ContactTerminus() {
               </div>
             </div>
 
-            <div className="border-t border-[#181A1F]/15 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div className="border-t border-[var(--map-border)] pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
               <dl className="space-y-3 font-sans text-xs">
-                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Email</dt>
-                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
-                    <a
-                      href="mailto:dheovan@dheovanalvian.my.id"
-                      className="hover:text-[#007A3D] hover:underline"
-                    >
-                      dheovan@dheovanalvian.my.id
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Email Alternatif</dt>
-                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
+                <div className="flex items-center justify-between gap-3 border-b border-[var(--map-border)] pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[var(--map-muted)]">
+                    Email Alternatif
+                  </dt>
+                  <dd className="text-right font-mono font-semibold text-[var(--map-ink)]">
                     <a
                       href="mailto:dheovanwa@gmail.com"
                       aria-label="Kirim email alternatif ke dheovanwa@gmail.com"
-                      className="hover:text-[#007A3D] hover:underline"
+                      className="hover:text-[var(--transit-emerald-text)] hover:underline"
                     >
                       dheovanwa@gmail.com
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Telepon</dt>
-                  <dd className="text-right font-mono font-semibold tabular-nums text-[#181A1F]">
+                <div className="flex items-center justify-between gap-3 border-b border-[var(--map-border)] pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[var(--map-muted)]">Telepon</dt>
+                  <dd className="text-right font-mono font-semibold tabular-nums text-[var(--map-ink)]">
                     <a
                       href="tel:+62895335914166"
                       aria-label="Hubungi nomor telepon 0895335914166"
-                      className="hover:text-[#007A3D] hover:underline"
+                      className="hover:text-[var(--transit-emerald-text)] hover:underline"
                     >
                       0895335914166
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">LinkedIn</dt>
-                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
-                    <a
-                      href="https://www.linkedin.com/in/dheovan-wa"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-[#007A3D] hover:underline"
-                    >
-                      in/dheovan-wa
-                    </a>
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Lokasi</dt>
-                  <dd className="text-right font-semibold text-[#181A1F]">Bekasi, Indonesia</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Bahasa</dt>
-                  <dd className="text-right font-semibold text-[#181A1F]">
-                    ID (Native) · EN (Professional)
-                  </dd>
-                </div>
-                <div className="flex items-center justify-between gap-3 border-b border-[#181A1F]/12 pb-2.5">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Domain</dt>
-                  <dd className="text-right font-mono font-semibold text-[#181A1F]">
-                    dheovanalvian.my.id
+                <div className="flex items-center justify-between gap-3 border-b border-[var(--map-border)] pb-2.5">
+                  <dt className="shrink-0 font-semibold text-[var(--map-muted)]">Domisili</dt>
+                  <dd className="text-right font-semibold text-[var(--map-ink)]">
+                    Bekasi, Indonesia
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="shrink-0 font-semibold text-[#4A4E57]">Status</dt>
-                  <dd className="rounded bg-[#007A3D] px-2.5 py-0.5 font-sans font-semibold text-white">
+                  <dt className="shrink-0 font-semibold text-[var(--map-muted)]">Status</dt>
+                  <dd className="rounded bg-[var(--transit-emerald-action)] px-2.5 py-0.5 font-sans font-semibold text-white">
                     Tersedia
                   </dd>
                 </div>

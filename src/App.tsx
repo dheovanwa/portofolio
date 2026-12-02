@@ -1,25 +1,25 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { HeroAbout } from './components/HeroAbout';
 import { Projects, type StationNavigationRequest } from './components/Projects';
 import { ExperienceSkills } from './components/ExperienceSkills';
 import { ContactTerminus } from './components/ContactTerminus';
-import { SpaceshipSection } from './components/SpaceshipSection';
 import { isStationId, type StationId } from './data/portfolioData';
 
 interface NavLink {
-  num: string;
   label: string;
   href: string;
 }
 
 const NAV_LINKS: NavLink[] = [
-  { num: '01', label: 'Tentang', href: '#about' },
-  { num: '02', label: 'Proyek (5)', href: '#projects' },
-  { num: '03', label: 'Riwayat', href: '#credentials' },
-  { num: '04', label: 'Kompetisi', href: '#competitions' },
-  { num: '05', label: 'Kontak', href: '#contact' },
+  { label: 'Tentang', href: '#about' },
+  { label: 'Proyek (5)', href: '#projects' },
+  { label: 'Kredensial', href: '#credentials' },
+  { label: 'Kompetisi', href: '#competitions' },
+  { label: 'Kontak', href: '#contact' },
 ];
+
+const COLOR_MODE_KEY = 'portfolio-color-mode';
 
 function getInitialColorMode(): 'light' | 'dark' {
   if (
@@ -42,16 +42,43 @@ function getInitialStationFromUrl(): { id: StationId; fromUrl: boolean } {
   return { id: 'ST-01', fromUrl: false };
 }
 
-function applyColorModeToDocument(nextColorMode: 'light' | 'dark') {
-  document.documentElement.dataset.colorMode = nextColorMode;
+function getSystemColorMode(): 'light' | 'dark' {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyColorModeToDocument(
+  resolvedMode: 'light' | 'dark',
+  options?: { persist?: boolean }
+) {
+  document.documentElement.dataset.colorMode = resolvedMode;
   const meta = document.querySelector('meta[name="color-scheme"]');
-  if (meta) {
-    meta.setAttribute('content', nextColorMode === 'dark' ? 'dark' : 'light');
+
+  if (options?.persist === false) {
+    if (meta) meta.setAttribute('content', 'light dark');
+    try {
+      localStorage.removeItem(COLOR_MODE_KEY);
+    } catch {
+      // Ignore storage failures when site data is restricted
+    }
+    return;
   }
-  try {
-    localStorage.setItem('portfolio-color-mode', nextColorMode);
-  } catch {
-    // Ignore storage failures when site data is restricted
+
+  const systemMode = getSystemColorMode();
+  if (resolvedMode === systemMode) {
+    if (meta) meta.setAttribute('content', 'light dark');
+    try {
+      localStorage.removeItem(COLOR_MODE_KEY);
+    } catch {
+      // Ignore storage failures when site data is restricted
+    }
+  } else {
+    if (meta) meta.setAttribute('content', resolvedMode);
+    try {
+      localStorage.setItem(COLOR_MODE_KEY, resolvedMode);
+    } catch {
+      // Ignore storage failures when site data is restricted
+    }
   }
 }
 
@@ -64,27 +91,64 @@ export function App() {
       initialStation.fromUrl ? { id: initialStation.id, nonce: 1 } : null
     );
   const [colorMode, setColorMode] = useState<'light' | 'dark'>(getInitialColorMode);
+  const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
   const isDark = colorMode === 'dark';
 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
-      if (event.key === 'portfolio-color-mode') {
-        const nextMode = event.newValue === 'dark' ? 'dark' : 'light';
-        applyColorModeToDocument(nextMode);
+      if (event.key === COLOR_MODE_KEY) {
+        const nextMode =
+          event.newValue === 'dark' || event.newValue === 'light'
+            ? event.newValue
+            : getSystemColorMode();
+        document.documentElement.dataset.colorMode = nextMode;
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          meta.setAttribute(
+            'content',
+            event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : 'light dark'
+          );
+        }
         setColorMode(nextMode);
       }
     };
+
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSystemChange = (event: MediaQueryListEvent) => {
+      try {
+        const saved = localStorage.getItem(COLOR_MODE_KEY);
+        if (saved === 'dark' || saved === 'light') return;
+      } catch {
+        // Ignore storage restrictions
+      }
+      const nextMode = event.matches ? 'dark' : 'light';
+      applyColorModeToDocument(nextMode, { persist: false });
+      setColorMode(nextMode);
+    };
+
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    mediaQuery.addEventListener('change', onSystemChange);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      mediaQuery.removeEventListener('change', onSystemChange);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+        mobileMenuBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
 
   const syncStationUrl = useCallback((id: StationId) => {
     if (typeof window === 'undefined') return;
     window.history.replaceState(null, '', '?station=' + id + window.location.hash);
-  }, []);
-
-  const handleStationScrollSync = useCallback((id: StationId) => {
-    setSelectedStationId(id);
   }, []);
 
   const handleUserStationSelect = useCallback(
@@ -120,12 +184,13 @@ export function App() {
     const doc = document as Document & {
       startViewTransition?: (cb: () => void) => { finished: Promise<void> };
     };
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const update = () => {
       applyColorModeToDocument(nextMode);
       setColorMode(nextMode);
     };
 
-    if (doc.startViewTransition) {
+    if (doc.startViewTransition && !prefersReducedMotion) {
       doc.startViewTransition(() => {
         flushSync(update);
       });
@@ -135,44 +200,50 @@ export function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F5F3EE] text-[#181A1F]">
+    <div className="flex min-h-screen flex-col bg-[var(--map-ground)] text-[var(--map-ink)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[60] focus:rounded focus:bg-[var(--transit-emerald-action)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Langsung ke konten utama
+      </a>
+
       {/* Top Utility Bar */}
-      <header className="sticky top-0 z-50 border-b border-[#181A1F]/15 bg-[#F5F3EE]">
+      <header className="sticky top-0 z-50 border-b border-[var(--map-border)] bg-[var(--map-ground)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <a
             href="#about"
-            className="flex min-w-0 items-center gap-2 font-sans text-sm font-bold tracking-tight text-[#181A1F] sm:gap-2.5 sm:text-base"
+            className="flex min-w-0 items-center gap-2.5 font-sans text-sm font-bold tracking-tight text-[var(--map-ink)] sm:text-base"
           >
             <span
-              className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[#008844]"
+              className="inline-block h-3.5 w-3.5 shrink-0 rounded-full border-[3px] border-[var(--svg-node-stroke)] bg-[var(--transit-emerald)]"
               aria-hidden="true"
             />
-            <span className="hidden truncate sm:inline">Dheovan W. Alvian</span>
-            <span className="truncate sm:hidden">Dheovan</span>
+            <span className="truncate">Dheovan W. Alvian</span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Navigasi utama">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="font-sans text-sm font-medium text-[#181A1F] transition-colors hover:text-[#007A3D]"
+                className="font-sans text-sm font-medium text-[var(--map-ink)] transition-colors hover:text-[var(--transit-emerald-text)]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Dark Mode Toggle + Mobile Menu Button */}
+          {/* Color Mode Toggle + Mobile Menu Button */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={handleToggleColorMode}
               aria-pressed={isDark}
-              aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan dark mode'}
-              title={isDark ? 'Light Mode' : 'Dark Mode'}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#181A1F]/25 bg-[#FAF8F3] text-[#181A1F] transition-colors hover:border-[#181A1F]"
+              aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+              title={isDark ? 'Mode Terang' : 'Mode Gelap'}
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--map-border-strong)] bg-[var(--map-card)] text-[var(--map-ink)] transition-colors hover:border-[var(--map-ink)]"
             >
               {isDark ? (
                 <svg
@@ -208,11 +279,13 @@ export function App() {
             </button>
 
             <button
+              ref={mobileMenuBtnRef}
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center rounded border border-[#181A1F]/25 bg-[#FAF8F3] p-2 text-[#181A1F] transition-colors hover:border-[#181A1F] lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded border border-[var(--map-border-strong)] bg-[var(--map-card)] text-[var(--map-ink)] transition-colors hover:border-[var(--map-ink)] lg:hidden"
               aria-expanded={mobileMenuOpen}
-              aria-label="Toggle navigation menu"
+              aria-controls="mobile-nav"
+              aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
             >
               {mobileMenuOpen ? (
                 <svg
@@ -244,16 +317,17 @@ export function App() {
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <nav
-            className="border-t border-[#181A1F]/15 bg-[#FAF8F3] px-4 py-3 lg:hidden"
-            aria-label="Mobile"
+            id="mobile-nav"
+            className="border-t border-[var(--map-border)] bg-[var(--map-card)] px-4 py-3 lg:hidden"
+            aria-label="Navigasi seluler"
           >
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="rounded px-2 py-2 font-sans text-sm font-medium text-[#181A1F] hover:bg-[#ECE8DF] hover:text-[#007A3D]"
+                  className="rounded px-2.5 py-2.5 font-sans text-sm font-medium text-[var(--map-ink)] hover:bg-[var(--map-card-hover)] hover:text-[var(--transit-emerald-text)]"
                 >
                   {link.label}
                 </a>
@@ -264,29 +338,22 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-x-clip">
-        <SpaceshipSection layerIndex={1} isFirst>
-          <HeroAbout
-            selectedStationId={selectedStationId}
-            onSelectStation={handleHeroStationSelect}
-          />
-        </SpaceshipSection>
+      <main id="main-content" tabIndex={-1} className="flex-1 overflow-x-clip">
+        <HeroAbout
+          selectedStationId={selectedStationId}
+          onSelectStation={handleHeroStationSelect}
+        />
         <Projects
           selectedStationId={selectedStationId}
-          onSelectStation={handleStationScrollSync}
-          onUserSelectStation={handleProjectsStationClick}
+          onSelectStation={handleProjectsStationClick}
           navigationRequest={stationNavigationRequest}
         />
-        <SpaceshipSection layerIndex={3}>
-          <ExperienceSkills />
-        </SpaceshipSection>
-        <SpaceshipSection layerIndex={4}>
-          <ContactTerminus />
-        </SpaceshipSection>
+        <ExperienceSkills />
+        <ContactTerminus />
       </main>
 
       {/* Footer */}
-      <footer className="relative z-50 border-t border-[#181A1F]/15 bg-[#ECE8DF] text-[#4A4E57]">
+      <footer className="border-t border-[var(--map-border)] bg-[var(--map-surface)] text-[var(--map-muted)]">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 font-sans text-xs sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p className="tabular-nums">
             Dheovan Winata Alvian · BINUS Fast-Track S1–S2 AI &amp; Software Engineering
@@ -294,8 +361,8 @@ export function App() {
           <div className="flex flex-wrap items-center gap-4">
             <a
               href="mailto:dheovan@dheovanalvian.my.id"
-              aria-label="Email dheovan@dheovanalvian.my.id"
-              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+              aria-label="Kirim email ke dheovan@dheovanalvian.my.id"
+              className="font-semibold text-[var(--map-ink)] hover:text-[var(--transit-emerald-text)] hover:underline"
             >
               Email
             </a>
@@ -304,7 +371,7 @@ export function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Dheovan Winata Alvian (tab baru)"
-              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+              className="font-semibold text-[var(--map-ink)] hover:text-[var(--transit-emerald-text)] hover:underline"
             >
               LinkedIn
             </a>
@@ -313,23 +380,23 @@ export function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Dheovan Winata Alvian (tab baru)"
-              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+              className="font-semibold text-[var(--map-ink)] hover:text-[var(--transit-emerald-text)] hover:underline"
             >
               GitHub
             </a>
             <a
               href="/cv-dheovan-winata-alvian.pdf"
               download="cv-dheovan-winata-alvian.pdf"
-              aria-label="Download CV Dheovan Winata Alvian"
-              className="font-semibold text-[#007A3D] hover:underline"
+              aria-label="Unduh CV Dheovan Winata Alvian (PDF)"
+              className="font-semibold text-[var(--transit-emerald-text)] hover:underline"
             >
               CV (PDF)
             </a>
             <a
               href="#about"
-              className="font-semibold text-[#181A1F] hover:text-[#007A3D] hover:underline"
+              className="font-semibold text-[var(--map-ink)] hover:text-[var(--transit-emerald-text)] hover:underline"
             >
-              Top ↑
+              Ke atas ↑
             </a>
           </div>
         </div>
